@@ -1,68 +1,68 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
-/// 현재 장착된 무기 관리/교체/업그레이드를 처리
+/// 보유 무기 / 현재 장착 무기를 관리
+/// 카드 시스템은 GetWeaponRuntime / HasWeapon 통해 무기 스탯 접근
 /// </summary>
+[RequireComponent(typeof(PlayerStats))]
 public class WeaponSystem : MonoBehaviour
 {
     [Header("초기 무기 설정")]
     [SerializeField] private Weapon startingWeapon;
     [SerializeField] private WeaponData startingWeaponData;
 
+    private PlayerStats _playerStats;
     private Weapon _currentWeapon;
+
+    // 보유한 모든 무기의 런타임 데이터
+    private readonly Dictionary<WeaponType, WeaponRuntimeData> _ownedWeapons
+        = new Dictionary<WeaponType, WeaponRuntimeData>();
+
+    private void Awake()
+    {
+        _playerStats = GetComponent<PlayerStats>();
+    }
 
     private void Start()
     {
-        // 게임 시작 시 초기 무기 장착
         if (startingWeapon != null && startingWeaponData != null)
         {
             EquipWeapon(startingWeapon, startingWeaponData);
         }
     }
 
-    /// <summary>
-    /// 발사 입력 처리
-    /// </summary>
     public void TryFire(bool isFirePressed)
     {
-        if (!isFirePressed) return;
-        if (_currentWeapon == null) return;
-
+        if (!isFirePressed || _currentWeapon == null) return;
         _currentWeapon.TryFire();
     }
 
     /// <summary>
-    /// 새 무기 장착(기존무기제거)
+    /// 무기 장착 (상점에서 새 무기 구매시에도 사용)
     /// </summary>
-    public void EquipWeapon(Weapon weaponPrefab, WeaponData data)
+    public void EquipWeapon(Weapon weapon, WeaponData data)
     {
-        RemoveCurrentWeapon();
+        _currentWeapon = weapon;
 
-        _currentWeapon = weaponPrefab;
-        _currentWeapon.Initialize(data);
+        // 처음 보는 무기면 런타임 사본 생성
+        if (!_ownedWeapons.TryGetValue(data.weaponType, out var runtime))
+        {
+            runtime = new WeaponRuntimeData();
+            runtime.Initialize(data);
+            _ownedWeapons[data.weaponType] = runtime;
+        }
+
+        _currentWeapon.Initialize(runtime, _playerStats.RuntimeData);
     }
 
-    /// <summary>
-    /// 현재 무기의 데이터를 교체하여 업그레이드(에미지, 탄 수 등)
-    /// </summary>
-    public void UpgradeWeapon(WeaponData newData)
-    {
-        if (_currentWeapon == null) return;
+    public bool HasWeapon(WeaponType type) => _ownedWeapons.ContainsKey(type);
 
-        _currentWeapon.Initialize(newData);
+    public WeaponRuntimeData GetWeaponRuntime(WeaponType type)
+    {
+        _ownedWeapons.TryGetValue(type, out var rt);
+        return rt;
     }
 
-
-    private void RemoveCurrentWeapon()
-    {
-        if (_currentWeapon != null) return;
-
-        // 필요 시 기존 무기 정리 
-        _currentWeapon = null;
-    }
-
-    public Weapon GetCurrentWeapon()
-    {
-        return _currentWeapon;
-    }
+    public Weapon GetCurrentWeapon() => _currentWeapon;
 }

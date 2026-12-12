@@ -10,6 +10,7 @@ public class PlayerHealth : MonoBehaviour,IDamageable
 {
     private PlayerStats _playerStats;
     private int _currentHealth;
+    private bool _isDead;
 
     public event Action OnDeath; // 플레이어 사망 이벤트
     public event Action<int, int> OnHealthChanged; //  (현재HP, 최대HP) - UI용
@@ -22,6 +23,7 @@ public class PlayerHealth : MonoBehaviour,IDamageable
     private void Start()
     {
         _currentHealth = _playerStats.RuntimeData.MaxHealth;
+        _isDead = false;
     }
 
     public void TakeDamage(int damage)
@@ -34,7 +36,14 @@ public class PlayerHealth : MonoBehaviour,IDamageable
 
         if(_currentHealth <= 0)
         {
+            _isDead = true;
             OnDeath?.Invoke(); // 사망 이벤트 호출
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.SetState(GameState.GameOver); // 게임 오버 상태로 전환
+            }
+
             Debug.Log("[Player] 플레이어 사망");
         }
     }
@@ -44,6 +53,8 @@ public class PlayerHealth : MonoBehaviour,IDamageable
     /// </summary> 
     public void Heal(int amount)
     {
+        if(_isDead) return;
+
         _currentHealth = Mathf.Min(_currentHealth + amount, _playerStats.RuntimeData.MaxHealth); // 체력이 최대 체력을 넘지 않도록
         OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // 체력 변경 이벤트 호출
     } 

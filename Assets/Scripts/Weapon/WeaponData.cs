@@ -9,6 +9,7 @@ public class WeaponData : ScriptableObject
 {
     [Header("기본 정보")]
     public string weaponName;
+    public WeaponType weaponType = WeaponType.Gun; // 카드 필터링용
 
     [Header("전투 스탯")]
     public int damage = 10;

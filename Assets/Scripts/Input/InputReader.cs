@@ -55,6 +55,7 @@ public class InputReader : MonoBehaviour
     private void Update()
     {
         ReadMousePosition();
+        HandlePauseInput();
     }
 
     /// <summery>
@@ -66,6 +67,15 @@ public class InputReader : MonoBehaviour
         {
             MousePosition = Mouse.current.position.ReadValue();
         }
+    }
+
+    private void HandlePauseInput()
+    {
+        if (Keyboard.current == null) return;
+        if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (GameManager.Instance == null) return;
+
+        GameManager.Instance.TogglePause();
     }
 
     /// <summary>

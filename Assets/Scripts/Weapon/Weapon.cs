@@ -8,52 +8,52 @@ public abstract class Weapon : MonoBehaviour
 {
     [SerializeField] protected Transform firePoint; // 총알이 발사되는 위치
 
-    protected WeaponData _data;  // 무기의 스탯 데이터
+    protected WeaponRuntimeData _stats;        // 무기 런타임 스탯
+    protected PlayerRuntimeData _playerStats;  // 플레이어 배율(공격력/공속) 참조용
     private float _lastFireTime; // 마지막 발사 시간
 
     /// <summary>
-    /// 무기 데이터 설정(장착,업그레이드시 호출)
+    /// 장착/교체시 호출
     /// </summary>
-    public void Initialize(WeaponData data)
+    public void Initialize(WeaponRuntimeData stats, PlayerRuntimeData playerStats)
     {
-        _data = data;
+        _stats = stats;
+        _playerStats = playerStats;
     }
 
-    /// <summary>
-    /// 쿨타임 체크 후 발사 시도
-    /// </summary>
     public void TryFire()
     {
         if (!IsCooldownReady()) return;
-
         _lastFireTime = Time.time;
         Fire();
     }
 
-    /// <summary>
-    /// 각 무기별 발사 로직
-    /// </summary>
     protected abstract void Fire();
 
     /// <summary>
-    /// 풀에서 총알을 꺼내 반환
+    /// 풀에서 총알을 꺼내 반환 (최종 데미지 = 무기데미지 * 플레이어 배율)
     /// </summary>
     protected Bullet SpawnBullet(Vector3 position, Quaternion rotation)
     {
         Bullet bullet = BulletPool.Instance.Get();
         bullet.transform.position = position;
         bullet.transform.rotation = rotation;
-        bullet.Initialize(_data.damage, _data.bulletSpeed, _data.bulletLifetime);
+
+        int finalDamage = Mathf.RoundToInt(_stats.Damage * _playerStats.DamageMultiplier);
+        bullet.Initialize(finalDamage, _stats.BulletSpeed, _stats.BulletLifetime);
+        bullet.SetPiercing(_stats.IsPiercing);
         return bullet;
     }
 
     private bool IsCooldownReady()
     {
-        return Time.time >= _lastFireTime + _data.fireRate;
+        // 플레이어 공속 배율이 클수록 쿨다운 짧아짐
+        float cooldown = _stats.FireRate / Mathf.Max(0.01f, _playerStats.FireRateMultiplier);
+        return Time.time >= _lastFireTime + cooldown;
     }
 
-    public WeaponData GetData()
+    public WeaponRuntimeData GetStats()
     {
-        return _data;
+        return _stats;
     }
 }
