@@ -1,90 +1,63 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
-/// 적 오브젝트 풀링시스템
-/// 싱글톤패턴으로 구현
+/// 적 오브젝트 풀 (프리팹 종류별로 따로 관리)
 /// </summary>
 public class EnemyPool : MonoBehaviour
 {
-    private static EnemyPool _instance;
-    public static EnemyPool Instance
-    {
-        get { return _instance; }
-    }
-
-    private ObjectPool<EnemyController> _pool;
+    public static EnemyPool Instance { get; private set; }
 
     [Header("풀 설정")]
-    [SerializeField] private EnemyController _enemyPrefab;
-    [SerializeField] private EnemyData _enemyData;
-    [SerializeField] private int defaultCapacity = 30;
+    [SerializeField] private int defaultCapacity = 20;
     [SerializeField] private int maxSize = 100;
 
+    private readonly Dictionary<EnemyController, ObjectPool<EnemyController>> _pools = new();
+    private Transform _player;
 
-    private Transform _playerTransform;
+    public int ActiveCount { get; private set; } // 현재 살아있는 적 수 (전체)
 
-    public int ActiveCount => _pool.CountActive; // 현재 살아있는 적 수
-
-    private void Awake()
-    {
-        _instance = this;
-
-        _pool = new ObjectPool<EnemyController>(
-             createFunc: CreateEnemy,
-             actionOnGet: OnGetEnemy,
-             actionOnRelease: OnReleaseEnemy,
-             actionOnDestroy: OnDestroyEnemy,
-             defaultCapacity: defaultCapacity,
-             maxSize: maxSize
-         );
-    }
+    private void Awake() => Instance = this;
 
     private void Start()
     {
-        // 플레이어 태그로 플레이어 참조획득
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if(player != null)
-        {
-            _playerTransform = player.transform;
-        }
+        if (player != null) _player = player.transform;
     }
 
-    /// <summary>
-    /// 지정된 위치에 적 스폰
-    /// </summary>
-    public EnemyController Spawn(Vector3 position)
+    public EnemyController Spawn(EnemyController prefab, Vector3 position)
     {
-        EnemyController enemy = _pool.Get();
-        enemy.transform.position = position;
-        enemy.Initialize(_enemyData, _playerTransform);
+        EnemyController enemy = GetPool(prefab).Get();
+        enemy.Initialize(_player, position);
+        ActiveCount++;
         return enemy;
     }
 
     public void Release(EnemyController enemy)
     {
-        _pool.Release(enemy);
+        ActiveCount--;
+        _pools[enemy.Prefab].Release(enemy);
     }
 
-    private EnemyController CreateEnemy()
+    private ObjectPool<EnemyController> GetPool(EnemyController prefab)
     {
-        EnemyController enemy = Instantiate(_enemyPrefab);
-        enemy.SetPool(this);
-        return enemy;
-    }
+        if (_pools.TryGetValue(prefab, out var pool)) return pool;
 
-    private void OnGetEnemy(EnemyController enemy)
-    {
-        enemy.gameObject.SetActive(true);
-    }
+        pool = new ObjectPool<EnemyController>(
+            createFunc: () =>
+            {
+                EnemyController enemy = Instantiate(prefab, transform);
+                enemy.SetPool(this, prefab);
+                return enemy;
+            },
+            actionOnGet: e => e.gameObject.SetActive(true),
+            actionOnRelease: e => e.gameObject.SetActive(false),
+            actionOnDestroy: e => Destroy(e.gameObject),
+            defaultCapacity: defaultCapacity,
+            maxSize: maxSize);
 
-    private void OnReleaseEnemy(EnemyController enemy)
-    {
-        enemy.gameObject.SetActive(false);
-    }
-
-    private void OnDestroyEnemy(EnemyController enemy)
-    {
-        Destroy(enemy.gameObject);
+        _pools[prefab] = pool;
+        return pool;
     }
 }

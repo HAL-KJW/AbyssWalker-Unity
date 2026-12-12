@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 238384329}
   - component: {fileID: 238384328}
   m_Layer: 0
-  m_Name: 'EnemySpawner '
+  m_Name: EnemySpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,13 +148,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ed7e5d9b030e9e4eb70fe7258180b38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  entries:
+  - prefab: {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
+    weight: 2
+  - prefab: {fileID: 787866710314489925, guid: 4df4491247849814db074134eb7a574c, type: 3}
+    weight: 1
+  - prefab: {fileID: 787866710314489925, guid: dd421b6e5a4872141965d276e7136e16, type: 3}
+    weight: 1
   spawnInterval: 2
   spawnRadius: 15
   minSpawnRadius: 10
   maxEnemyCount: 10
-  spawnHeight: 2
+  navSampleRadius: 2
   difficultyInterval: 30
   spawnRateIncrease: 0.1
+  minSpawnInterval: 0.3
 --- !u!4 &238384329
 Transform:
   m_ObjectHideFlags: 0
@@ -182,6 +190,7 @@ GameObject:
   - component: {fileID: 285308250}
   - component: {fileID: 285308249}
   - component: {fileID: 285308248}
+  - component: {fileID: 285308252}
   m_Layer: 9
   m_Name: Ground
   m_TagString: Untagged
@@ -282,6 +291,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
+--- !u!114 &285308252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285308247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 513
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: c0beb08e32b29414d9f7970dc3974c1a, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &303234901
 GameObject:
   m_ObjectHideFlags: 0
@@ -1577,6 +1618,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1577489181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1577489183}
+  - component: {fileID: 1577489182}
+  m_Layer: 0
+  m_Name: EnemyBulletPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1577489182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577489181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba50cb25c46d4d2468264c87afdb3ff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletPool
+  owner: 1
+  _bulletPrefab: {fileID: 9071248155395416316, guid: bb3d9b2f30c203a43a35ddc10729049e, type: 3}
+  defaultCapacity: 20
+  maxSize: 50
+--- !u!4 &1577489183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577489181}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1585848054
 GameObject:
   m_ObjectHideFlags: 0
@@ -2225,8 +2314,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8c73b1c24372ee4699dc187845ade4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPool
-  _enemyPrefab: {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
-  _enemyData: {fileID: 11400000, guid: c8c63374c2136884a8f681f8fb1d1275, type: 2}
   defaultCapacity: 30
   maxSize: 100
 --- !u!4 &1765266630
@@ -2273,6 +2360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba50cb25c46d4d2468264c87afdb3ff9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
+  owner: 0
   _bulletPrefab: {fileID: 9071248155395416316, guid: 7ab26a8e48cce334d9d4860f5776b0e6, type: 3}
   defaultCapacity: 20
   maxSize: 50
@@ -2943,3 +3031,4 @@ SceneRoots:
   - {fileID: 1439400603}
   - {fileID: 1160524778}
   - {fileID: 993431604}
+  - {fileID: 1577489183}

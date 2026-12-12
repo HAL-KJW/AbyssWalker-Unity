@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
@@ -6,26 +6,25 @@ using UnityEngine.Pool;
 /// 총알 오브젝트 풀링 시스템을 관리하는 클래스
 /// </summary>
 
+public enum BulletOwner { Player, Enemy }
+
 public class BulletPool : MonoBehaviour
 {
-    private static BulletPool _instance;
-    // public static BulletPool Instance => _instance;
-    public static BulletPool Instance
-    {
-        get { return _instance; }
-    }
+    // 소유자별 풀 (플레이어 탄 / 적 탄)
+    private static readonly BulletPool[] Pools = new BulletPool[2];
+    public static BulletPool For(BulletOwner owner) => Pools[(int)owner];
 
     private ObjectPool<Bullet> _pool;
 
     [Header("풀 설정")]
+    [SerializeField] private BulletOwner owner = BulletOwner.Player;
     [SerializeField] private Bullet _bulletPrefab;
     [SerializeField] private int defaultCapacity = 20;
     [SerializeField] private int maxSize = 50;
 
     private void Awake()
     {
-        // 싱글톤 패턴 구현
-        _instance = this;
+        Pools[(int)owner] = this;
 
         _pool = new ObjectPool<Bullet>(
             createFunc: CreateBullet,

@@ -1,0 +1,60 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+/// <summary>
+/// 돌진: 예고 후 정면으로 직선 돌진, 부딪히면 1회 데미지
+/// NavMesh 위에서만 이동 (벽 통과 방지)
+/// </summary>
+[RequireComponent(typeof(NavMeshAgent))]
+public class ChargeEnemyAttack : EnemyAttackBase
+{
+    [SerializeField] private float chargeDistance = 7f;
+    [SerializeField] private float chargeSpeed = 16f;
+    [Tooltip("돌진 판정 반경")]
+    [SerializeField] private float hitRadius = 0.8f;
+
+    private static readonly Collider[] HitBuffer = new Collider[4];
+
+    private NavMeshAgent _agent;
+    private float _traveled;
+    private bool _hasHit;
+
+    protected override float TelegraphLength => chargeDistance;
+    protected override float TelegraphWidth => hitRadius * 2f;
+
+    private void Awake() => _agent = GetComponent<NavMeshAgent>();
+
+    public override void Execute(Transform target)
+    {
+        base.Execute(target);
+        _traveled = 0f;
+        _hasHit = false;
+    }
+
+    public override bool Tick(float deltaTime)
+    {
+        float step = chargeSpeed * deltaTime;
+        Vector3 before = transform.position;
+        _agent.Move(transform.forward * step);
+        float moved = (transform.position - before).magnitude;
+        _traveled += step;
+
+        if (!_hasHit) CheckHit();
+
+        // 거리 다 갔거나 벽에 막히면 종료
+        return _traveled >= chargeDistance || moved < step * 0.1f;
+    }
+
+    private void CheckHit()
+    {
+        int count = Physics.OverlapSphereNonAlloc(transform.position, hitRadius, HitBuffer, targetMask, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+        {
+            IDamageable damageable = HitBuffer[i].GetComponentInParent<IDamageable>();
+            if (damageable == null) continue;
+            damageable.TakeDamage(Damage);
+            _hasHit = true;
+            return;
+        }
+    }
+}

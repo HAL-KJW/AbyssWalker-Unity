@@ -121,7 +121,7 @@ public class RangedWeapon : Weapon
 
     private void SpawnBullet(Quaternion rotation, int damage)
     {
-        Bullet bullet = BulletPool.Instance.Get();
+        Bullet bullet = BulletPool.For(BulletOwner.Player).Get();
         bullet.transform.SetPositionAndRotation(firePoint.position, rotation);
         bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime);
         bullet.SetPiercing(_rangedStats.IsPiercing);
