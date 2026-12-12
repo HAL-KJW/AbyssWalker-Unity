@@ -1,23 +1,31 @@
-using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
-/// 방 클리어 보상 오브젝트. 가까이서 E를 누르면 3택 UI 요청
+/// 방 클리어 보상 오브젝트. 가까이서 E를 누르면 보상 획득
 /// </summary>
 [RequireComponent(typeof(Collider))]
 public class RewardPickup : MonoBehaviour
 {
-    [SerializeField] private UpgradePool pool;
-    [Tooltip("가까이 가면 보이는 안내 (E)")]
+    [Tooltip("던전에서 정해주지 않을 때 쓰는 기본 보상")]
+    [SerializeField] private RewardData reward;
+    [Tooltip("가까이 가면 보이는 안내")]
     [SerializeField] private GameObject prompt;
-
-    /// <summary>
-    /// 3택 UI가 받는 요청 (풀, 받는 플레이어)
-    /// </summary>
-    public static event Action<UpgradePool, PlayerUpgrades> Requested;
+    [SerializeField] private Text promptText;
+    [SerializeField] private string promptFormat = "[E] {0}";
 
     private InputReader _input;
     private PlayerUpgrades _player;
+
+    public RewardData Reward => reward;
+
+    public void SetReward(RewardData value)
+    {
+        reward = value;
+        if (promptText != null && reward != null) promptText.text = string.Format(promptFormat, reward.displayName);
+    }
+
+    private void Awake() => SetReward(reward);
 
     private void OnEnable()
     {
@@ -46,8 +54,9 @@ public class RewardPickup : MonoBehaviour
 
     private void Interact()
     {
-        Requested?.Invoke(pool, _player);
-        gameObject.SetActive(false); // 한 번만
+        PlayerUpgrades player = _player;
+        gameObject.SetActive(false); // 한 번만 (Unbind 호출됨)
+        if (reward != null) reward.Claim(player);
     }
 
     private void Unbind()

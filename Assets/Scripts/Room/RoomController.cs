@@ -15,10 +15,12 @@ public class RoomController : MonoBehaviour
 
     [Header("방 구성 (씬/프리팹에서 배치)")]
     [SerializeField] private RoomDoor[] entranceDoors;
-    [SerializeField] private RoomDoor[] exitDoors;
+    [SerializeField] private RoomExit[] exits;
     [SerializeField] private Transform[] spawnPoints;
-    [Tooltip("클리어 시 켜지는 보상 자리 (임시)")]
-    [SerializeField] private GameObject rewardPlaceholder;
+    [Tooltip("입장 시 플레이어 위치")]
+    [SerializeField] private Transform playerSpawn;
+    [Tooltip("클리어 시 켜지는 보상 오브젝트")]
+    [SerializeField] private RewardPickup rewardPickup;
 
     [Header("소환 예고")]
     [SerializeField] private SpawnMarker spawnMarkerPrefab;
@@ -27,8 +29,11 @@ public class RoomController : MonoBehaviour
     private int _waveIndex = -1;
     private int _alive;          // 살아있는 적 + 소환 대기 중인 적
     private int _spawnPointCursor;
+    private bool _hasReward = true;
 
     public State CurrentState { get; private set; } = State.Waiting;
+    public RoomExit[] Exits => exits;
+    public Transform PlayerSpawn => playerSpawn;
 
     public event Action OnRoomStarted;
     public event Action<int> OnWaveStarted; // 웨이브 번호(0부터)
@@ -43,8 +48,17 @@ public class RoomController : MonoBehaviour
             m => Destroy(m.gameObject),
             defaultCapacity: 8);
 
-        if (rewardPlaceholder != null) rewardPlaceholder.SetActive(false);
-        SetDoors(exitDoors, false);
+        if (rewardPickup != null) rewardPickup.gameObject.SetActive(false);
+        foreach (RoomExit exit in exits) exit.Door.SetOpen(false);
+    }
+
+    /// <summary>
+    /// 이 방의 클리어 보상 (null이면 보상 없음)
+    /// </summary>
+    public void SetReward(RewardData reward)
+    {
+        _hasReward = reward != null;
+        if (_hasReward) rewardPickup.SetReward(reward);
     }
 
     /// <summary>
@@ -114,8 +128,9 @@ public class RoomController : MonoBehaviour
     {
         if (_alive > 0) return; // 마지막 웨이브는 전멸해야 클리어
         CurrentState = State.Cleared;
-        if (rewardPlaceholder != null) rewardPlaceholder.SetActive(true);
-        SetDoors(exitDoors, true);
+        if (rewardPickup != null && _hasReward) rewardPickup.gameObject.SetActive(true);
+        foreach (RoomExit exit in exits)
+            if (exit.IsUsed) exit.Door.SetOpen(true);
         OnRoomCleared?.Invoke();
     }
 

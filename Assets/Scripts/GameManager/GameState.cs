@@ -6,5 +6,6 @@ public enum GameState
     Playing,
     Paused,
     Reward,
-    GameOver
+    GameOver,
+    Cleared  // 던전 클리어
 }

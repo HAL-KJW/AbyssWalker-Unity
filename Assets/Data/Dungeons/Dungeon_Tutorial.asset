@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 731ce374e85a56f41ae77f73f0e3b11d, type: 3}
+  m_Name: Dungeon_Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonData
+  displayName: "\uD29C\uD1A0\uB9AC\uC5BC"
+  combatRoomCount: 4
+  roomPool:
+  - {fileID: 1040131956420090315, guid: ff3ed59b649b2884ca9661135be91e44, type: 3}
+  - {fileID: 3044416112404522111, guid: 11df4a0fbdf43014eaa6a085c4da0c0e, type: 3}
+  - {fileID: 835723010092635308, guid: abc8b9db3d2732840b208074c7b8aae3, type: 3}
+  finalRoom: {fileID: 731492624732486266, guid: 36878b65e2706974ab0f783590faa598, type: 3}
+  firstReward: {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}
+  rewardPool:
+  - {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}
+  - {fileID: 11400000, guid: fabd333124098e24ebb3ee41754dfaac, type: 2}

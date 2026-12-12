@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a937342d98a6b74fa07a604ce94d1e5, type: 3}
-  m_Name: Room_Test
+  m_Name: Room_A
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   waves:
   - groups:

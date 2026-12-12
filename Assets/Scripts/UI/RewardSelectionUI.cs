@@ -17,8 +17,8 @@ public class RewardSelectionUI : MonoBehaviour
     private PlayerUpgrades _player;
 
     private void Awake() => panel.SetActive(false);
-    private void OnEnable() => RewardPickup.Requested += Open;
-    private void OnDisable() => RewardPickup.Requested -= Open;
+    private void OnEnable() => UpgradeReward.Requested += Open;
+    private void OnDisable() => UpgradeReward.Requested -= Open;
 
     private void Open(UpgradePool pool, PlayerUpgrades player)
     {
