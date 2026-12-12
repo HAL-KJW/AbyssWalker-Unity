@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 
 /// <summary>
@@ -24,10 +24,12 @@ public class PlayerHealth : MonoBehaviour,IDamageable
     {
         _currentHealth = _playerStats.RuntimeData.MaxHealth;
         _isDead = false;
+        OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // UI 초기값
     }
 
     public void TakeDamage(int damage)
     {
+        if (_isDead) return;
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0); // 체력이 0 아래로 내려가지 않도록
 

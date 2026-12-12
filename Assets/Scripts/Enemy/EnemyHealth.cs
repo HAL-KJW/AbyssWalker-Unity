@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System;
 
 /// <summary>
@@ -16,6 +16,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public event Action OnDeath;
 
     /// <summary>
+    /// 피격 시 호출 (피격 이펙트용)
+    /// </summary>
+    public event Action OnDamaged;
+
+    /// <summary>
     /// EnemyData의 maxHealth로 체력 초기화
     /// </summary>
     public void Initialize(int maxHealth)
@@ -30,6 +35,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (_isDead) return;
 
         _currenHealth -= damage;
+
+        OnDamaged?.Invoke();
 
         if(_currenHealth <= 0)
         {

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Pool;
 
 /// <summary>
@@ -21,10 +21,10 @@ public class EnemyPool : MonoBehaviour
     [SerializeField] private int defaultCapacity = 30;
     [SerializeField] private int maxSize = 100;
 
-    [Header("참조")]
-    [SerializeField] private ExperienceSystem _expSystem;
 
     private Transform _playerTransform;
+
+    public int ActiveCount => _pool.CountActive; // 현재 살아있는 적 수
 
     private void Awake()
     {
@@ -47,11 +47,6 @@ public class EnemyPool : MonoBehaviour
         if(player != null)
         {
             _playerTransform = player.transform;
-
-            if (_expSystem == null)
-            {
-                _expSystem = player.GetComponent<ExperienceSystem>();
-            }
         }
     }
 
@@ -62,7 +57,7 @@ public class EnemyPool : MonoBehaviour
     {
         EnemyController enemy = _pool.Get();
         enemy.transform.position = position;
-        enemy.Initialize(_enemyData, _playerTransform, _expSystem);
+        enemy.Initialize(_enemyData, _playerTransform);
         return enemy;
     }
 

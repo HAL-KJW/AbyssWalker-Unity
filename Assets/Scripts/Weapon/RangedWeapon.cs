@@ -17,6 +17,7 @@ public class RangedWeapon : Weapon
     public bool IsReloading { get; private set; }
 
     public event Action<int, int> OnAmmoChanged; // (현재 탄약, 탄창 크기) - UI용
+    public event Action<bool> OnReloadStateChanged; // 장전 시작(true)/종료(false) - UI용
 
     public override void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
     {
@@ -34,8 +35,8 @@ public class RangedWeapon : Weapon
     {
         if (IsReloading || CurrentAmmo >= _rangedStats.MagazineSize) return;
 
-        IsReloading = true;
         _reloadEndTime = Time.time + _rangedStats.ReloadTime;
+        SetReloading(true);
     }
 
     /// <summary>
@@ -43,7 +44,7 @@ public class RangedWeapon : Weapon
     /// </summary>
     public void Refill()
     {
-        IsReloading = false;
+        SetReloading(false);
         CurrentAmmo = _rangedStats.MagazineSize;
         NotifyAmmo();
     }
@@ -58,7 +59,7 @@ public class RangedWeapon : Weapon
 
     public override void OnUnequip()
     {
-        IsReloading = false; // 교체하면 장전 취소 (다시 꺼낼 때 Refill)
+        SetReloading(false); // 교체하면 장전 취소 (다시 꺼낼 때 Refill)
         base.OnUnequip();
     }
 
@@ -124,6 +125,13 @@ public class RangedWeapon : Weapon
         bullet.transform.SetPositionAndRotation(firePoint.position, rotation);
         bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime);
         bullet.SetPiercing(_rangedStats.IsPiercing);
+    }
+
+    private void SetReloading(bool value)
+    {
+        if (IsReloading == value) return;
+        IsReloading = value;
+        OnReloadStateChanged?.Invoke(value);
     }
 
     private void NotifyAmmo() => OnAmmoChanged?.Invoke(CurrentAmmo, _rangedStats.MagazineSize);

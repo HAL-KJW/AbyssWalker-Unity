@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -14,6 +15,8 @@ public class MeleeWeapon : Weapon
     private MeleeWeaponRuntimeData _meleeStats;
     private PlayerStamina _stamina;
     private float _nextHitMultiplier = 1f; // 다음 1타 추가 배율 (교체 스킬 등)
+
+    public event Action<float, float> OnSwing; // (범위, 각도) - 휘두르기 이펙트용
 
     // 컴포넌트를 처음 붙일 때 기본 타격 레이어 지정
     private void Reset() => hitMask = LayerMask.GetMask("Enemy");
@@ -51,6 +54,7 @@ public class MeleeWeapon : Weapon
         Vector3 origin = Owner.position;
         Vector3 forward = Owner.forward;
         float halfAngle = _meleeStats.AttackAngle * 0.5f;
+        OnSwing?.Invoke(_meleeStats.AttackRange, _meleeStats.AttackAngle);
 
         int count = Physics.OverlapSphereNonAlloc(origin, _meleeStats.AttackRange, HitBuffer, hitMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)

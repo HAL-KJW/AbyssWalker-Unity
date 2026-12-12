@@ -83,6 +83,7 @@ GameObject:
   - component: {fileID: 7666049173667832845}
   - component: {fileID: 2628819172477684565}
   - component: {fileID: 787866710314489925}
+  - component: {fileID: 9137230008920999561}
   m_Layer: 7
   m_Name: Enemy(Basic)
   m_TagString: Untagged
@@ -262,3 +263,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   _enemyData: {fileID: 11400000, guid: c8c63374c2136884a8f681f8fb1d1275, type: 2}
+--- !u!114 &9137230008920999561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8858209732555349060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53666893d23aa0844a4807edc63c49ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  duration: 0.08

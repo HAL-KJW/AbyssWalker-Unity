@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 적 스폰 클래스
@@ -11,7 +11,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float spawnInterval = 2f;   // 스폰 간격
     [SerializeField] private float spawnRadius = 15f;    // 플레이어로부터의 스폰거리
     [SerializeField] private float minSpawnRadius = 10f; // 플레이어로부터의 최소 스폰거리
-    [SerializeField] private float maxEnemyCount = 2f;   // 최대 적 수
+    [SerializeField] private int maxEnemyCount = 10;     // 동시에 살아있을 수 있는 최대 적 수
     [SerializeField] private float spawnHeight = 2f;     // 바닥 체크용 Raycast 시작 높이
 
     [Header("웨이브 설정")]
@@ -21,7 +21,6 @@ public class EnemySpawner : MonoBehaviour
     private Transform _playerTransform;
     private float _spawnTimer;
     private float _difficultyTimer;
-    private int _currentEnemyCount;
 
     private void Start()
     {
@@ -64,6 +63,8 @@ public class EnemySpawner : MonoBehaviour
         _spawnTimer += Time.deltaTime;
         if (_spawnTimer < spawnInterval) return; 
         _spawnTimer = 0f;
+
+        if (EnemyPool.Instance.ActiveCount >= maxEnemyCount) return; // 최대 수 도달 시 스폰 안 함
 
         SpawnEnemy();
     }

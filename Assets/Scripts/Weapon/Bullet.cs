@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 총알의 이동, 수명, 충돌 처리를 담당하는 클래스
@@ -7,6 +7,7 @@
 public class Bullet : MonoBehaviour
 {
     private Rigidbody _rigidbody;
+    private TrailRenderer _trail; // 없어도 동작 (선택)
     private int _damage;
     private float _speed;
     private bool _isPiercing; // 관통 여부
@@ -16,6 +17,7 @@ public class Bullet : MonoBehaviour
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
+        _trail = GetComponent<TrailRenderer>();
         InitializeRigidbody();
     }
 
@@ -37,6 +39,7 @@ public class Bullet : MonoBehaviour
         _isPiercing = false; 
         _isReleased = false;
         ApplyVelocity();
+        if (_trail != null) _trail.Clear(); // 풀 재사용 시 이전 꼬리 제거
         CancelInvoke(); // 이전 ReturnToPool 호출 취소
         Invoke(nameof(ReturnToPool), lifeTime); // 일정 시간 후 풀로 반환
     }

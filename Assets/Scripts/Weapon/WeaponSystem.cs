@@ -30,6 +30,8 @@ public class WeaponSystem : MonoBehaviour
     private readonly Dictionary<WeaponType, WeaponRuntimeData> _runtimeByType = new();
 
     public Weapon CurrentWeapon { get; private set; }
+    public RangedWeapon Ranged => rangedWeapon;
+    public float SwapCooldown => swapCooldown;
     public bool IsSwapLocked { get; set; } // 회피 중 등 외부에서 교체 잠금
     public float SwapCooldownRemaining => Mathf.Max(0f, _nextSwapTime - Time.time);
 
@@ -62,9 +64,9 @@ public class WeaponSystem : MonoBehaviour
         Weapon next = CurrentWeapon == rangedWeapon ? meleeWeapon : rangedWeapon;
         if (next == null || next.Stats == null) return false;
 
+        _nextSwapTime = Time.time + swapCooldown; // 교체 이벤트보다 먼저 설정 (UI가 쿨타임을 읽음)
         CurrentWeapon.OnUnequip();
         Equip(next, true);
-        _nextSwapTime = Time.time + swapCooldown;
         return true;
     }
 
