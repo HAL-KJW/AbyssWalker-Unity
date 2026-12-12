@@ -12,6 +12,8 @@ public class HitFlash : MonoBehaviour
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float duration = 0.08f;
     [SerializeField] private float blinkInterval = 0f; // 0이면 한 번만 번쩍
+    [Tooltip("번쩍일 렌더러 (비우면 자식 전부)")]
+    [SerializeField] private Renderer[] targets;
 
     private IDamageNotifier _notifier;
     private Renderer[] _renderers;
@@ -22,7 +24,7 @@ public class HitFlash : MonoBehaviour
     private void Awake()
     {
         _notifier = GetComponent<IDamageNotifier>();
-        _renderers = GetComponentsInChildren<Renderer>();
+        _renderers = targets != null && targets.Length > 0 ? targets : GetComponentsInChildren<Renderer>();
         _block = new MaterialPropertyBlock();
         _block.SetColor(BaseColorId, flashColor);
         if (_notifier != null) _notifier.OnDamaged += Flash;
