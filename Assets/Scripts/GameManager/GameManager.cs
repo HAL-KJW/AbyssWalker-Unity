@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,7 +18,7 @@ public class GameManager : MonoBehaviour
         get
         {
             return CurrentState == GameState.Paused
-                || CurrentState == GameState.LevelUp
+                || CurrentState == GameState.Reward
                 || CurrentState == GameState.GameOver;
         }
     }
@@ -74,7 +74,7 @@ public class GameManager : MonoBehaviour
 
     public void ResumeGame()
     {
-        if (CurrentState != GameState.Paused && CurrentState != GameState.LevelUp) return;
+        if (CurrentState != GameState.Paused && CurrentState != GameState.Reward) return;
         SetState(GameState.Playing);
     }
 

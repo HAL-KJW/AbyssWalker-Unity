@@ -23,8 +23,11 @@ public class RangedWeapon : Weapon
     {
         base.Initialize(stats, owner, playerStats);
         _rangedStats = (RangedWeaponRuntimeData)stats;
+        _rangedStats.OnStatsChanged += NotifyAmmo; // 탄창 강화 시 UI 갱신
         Refill();
     }
+
+    public RangedWeaponRuntimeData RangedStats => _rangedStats;
 
     private void Update()
     {

@@ -16,6 +16,7 @@ public class InputReader : MonoBehaviour
     public event Action OnSwapPressed;
     public event Action OnReloadPressed;
     public event Action OnDodgePressed;
+    public event Action OnInteractPressed;
 
     private PlayerInputActions _inputActions;
 
@@ -36,6 +37,7 @@ public class InputReader : MonoBehaviour
         player.Swap.performed += OnSwap;
         player.Reload.performed += OnReload;
         player.Dodge.performed += OnDodge;
+        player.Interact.performed += OnInteract;
         _inputActions.Enable();
     }
 
@@ -52,6 +54,7 @@ public class InputReader : MonoBehaviour
         player.Swap.performed -= OnSwap;
         player.Reload.performed -= OnReload;
         player.Dodge.performed -= OnDodge;
+        player.Interact.performed -= OnInteract;
         _inputActions.Disable();
     }
 
@@ -78,4 +81,5 @@ public class InputReader : MonoBehaviour
     private void OnSwap(InputAction.CallbackContext context) => OnSwapPressed?.Invoke();
     private void OnReload(InputAction.CallbackContext context) => OnReloadPressed?.Invoke();
     private void OnDodge(InputAction.CallbackContext context) => OnDodgePressed?.Invoke();
+    private void OnInteract(InputAction.CallbackContext context) => OnInteractPressed?.Invoke();
 }

@@ -31,6 +31,7 @@ public class WeaponSystem : MonoBehaviour
 
     public Weapon CurrentWeapon { get; private set; }
     public RangedWeapon Ranged => rangedWeapon;
+    public MeleeWeapon Melee => meleeWeapon;
     public float SwapCooldown => swapCooldown;
     public bool IsSwapLocked { get; set; } // 회피 중 등 외부에서 교체 잠금
     public float SwapCooldownRemaining => Mathf.Max(0f, _nextSwapTime - Time.time);
