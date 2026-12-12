@@ -44,5 +44,17 @@ public class PlayerStamina : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// 지속 소모 (달리기 등). 남은 만큼만 깎고, 바닥나면 false
+    /// </summary>
+    public bool Drain(float amount)
+    {
+        if (Current <= 0f) return false;
+        Current = Mathf.Max(0f, Current - amount);
+        _regenResumeTime = Time.time + regenDelay;
+        Notify();
+        return Current > 0f;
+    }
+
     private void Notify() => OnStaminaChanged?.Invoke(Current, Max);
 }

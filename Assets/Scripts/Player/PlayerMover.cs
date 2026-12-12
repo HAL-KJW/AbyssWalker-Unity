@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 플레이어 이동을 담당하는 클래스
@@ -33,10 +33,10 @@ public class PlayerMover : MonoBehaviour
     /// 입력 캐릭터 이동
     /// </summary>
     /// <param name="moveInput"> InputReader에서 받은 입력값(정규화된 Vector2)</param>
-    public void Move(Vector2 moveInput)
+    public void Move(Vector2 moveInput, float speedMultiplier = 1f)
     {
         Vector3 moveDirection = ConvertToWorldDirection(moveInput);
-        ApplyMovement(moveDirection);
+        ApplyMovement(moveDirection, speedMultiplier);
     }
 
     /// <summary>
@@ -53,9 +53,9 @@ public class PlayerMover : MonoBehaviour
     /// velocity 방식: AddForce보다 반응성이 좋아 액션 게임에 적합합니다
     /// Y축(중력)은 유지하면서 XZ축만 이동에 사용
     /// </summary>
-    private void ApplyMovement(Vector3 direction)
+    private void ApplyMovement(Vector3 direction, float speedMultiplier)
     {
-        float speed = _stats.RuntimeData.MoveSpeed;
+        float speed = _stats.RuntimeData.MoveSpeed * speedMultiplier;
         Vector3 velocity = direction * speed;
         _rigidbody.linearVelocity = new Vector3(velocity.x, _rigidbody.linearVelocity.y, velocity.z);
     }

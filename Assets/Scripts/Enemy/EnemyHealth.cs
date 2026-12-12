@@ -4,7 +4,7 @@ using System;
 /// <summary>
 /// 적 체력 관리 클래스
 /// </summary>
-public class EnemyHealth : MonoBehaviour, IDamageable
+public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
 {
     private int _maxHealth;
     private int _currenHealth;

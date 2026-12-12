@@ -8,12 +8,16 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerMover))]
 [RequireComponent(typeof(PlayerRotator))]
 [RequireComponent(typeof(WeaponSystem))]
+[RequireComponent(typeof(PlayerDodge))]
+[RequireComponent(typeof(PlayerSprint))]
 public class PlayerController : MonoBehaviour
 {
     private InputReader _inputReader;
     private PlayerMover _playerMover;
     private PlayerRotator _playerRotator;
     private WeaponSystem _weaponSystem;
+    private PlayerDodge _dodge;
+    private PlayerSprint _sprint;
 
     private static bool IsPaused => GameManager.Instance != null && GameManager.Instance.IsPaused;
 
@@ -23,23 +27,27 @@ public class PlayerController : MonoBehaviour
         _playerMover = GetComponent<PlayerMover>();
         _playerRotator = GetComponent<PlayerRotator>();
         _weaponSystem = GetComponent<WeaponSystem>();
+        _dodge = GetComponent<PlayerDodge>();
+        _sprint = GetComponent<PlayerSprint>();
     }
 
     private void OnEnable()
     {
         _inputReader.OnSwapPressed += HandleSwap;
         _inputReader.OnReloadPressed += HandleReload;
+        _inputReader.OnDodgePressed += HandleDodge;
     }
 
     private void OnDisable()
     {
         _inputReader.OnSwapPressed -= HandleSwap;
         _inputReader.OnReloadPressed -= HandleReload;
+        _inputReader.OnDodgePressed -= HandleDodge;
     }
 
     private void Update()
     {
-        if (IsPaused) return;
+        if (IsPaused || _dodge.IsDodging) return; // 회피 중에는 조준·공격 불가
 
         _playerRotator.RotateTowardsMouse(_inputReader.MousePosition);
         _weaponSystem.TryAttack(_inputReader.IsAttackPressed);
@@ -48,12 +56,25 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         // 물리 이동은 FixedUpdate에서 처리
-        _playerMover.Move(_inputReader.MoveInput);
+        if (_dodge.IsDodging) return; // 회피 중 이동은 PlayerDodge가 담당
+
+        Vector2 input = _inputReader.MoveInput;
+        float speedMultiplier = _sprint.Tick(_inputReader.IsSprintPressed, input.sqrMagnitude > 0.01f, Time.fixedDeltaTime);
+        _playerMover.Move(input, speedMultiplier);
     }
 
     private void HandleSwap()
     {
         if (!IsPaused) _weaponSystem.TrySwap();
+    }
+
+    private void HandleDodge()
+    {
+        if (IsPaused || _weaponSystem.CurrentWeapon == null) return;
+
+        Vector2 input = _inputReader.MoveInput;
+        Vector3 direction = new Vector3(input.x, 0f, input.y); // 입력 없으면 PlayerDodge가 정면 사용
+        _dodge.TryDodge(direction, _weaponSystem.CurrentWeapon.Data.dodgeType);
     }
 
     private void HandleReload()

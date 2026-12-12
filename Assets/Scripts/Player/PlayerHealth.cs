@@ -6,11 +6,17 @@ using System;
 /// PlayerStats에서 참조
 /// </summary>
 [RequireComponent(typeof(PlayerStats))]
-public class PlayerHealth : MonoBehaviour,IDamageable
+public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
 {
     private PlayerStats _playerStats;
     private int _currentHealth;
     private bool _isDead;
+    private float _invincibleUntil;
+
+    [SerializeField] private float hitInvincibleTime = 0.5f; // 피격 후 무적 시간
+
+    public bool IsInvincible => Time.time < _invincibleUntil;
+    public event Action OnDamaged; // 피격 이펙트용
 
     public event Action OnDeath; // 플레이어 사망 이벤트
     public event Action<int, int> OnHealthChanged; //  (현재HP, 최대HP) - UI용
@@ -29,12 +35,14 @@ public class PlayerHealth : MonoBehaviour,IDamageable
 
     public void TakeDamage(int damage)
     {
-        if (_isDead) return;
+        if (_isDead || IsInvincible) return;
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0); // 체력이 0 아래로 내려가지 않도록
 
         Debug.Log($"[Player] HP: {_currentHealth}/{_playerStats.RuntimeData.MaxHealth}"); // 디버그 로그로 체력 상태 출력
         OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // 체력 변경 이벤트 호출
+        OnDamaged?.Invoke();
+        GrantInvincibility(hitInvincibleTime);
 
         if(_currentHealth <= 0)
         {
@@ -48,6 +56,14 @@ public class PlayerHealth : MonoBehaviour,IDamageable
 
             Debug.Log("[Player] 플레이어 사망");
         }
+    }
+
+    /// <summary>
+    /// 일정 시간 무적 (회피, 피격 후). 더 긴 쪽 유지
+    /// </summary>
+    public void GrantInvincibility(float duration)
+    {
+        _invincibleUntil = Mathf.Max(_invincibleUntil, Time.time + duration);
     }
 
     /// <summary>

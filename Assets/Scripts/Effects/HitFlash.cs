@@ -1,49 +1,64 @@
 using UnityEngine;
 
 /// <summary>
-/// 피격 시 잠깐 하얗게 번쩍이는 이펙트
+/// 피격 시 번쩍이는 이펙트 (적·플레이어 공용)
+/// blinkInterval > 0 이면 지속 시간 동안 깜빡임 (플레이어 무적 표시)
 /// 머티리얼 복제 없이 MaterialPropertyBlock 사용
 /// </summary>
-[RequireComponent(typeof(EnemyHealth))]
 public class HitFlash : MonoBehaviour
 {
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float duration = 0.08f;
+    [SerializeField] private float blinkInterval = 0f; // 0이면 한 번만 번쩍
 
-    private EnemyHealth _health;
+    private IDamageNotifier _notifier;
     private Renderer[] _renderers;
     private MaterialPropertyBlock _block;
-    private float _endTime;
+    private float _startTime;
+    private bool _isFlashOn;
 
     private void Awake()
     {
-        _health = GetComponent<EnemyHealth>();
+        _notifier = GetComponent<IDamageNotifier>();
         _renderers = GetComponentsInChildren<Renderer>();
         _block = new MaterialPropertyBlock();
         _block.SetColor(BaseColorId, flashColor);
-        _health.OnDamaged += Flash;
+        if (_notifier != null) _notifier.OnDamaged += Flash;
         enabled = false; // 번쩍이는 동안만 Update 실행
     }
 
-    private void OnDestroy() => _health.OnDamaged -= Flash;
+    private void OnDestroy()
+    {
+        if (_notifier != null) _notifier.OnDamaged -= Flash;
+    }
 
     private void Flash()
     {
-        _endTime = Time.time + duration;
-        for (int i = 0; i < _renderers.Length; i++) _renderers[i].SetPropertyBlock(_block);
+        _startTime = Time.time;
+        SetFlash(true);
         enabled = true;
     }
 
     private void Update()
     {
-        if (Time.time >= _endTime) enabled = false;
+        float elapsed = Time.time - _startTime;
+        if (elapsed >= duration) { enabled = false; return; }
+        if (blinkInterval > 0f) SetFlash(((int)(elapsed / blinkInterval) & 1) == 0);
     }
 
     // 끝나거나 풀로 돌아가면 원래 색으로 복구
-    private void OnDisable()
+    private void OnDisable() => SetFlash(false);
+
+    private void SetFlash(bool on)
     {
-        for (int i = 0; i < _renderers.Length; i++) _renderers[i].SetPropertyBlock(null);
+        if (_isFlashOn == on) return;
+        _isFlashOn = on;
+        for (int i = 0; i < _renderers.Length; i++)
+        {
+            if (_renderers[i] is TrailRenderer) continue; // 트레일은 제외
+            _renderers[i].SetPropertyBlock(on ? _block : null);
+        }
     }
 }
