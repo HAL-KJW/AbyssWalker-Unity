@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShadowStabSkill
   blinkBlockMask:
     serializedVersion: 2
-    m_Bits: 129
+    m_Bits: 4225
+  blinkRadius: 0.5
+  blinkBottom: -0.6
+  blinkTop: 0.6
+  blinkSkin: 0.1
   dashDistance: 3
   damageMultiplier: 1.5
   nextHitMultiplier: 2

@@ -21,11 +21,16 @@ public readonly struct SwapSkillContext
 /// </summary>
 public abstract class SwapSkill : ScriptableObject
 {
-    [SerializeField] private LayerMask blinkBlockMask; // 순간이동을 막는 레이어 (벽, 적)
-
-    private const float BlinkRadius = 0.3f;
-    private const float BlinkSkin = 0.1f;   // 벽에 박히지 않도록 남기는 거리
-    private const float BlinkHeight = 0.5f; // 바닥에 걸리지 않도록 띄우는 높이
+    [Header("순간이동 판정")]
+    [Tooltip("순간이동을 막는 레이어 (벽, 장애물, 적)")]
+    [SerializeField] private LayerMask blinkBlockMask;
+    [Tooltip("판정 캡슐 반경 (플레이어 캡슐 반경과 같게)")]
+    [SerializeField] private float blinkRadius = 0.5f;
+    [Tooltip("판정 캡슐 아래·위 끝 높이 (플레이어 중심 기준). 낮은 상자·벽도 걸리게")]
+    [SerializeField] private float blinkBottom = -0.6f;
+    [SerializeField] private float blinkTop = 0.6f;
+    [Tooltip("벽에 박히지 않도록 남기는 거리")]
+    [SerializeField] private float blinkSkin = 0.1f;
 
     public abstract void Execute(in SwapSkillContext context);
 
@@ -38,10 +43,12 @@ public abstract class SwapSkill : ScriptableObject
         if (direction.sqrMagnitude < 0.0001f) return;
         direction.Normalize();
 
-        Vector3 origin = owner.position + Vector3.up * BlinkHeight;
-        if (Physics.SphereCast(origin, BlinkRadius, direction, out RaycastHit hit, distance, blinkBlockMask, QueryTriggerInteraction.Ignore))
+        // 플레이어 몸 높이만큼 캡슐로 검사 (낮은 장애물도 통과 못 함)
+        Vector3 bottom = owner.position + Vector3.up * blinkBottom;
+        Vector3 top = owner.position + Vector3.up * blinkTop;
+        if (Physics.CapsuleCast(bottom, top, blinkRadius, direction, out RaycastHit hit, distance, blinkBlockMask, QueryTriggerInteraction.Ignore))
         {
-            distance = Mathf.Max(0f, hit.distance - BlinkSkin);
+            distance = Mathf.Max(0f, hit.distance - blinkSkin);
         }
 
         owner.position += direction * distance;
