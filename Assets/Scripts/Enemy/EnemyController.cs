@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -25,6 +26,8 @@ public class EnemyController : MonoBehaviour
 
     public State CurrentState { get; private set; }
     public EnemyController Prefab { get; private set; } // 어느 풀로 돌아갈지
+
+    public event Action<EnemyController> OnDied; // 방 진행 체크용
 
     private void Awake()
     {
@@ -155,6 +158,7 @@ public class EnemyController : MonoBehaviour
     private void HandleDeath()
     {
         ChangeState(State.Dead);
+        OnDied?.Invoke(this);
         if (_pool != null) _pool.Release(this);
         else gameObject.SetActive(false);
     }
