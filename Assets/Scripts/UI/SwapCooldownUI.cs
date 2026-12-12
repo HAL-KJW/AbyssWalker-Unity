@@ -11,7 +11,8 @@ public class SwapCooldownUI : MonoBehaviour
     [SerializeField] private Image cooldownFill; // 남은 쿨타임 비율
     [SerializeField] private Text label;
 
-    private const string ReadyText = "Q READY"; // 기본 폰트 호환 위해 영문
+    [Tooltip("쿨타임이 없을 때 표시 문구")]
+    [SerializeField] private string readyText = "Q READY";
     private int _shownTenths = -1; // 표시 중인 값 (0.1초 단위) - 바뀔 때만 문자열 생성
 
     private void Awake()
@@ -45,7 +46,7 @@ public class SwapCooldownUI : MonoBehaviour
     private void SetReady()
     {
         cooldownFill.fillAmount = 0f;
-        label.text = ReadyText;
+        label.text = readyText;
         _shownTenths = -1;
         enabled = false;
     }

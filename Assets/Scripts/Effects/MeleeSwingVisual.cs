@@ -8,15 +8,15 @@ using UnityEngine;
 public class MeleeSwingVisual : MonoBehaviour
 {
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-    private const int Segments = 16; // 부채꼴 분할 수
-
-    [SerializeField] private Material material;
+    [Tooltip("씬의 SwingArc 자식 (높이·머티리얼은 그 오브젝트에서 조절)")]
+    [SerializeField] private MeshRenderer arcRenderer;
     [SerializeField] private Color color = new Color(1f, 0.85f, 0.4f, 0.6f);
+    [Tooltip("표시 후 사라지는 시간(초)")]
     [SerializeField] private float duration = 0.15f;
-    [SerializeField] private float heightOffset = -0.9f; // 플레이어 중심 기준 바닥 높이
+    [Tooltip("부채꼴 분할 수 (클수록 매끄러움)")]
+    [SerializeField, Range(4, 64)] private int segments = 16;
 
     private MeleeWeapon _weapon;
-    private MeshFilter _filter;
     private MeshRenderer _renderer;
     private Mesh _mesh;
     private MaterialPropertyBlock _block;
@@ -28,7 +28,7 @@ public class MeleeSwingVisual : MonoBehaviour
         _weapon = GetComponent<MeleeWeapon>();
         _weapon.OnSwing += Show;
         _block = new MaterialPropertyBlock();
-        CreateArcObject();
+        SetupArc();
         enabled = false;
     }
 
@@ -64,19 +64,12 @@ public class MeleeSwingVisual : MonoBehaviour
         if (_renderer != null) _renderer.enabled = false;
     }
 
-    private void CreateArcObject()
+    private void SetupArc()
     {
-        var go = new GameObject("SwingArc");
-        go.transform.SetParent(transform, false);
-        go.transform.localPosition = new Vector3(0f, heightOffset, 0f);
-        _filter = go.AddComponent<MeshFilter>();
-        _renderer = go.AddComponent<MeshRenderer>();
-        _renderer.sharedMaterial = material;
-        _renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        _renderer.receiveShadows = false;
+        _renderer = arcRenderer;
         _renderer.enabled = false;
         _mesh = new Mesh { name = "SwingArc" };
-        _filter.sharedMesh = _mesh;
+        _renderer.GetComponent<MeshFilter>().sharedMesh = _mesh; // 메시는 런타임에 범위에 맞춰 생성
     }
 
     // 로컬 +Z 방향 기준 부채꼴 메시
@@ -85,18 +78,18 @@ public class MeleeSwingVisual : MonoBehaviour
         _builtRange = range;
         _builtAngle = angle;
 
-        var vertices = new Vector3[Segments + 2];
-        var triangles = new int[Segments * 3];
+        var vertices = new Vector3[segments + 2];
+        var triangles = new int[segments * 3];
         vertices[0] = Vector3.zero;
         float start = -angle * 0.5f;
-        float step = angle / Segments;
+        float step = angle / segments;
 
-        for (int i = 0; i <= Segments; i++)
+        for (int i = 0; i <= segments; i++)
         {
             float rad = (start + step * i) * Mathf.Deg2Rad;
             vertices[i + 1] = new Vector3(Mathf.Sin(rad), 0f, Mathf.Cos(rad)) * range;
         }
-        for (int i = 0; i < Segments; i++)
+        for (int i = 0; i < segments; i++)
         {
             triangles[i * 3] = 0;
             triangles[i * 3 + 1] = i + 1;
