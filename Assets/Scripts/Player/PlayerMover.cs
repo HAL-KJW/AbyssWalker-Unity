@@ -32,22 +32,12 @@ public class PlayerMover : MonoBehaviour
     /// <summary>
     /// 입력 캐릭터 이동
     /// </summary>
-    /// <param name="moveInput"> InputReader에서 받은 입력값(정규화된 Vector2)</param>
-    public void Move(Vector2 moveInput, float speedMultiplier = 1f)
+    /// <param name="worldDirection">월드 기준 이동 방향 (PlayerController가 카메라 기준으로 변환)</param>
+    public void Move(Vector3 worldDirection, float speedMultiplier = 1f)
     {
-        Vector3 moveDirection = ConvertToWorldDirection(moveInput);
-        ApplyMovement(moveDirection, speedMultiplier);
+        ApplyMovement(worldDirection, speedMultiplier);
     }
 
-    /// <summary>
-    /// 2D 입력값을 월드 좌표 기준 3D 방향으로 변환
-    /// W(+Y) = 월드 +Z, S(-Y) = 월드 -Z, A(-X) = 월드 -X, D(+X) = 월드 +X
-    /// 회전과 무관하게 항상 같은 방향으로 이동 (쿼터뷰 트윈스틱 방식)
-    /// </summary>
-    private Vector3 ConvertToWorldDirection(Vector2 input)
-    {
-        return new Vector3(input.x, 0f, input.y);
-    }
 
     /// <summary>
     /// velocity 방식: AddForce보다 반응성이 좋아 액션 게임에 적합합니다

@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     private WeaponSystem _weaponSystem;
     private PlayerDodge _dodge;
     private PlayerSprint _sprint;
+    private Transform _view; // 이동 기준 카메라
 
     private static bool IsPaused => GameManager.Instance != null && GameManager.Instance.IsPaused;
 
@@ -29,6 +30,7 @@ public class PlayerController : MonoBehaviour
         _weaponSystem = GetComponent<WeaponSystem>();
         _dodge = GetComponent<PlayerDodge>();
         _sprint = GetComponent<PlayerSprint>();
+        if (Camera.main != null) _view = Camera.main.transform;
     }
 
     private void OnEnable()
@@ -58,9 +60,9 @@ public class PlayerController : MonoBehaviour
         // 물리 이동은 FixedUpdate에서 처리
         if (_dodge.IsDodging) return; // 회피 중 이동은 PlayerDodge가 담당
 
-        Vector2 input = _inputReader.MoveInput;
-        float speedMultiplier = _sprint.Tick(_inputReader.IsSprintPressed, input.sqrMagnitude > 0.01f, Time.fixedDeltaTime);
-        _playerMover.Move(input, speedMultiplier);
+        Vector3 direction = GetMoveDirection();
+        float speedMultiplier = _sprint.Tick(_inputReader.IsSprintPressed, direction.sqrMagnitude > 0.01f, Time.fixedDeltaTime);
+        _playerMover.Move(direction, speedMultiplier);
     }
 
     private void HandleSwap()
@@ -72,9 +74,19 @@ public class PlayerController : MonoBehaviour
     {
         if (IsPaused || _weaponSystem.CurrentWeapon == null) return;
 
+        _dodge.TryDodge(GetMoveDirection(), // 입력 없으면 PlayerDodge가 정면 사용
+            _weaponSystem.CurrentWeapon.Data.dodgeType);
+    }
+
+    /// <summary>
+    /// 입력을 화면 기준 월드 방향으로 변환 (W = 화면 위쪽)
+    /// </summary>
+    private Vector3 GetMoveDirection()
+    {
         Vector2 input = _inputReader.MoveInput;
-        Vector3 direction = new Vector3(input.x, 0f, input.y); // 입력 없으면 PlayerDodge가 정면 사용
-        _dodge.TryDodge(direction, _weaponSystem.CurrentWeapon.Data.dodgeType);
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
+        if (_view == null) return direction;
+        return Quaternion.Euler(0f, _view.eulerAngles.y, 0f) * direction;
     }
 
     private void HandleReload()

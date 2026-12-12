@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 카메라가 타겟을 부드럽게 추적하는 기능을 담당
@@ -40,7 +40,8 @@ public class CameraFollower : MonoBehaviour
     /// </summary>
     private Vector3 CalculateDesiredPosition()
     {
-        return target.position + offset;
+        // 카메라 좌우 회전(yaw)에 맞춰 오프셋도 회전
+        return target.position + Quaternion.Euler(0f, transform.eulerAngles.y, 0f) * offset;
     }
 
     public void SetTarget(Transform newTarget)
