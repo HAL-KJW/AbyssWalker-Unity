@@ -1,0 +1,48 @@
+using System;
+using UnityEngine;
+
+/// <summary>
+/// 플레이어 스태미나
+/// 근접 공격·달리기·회피에 소모, 쓰지 않으면 잠시 후 자동 회복
+/// </summary>
+[RequireComponent(typeof(PlayerStats))]
+public class PlayerStamina : MonoBehaviour
+{
+    [SerializeField] private float regenDelay = 0.8f; // 마지막 소모 후 회복 시작까지 대기(초)
+
+    private PlayerRuntimeData _stats;
+    private float _regenResumeTime;
+
+    public float Current { get; private set; }
+    public float Max => _stats.MaxStamina;
+
+    public event Action<float, float> OnStaminaChanged; // (현재, 최대) - UI용
+
+    private void Start()
+    {
+        // PlayerStats.Awake 이후에 참조해야 하므로 Start에서 초기화
+        _stats = GetComponent<PlayerStats>().RuntimeData;
+        Current = Max;
+        Notify();
+    }
+
+    private void Update()
+    {
+        if (Current >= Max || Time.time < _regenResumeTime) return;
+
+        Current = Mathf.Min(Max, Current + _stats.StaminaRegen * Time.deltaTime);
+        Notify();
+    }
+
+    public bool TryConsume(float amount)
+    {
+        if (Current < amount) return false;
+
+        Current -= amount;
+        _regenResumeTime = Time.time + regenDelay;
+        Notify();
+        return true;
+    }
+
+    private void Notify() => OnStaminaChanged?.Invoke(Current, Max);
+}

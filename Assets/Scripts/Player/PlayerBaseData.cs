@@ -10,6 +10,10 @@ public class PlayerBaseData : ScriptableObject
     public int maxHealth = 10;
     public float moveSpeed = 5f;
 
+    [Header("스태미나")]
+    public float maxStamina = 100f;
+    public float staminaRegen = 30f; // 초당 회복량
+
     [Header("전투")]
     public float fireRateMultiplier = 1f;  // 발사 속도 배율
     public float damageMultiplier = 1f;    // 데미지 배율

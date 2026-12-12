@@ -1,23 +1,39 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
-/// 보유 무기 / 현재 장착 무기를 관리
-/// 카드 시스템은 GetWeaponRuntime / HasWeapon 통해 무기 스탯 접근
+/// 무기 슬롯 관리 (총 1 + 근접 1 고정)
+/// 공격 전달, 교체(쿨타임 + 교체 스킬), 장전
 /// </summary>
 [RequireComponent(typeof(PlayerStats))]
 public class WeaponSystem : MonoBehaviour
 {
-    [Header("초기 무기 설정")]
-    [SerializeField] private Weapon startingWeapon;
-    [SerializeField] private WeaponData startingWeaponData;
+    [Header("원거리 슬롯")]
+    [FormerlySerializedAs("startingWeapon")]
+    [SerializeField] private RangedWeapon rangedWeapon;
+    [FormerlySerializedAs("startingWeaponData")]
+    [SerializeField] private RangedWeaponData rangedWeaponData;
+
+    [Header("근접 슬롯")]
+    [SerializeField] private MeleeWeapon meleeWeapon;
+    [SerializeField] private MeleeWeaponData meleeWeaponData;
+
+    [Header("교체")]
+    [SerializeField] private float swapCooldown = 5f; // 교체 스킬 남발 방지
 
     private PlayerStats _playerStats;
-    private Weapon _currentWeapon;
+    private float _nextSwapTime;
 
-    // 보유한 모든 무기의 런타임 데이터
-    private readonly Dictionary<WeaponType, WeaponRuntimeData> _ownedWeapons
-        = new Dictionary<WeaponType, WeaponRuntimeData>();
+    // 무기 종류별 런타임 스탯 (런 동안 강화 내역 유지)
+    private readonly Dictionary<WeaponType, WeaponRuntimeData> _runtimeByType = new();
+
+    public Weapon CurrentWeapon { get; private set; }
+    public bool IsSwapLocked { get; set; } // 회피 중 등 외부에서 교체 잠금
+    public float SwapCooldownRemaining => Mathf.Max(0f, _nextSwapTime - Time.time);
+
+    public event Action<Weapon> OnWeaponSwapped;
 
     private void Awake()
     {
@@ -26,43 +42,73 @@ public class WeaponSystem : MonoBehaviour
 
     private void Start()
     {
-        if (startingWeapon != null && startingWeaponData != null)
-        {
-            EquipWeapon(startingWeapon, startingWeaponData);
-        }
+        SetupWeapon(rangedWeapon, rangedWeaponData);
+        SetupWeapon(meleeWeapon, meleeWeaponData);
+
+        if (meleeWeapon != null) meleeWeapon.OnUnequip();
+        Equip(rangedWeapon != null ? rangedWeapon : meleeWeapon, false);
     }
 
-    public void TryFire(bool isFirePressed)
+    public void TryAttack(bool isPressed)
     {
-        if (!isFirePressed || _currentWeapon == null) return;
-        _currentWeapon.TryFire();
+        if (!isPressed || CurrentWeapon == null) return;
+        CurrentWeapon.TryAttack();
+    }
+
+    public bool TrySwap()
+    {
+        if (IsSwapLocked || Time.time < _nextSwapTime || CurrentWeapon == null) return false;
+
+        Weapon next = CurrentWeapon == rangedWeapon ? meleeWeapon : rangedWeapon;
+        if (next == null || next.Stats == null) return false;
+
+        CurrentWeapon.OnUnequip();
+        Equip(next, true);
+        _nextSwapTime = Time.time + swapCooldown;
+        return true;
+    }
+
+    public void TryReload()
+    {
+        if (CurrentWeapon is RangedWeapon ranged) ranged.StartReload();
     }
 
     /// <summary>
-    /// 무기 장착 (상점에서 새 무기 구매시에도 사용)
+    /// 강화 카드가 스탯을 바꿀 때 사용
     /// </summary>
-    public void EquipWeapon(Weapon weapon, WeaponData data)
+    public WeaponRuntimeData GetRuntime(WeaponType type)
     {
-        _currentWeapon = weapon;
+        return _runtimeByType.TryGetValue(type, out WeaponRuntimeData runtime) ? runtime : null;
+    }
 
-        // 처음 보는 무기면 런타임 사본 생성
-        if (!_ownedWeapons.TryGetValue(data.weaponType, out var runtime))
+    private void SetupWeapon(Weapon weapon, WeaponData data)
+    {
+        if (weapon == null || data == null) return;
+
+        if (!_runtimeByType.TryGetValue(data.weaponType, out WeaponRuntimeData runtime))
         {
-            runtime = new WeaponRuntimeData();
-            runtime.Initialize(data);
-            _ownedWeapons[data.weaponType] = runtime;
+            runtime = data.CreateRuntime();
+            _runtimeByType[data.weaponType] = runtime;
         }
 
-        _currentWeapon.Initialize(runtime, _playerStats.RuntimeData);
+        weapon.Initialize(runtime, transform, _playerStats.RuntimeData);
     }
 
-    public bool HasWeapon(WeaponType type) => _ownedWeapons.ContainsKey(type);
-
-    public WeaponRuntimeData GetWeaponRuntime(WeaponType type)
+    private void Equip(Weapon weapon, bool castSwapSkill)
     {
-        _ownedWeapons.TryGetValue(type, out var rt);
-        return rt;
-    }
+        if (weapon == null || weapon.Stats == null) return; // 데이터가 연결되지 않은 슬롯은 무시
 
-    public Weapon GetCurrentWeapon() => _currentWeapon;
+        CurrentWeapon = weapon;
+        weapon.OnEquip();
+
+        if (weapon is RangedWeapon ranged) ranged.Refill(); // 총으로 바꾸면 탄창 즉시 충전
+
+        SwapSkill skill = weapon.Data.swapSkill;
+        if (castSwapSkill && skill != null)
+        {
+            skill.Execute(new SwapSkillContext(weapon, transform));
+        }
+
+        OnWeaponSwapped?.Invoke(weapon);
+    }
 }

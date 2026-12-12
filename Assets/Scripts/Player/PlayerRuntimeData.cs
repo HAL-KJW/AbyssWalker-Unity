@@ -9,6 +9,8 @@ public class PlayerRuntimeData
 {
     public int MaxHealth { get; private set; }
     public float MoveSpeed { get; private set; }
+    public float MaxStamina { get; private set; }
+    public float StaminaRegen { get; private set; }
     public float FireRateMultiplier { get; private set; }
     public float DamageMultiplier { get; private set; }
 
@@ -24,6 +26,8 @@ public class PlayerRuntimeData
     {
         MaxHealth = baseData.maxHealth;
         MoveSpeed = baseData.moveSpeed;
+        MaxStamina = baseData.maxStamina;
+        StaminaRegen = baseData.staminaRegen;
         FireRateMultiplier = baseData.fireRateMultiplier;
         DamageMultiplier = baseData.damageMultiplier;
     }
@@ -37,6 +41,18 @@ public class PlayerRuntimeData
     public void AddMoveSpeed(float amount)
     {
         MoveSpeed += amount;
+        OnStatsChanged?.Invoke();
+    }
+
+    public void AddMaxStamina(float amount)
+    {
+        MaxStamina += amount;
+        OnStatsChanged?.Invoke();
+    }
+
+    public void MultiplyStaminaRegen(float multiplier)
+    {
+        StaminaRegen *= multiplier;
         OnStatsChanged?.Invoke();
     }
 
