@@ -28,12 +28,12 @@ public class DamageNumberSpawner : MonoBehaviour
     private void OnEnable() => EnemyHealth.AnyDamaged += Spawn;
     private void OnDisable() => EnemyHealth.AnyDamaged -= Spawn;
 
-    private void Spawn(Vector3 worldPosition, int damage)
+    private void Spawn(Vector3 worldPosition, int damage, bool isCritical)
     {
         if (_camera == null) return;
         Vector3 screen = _camera.WorldToScreenPoint(worldPosition + Vector3.up * heightOffset);
         if (screen.z < 0f) return; // 카메라 뒤
-        _pool.Get().Play(screen, damage);
+        _pool.Get().Play(screen, damage, isCritical);
     }
 
     public void Release(DamageNumber number) => _pool.Release(number);

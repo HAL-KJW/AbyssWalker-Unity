@@ -33,7 +33,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
         OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // UI 초기값
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, bool isCritical = false)
     {
         if (_isDead || IsInvincible) return;
         _currentHealth -= damage;

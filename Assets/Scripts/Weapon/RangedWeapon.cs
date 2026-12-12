@@ -103,12 +103,11 @@ public class RangedWeapon : Weapon
     private void FirePattern(float damageMultiplier)
     {
         int count = _rangedStats.BulletCount;
-        int damage = CalculateDamage(damageMultiplier);
         Quaternion baseRotation = firePoint.rotation;
 
         if (count <= 1)
         {
-            SpawnBullet(baseRotation, damage);
+            SpawnBullet(baseRotation, damageMultiplier);
             return;
         }
 
@@ -118,15 +117,16 @@ public class RangedWeapon : Weapon
 
         for (int i = 0; i < count; i++)
         {
-            SpawnBullet(baseRotation * Quaternion.Euler(0f, startAngle + step * i, 0f), damage);
+            SpawnBullet(baseRotation * Quaternion.Euler(0f, startAngle + step * i, 0f), damageMultiplier);
         }
     }
 
-    private void SpawnBullet(Quaternion rotation, int damage)
+    private void SpawnBullet(Quaternion rotation, float damageMultiplier)
     {
+        int damage = RollDamage(damageMultiplier, out bool isCritical); // 총알마다 치명타 판정
         Bullet bullet = BulletPool.For(BulletOwner.Player).Get();
         bullet.transform.SetPositionAndRotation(firePoint.position, rotation);
-        bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime);
+        bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime, isCritical);
         bullet.SetPiercing(_rangedStats.IsPiercing);
     }
 

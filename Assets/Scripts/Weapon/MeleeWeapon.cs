@@ -31,7 +31,7 @@ public class MeleeWeapon : Weapon
     /// <summary>
     /// 비용 없이 즉시 타격 (교체 스킬용)
     /// </summary>
-    public void StrikeFree(float damageMultiplier = 1f) => HitArc(CalculateDamage(damageMultiplier));
+    public void StrikeFree(float damageMultiplier = 1f) => HitArc(damageMultiplier);
 
     public void SetNextHitMultiplier(float multiplier) => _nextHitMultiplier = multiplier;
 
@@ -42,14 +42,14 @@ public class MeleeWeapon : Weapon
 
     protected override void PerformAttack()
     {
-        HitArc(CalculateDamage(_nextHitMultiplier));
+        HitArc(_nextHitMultiplier);
         _nextHitMultiplier = 1f;
     }
 
     /// <summary>
     /// 플레이어 정면 부채꼴 안의 적에게 데미지
     /// </summary>
-    private void HitArc(int damage)
+    private void HitArc(float damageMultiplier)
     {
         Vector3 origin = Owner.position;
         Vector3 forward = Owner.forward;
@@ -66,7 +66,9 @@ public class MeleeWeapon : Weapon
             if (Vector3.Angle(forward, toTarget) > halfAngle) continue;
 
             IDamageable damageable = target.GetComponentInParent<IDamageable>();
-            damageable?.TakeDamage(damage);
+            if (damageable == null) continue;
+            int damage = RollDamage(damageMultiplier, out bool isCritical); // 대상마다 치명타 판정
+            damageable.TakeDamage(damage, isCritical);
         }
     }
 

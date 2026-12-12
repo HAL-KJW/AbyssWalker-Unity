@@ -47,8 +47,13 @@ public abstract class Weapon : MonoBehaviour
     /// <summary>
     /// 최종 데미지 = 무기 데미지 × 플레이어 데미지 배율 × 추가 배율
     /// </summary>
-    protected int CalculateDamage(float multiplier = 1f)
+    /// <summary>
+    /// 최종 데미지 계산 + 치명타 판정 (타격마다 호출)
+    /// </summary>
+    protected int RollDamage(float multiplier, out bool isCritical)
     {
+        isCritical = Stats.CritChance > 0f && Random.value < Stats.CritChance;
+        if (isCritical) multiplier *= Stats.CritMultiplier;
         return Mathf.RoundToInt(Stats.Damage * PlayerStats.DamageMultiplier * multiplier);
     }
 }

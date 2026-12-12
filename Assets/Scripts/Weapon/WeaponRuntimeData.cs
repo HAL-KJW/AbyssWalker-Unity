@@ -10,6 +10,8 @@ public class WeaponRuntimeData
     public WeaponData Data { get; }
     public int Damage { get; private set; }
     public float AttackInterval { get; private set; }
+    public float CritChance { get; private set; }
+    public float CritMultiplier { get; private set; }
 
     public event Action OnStatsChanged; // UI 갱신 등에 사용
 
@@ -18,6 +20,8 @@ public class WeaponRuntimeData
         Data = data;
         Damage = data.damage;
         AttackInterval = data.attackInterval;
+        CritChance = data.critChance;
+        CritMultiplier = data.critMultiplier;
     }
 
     public void AddDamage(int amount)
@@ -32,6 +36,18 @@ public class WeaponRuntimeData
     public void MultiplyAttackSpeed(float multiplier)
     {
         AttackInterval = Mathf.Max(0.01f, AttackInterval / Mathf.Max(0.01f, multiplier));
+        NotifyChanged();
+    }
+
+    public void AddCritChance(float amount)
+    {
+        CritChance = Mathf.Clamp01(CritChance + amount);
+        NotifyChanged();
+    }
+
+    public void AddCritMultiplier(float amount)
+    {
+        CritMultiplier = Mathf.Max(1f, CritMultiplier + amount);
         NotifyChanged();
     }
 

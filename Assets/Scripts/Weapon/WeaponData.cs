@@ -15,6 +15,10 @@ public abstract class WeaponData : ScriptableObject
     public int damage = 10;
     [Tooltip("공격 간격(초). 작을수록 빠름")]
     public float attackInterval = 0.3f;
+    [Tooltip("치명타 확률 (0~1)")]
+    [Range(0f, 1f)] public float critChance = 0f;
+    [Tooltip("치명타 데미지 배율")]
+    public float critMultiplier = 2f;
 
     [Header("교체 스킬")]
     public SwapSkill swapSkill;

@@ -9,6 +9,7 @@ public class Bullet : MonoBehaviour
     private Rigidbody _rigidbody;
     private TrailRenderer _trail; // 없어도 동작 (선택)
     private int _damage;
+    private bool _isCritical;
     private float _speed;
     private bool _isPiercing; // 관통 여부
     private bool _isReleased; // 풀에 반환 여부 체크용 (중복 방지)
@@ -32,9 +33,10 @@ public class Bullet : MonoBehaviour
     /// <summary>
     /// 무기에서 생성 시 호출하여 스탯 설정
     /// </summary>
-    public void Initialize(int damage, float speed, float lifeTime)
+    public void Initialize(int damage, float speed, float lifeTime, bool isCritical = false)
     {
         _damage = damage;
+        _isCritical = isCritical;
         _speed = speed;
         _isPiercing = false; 
         _isReleased = false;
@@ -83,7 +85,7 @@ public class Bullet : MonoBehaviour
         IDamageable damageable = target.GetComponentInParent<IDamageable>();
         if (damageable == null) return;
         
-        damageable.TakeDamage(_damage);
+        damageable.TakeDamage(_damage, _isCritical);
     }
 
     /// <summary>

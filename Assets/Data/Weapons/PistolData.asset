@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponName: 기본 권총
   weaponType: 0
   dodgeType: 0
-  damage: 10
+  damage: 7
   attackInterval: 0.25
   swapSkill: {fileID: 11400000, guid: 2c4be5fbb4ce44b98f3525043f2c170f, type: 2}
   bulletSpeed: 20
@@ -23,5 +23,5 @@ MonoBehaviour:
   bulletCount: 1
   spreadAngle: 0
   isPiercing: 0
-  magazineSize: 8
+  magazineSize: 6
   reloadTime: 1

@@ -22,9 +22,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
     public event Action<int, int> OnHealthChanged; // (현재, 최대) - 체력바용
 
     /// <summary>
-    /// 어떤 적이든 데미지를 받으면 호출 (위치, 데미지) - 데미지 숫자용
+    /// 어떤 적이든 데미지를 받으면 호출 (위치, 데미지, 치명타) - 데미지 숫자용
     /// </summary>
-    public static event Action<Vector3, int> AnyDamaged;
+    public static event Action<Vector3, int, bool> AnyDamaged;
 
     /// <summary>
     /// EnemyData의 maxHealth로 체력 초기화
@@ -37,7 +37,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
         OnHealthChanged?.Invoke(_currenHealth, _maxHealth);
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, bool isCritical = false)
     {
         if (_isDead) return;
 
@@ -45,7 +45,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
 
         OnDamaged?.Invoke();
         OnHealthChanged?.Invoke(_currenHealth, _maxHealth);
-        AnyDamaged?.Invoke(transform.position, damage);
+        AnyDamaged?.Invoke(transform.position, damage, isCritical);
 
         if (_currenHealth == 0)
         {

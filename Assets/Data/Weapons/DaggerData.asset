@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96dd5b460dfb4dbb9641b3ae4b40c078, type: 3}
   m_Name: DaggerData
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
-  weaponName: 단검
+  weaponName: "\uB2E8\uAC80"
   weaponType: 4
   dodgeType: 1
   damage: 8
   attackInterval: 0.35
+  critChance: 0.25
+  critMultiplier: 2
   swapSkill: {fileID: 11400000, guid: edcad8255681418eae5df2407c24af79, type: 2}
   attackRange: 1.6
   attackAngle: 100
