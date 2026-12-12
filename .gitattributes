@@ -1,0 +1,35 @@
+# 줄바꿈 통일: 저장소에는 LF, 작업 폴더는 OS 기본값
+* text=auto
+
+# 코드
+*.cs text diff=csharp
+*.shader text
+*.hlsl text
+*.json text
+*.inputactions text
+
+# Unity YAML 에셋
+*.unity text
+*.prefab text
+*.asset text
+*.meta text
+*.mat text
+*.anim text
+*.controller text
+*.overrideController text
+*.physicMaterial text
+
+# 바이너리
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.tga binary
+*.fbx binary
+*.blend binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.dll binary
