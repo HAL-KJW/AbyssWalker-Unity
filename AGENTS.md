@@ -1,0 +1,59 @@
+# AbyssWalker — 작업 인수인계 (AGENTS.md)
+
+Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일만 읽고 이어서 작업할 수 있게 유지한다.
+
+## 프로젝트
+- 3D 쿼터뷰(45도) 로그라이트 슈터. 방 단위 던전(하데스식).
+- Unity 6000.7.0f1(6.7), URP 17.7, New Input System, AI Navigation(NavMesh), C#.
+- 씬: `Assets/Scenes/SampleScene.unity` 하나. 사용자 IDE: Visual Studio 2022.
+- 에디터 조작은 Unity MCP(`com.coplaydev.unity-mcp`) 패키지로 가능.
+- 로드맵: `Docs/ROADMAP.md` (프로토타입 → 알파 → 베타).
+
+## 폴더 구조
+- `Assets/Scripts/` 기능별 폴더
+  - `Player/` 이동·회전·체력·스태미나·달리기, `Dodge/` 대시/구르기(DodgeData SO)
+  - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
+  - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: BackstepShot, ShadowStab)
+  - `Enemy/` EnemyController(NavMesh+상태머신), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
+  - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
+  - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), DungeonData SO
+  - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
+  - `Upgrade/` UpgradeData SO(슬롯·희귀도), StatUpgrade/PiercingUpgrade, UpgradePool, PlayerUpgrades
+  - `UI/` HUD, 무기 HUD, 교체 쿨타임, 데미지 숫자, 보상 3택(RewardSelectionUI), 결과 화면
+  - `GameManager/` 게임 상태·일시정지, `Camera/`, `Effects/`(피격 플래시·근접 스윙)
+- `Assets/Data/` 모든 수치 SO: Weapons, SwapSkills, Dodge, Enemies, Rooms, Dungeons(Dungeon_Tutorial), Rewards, Upgrades(UpgradePool_Tutorial)
+- `Assets/Preferbs/`(오타 폴더명 그대로 사용) 총알, Enemies, Rooms(Room_A/B/C/Final), UI
+- 레이어: Bullet, EnemyBullet
+
+## 조작
+WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기, Space 회피, E 상호작용
+
+## 현재 기획 (요약)
+- 슬롯: 총 1 + 근접 1, 둘 다 주무기. 시작 권총+단검 → 허브에서 런마다 계열 선택(총: 샷건/라이플/스나이퍼, 근접: 카타나/둔기/너클) → 그 계열 전용 강화 획득.
+- 계열 성격: 라이플 저뎀·대탄창·빠른장전 / 샷건 확산·근거리·느린장전 / 스나이퍼 고뎀·소탄창·관통 / 카타나 중~빠른 공속 / 둔기 느림·고뎀·넉백·범위 / 너클 빠름·기동성. 탄약 무한, 장전만.
+- 회피: 손에 든 무기 기준. 대시=단검·라이플·카타나·너클, 구르기=권총·샷건·스나이퍼·둔기. 회피 중 교체 불가.
+- 교체: 바꿔 든 무기의 교체 스킬 발동(근접=파고들기, 총=빠지기/견제+탄창 즉시 충전), 스태미나 소모 없음, 교체 쿨타임(약 5초).
+- 스태미나: 달리기·회피·근접 공격에 소모, 총은 소모 없음.
+- 밸런스 방향: 근접은 위험한 대신 딜 높게. 치명타는 모든 무기 공용 필드.
+- 던전: 방이 일렬로 이어짐. 클리어 → 보상 → 출구 문 1~3개(문 위에 다음 방 보상 아이콘) 선택. 마지막에 보스.
+- 강화: 하데스 축복식 슬롯(총 공격/근접 공격/회피/교체 스킬/패시브), 행동 슬롯은 1개씩. 공통 강화와 계열 강화를 섞어서 등장. 튜토리얼 구간은 공통 강화만.
+- 진행: 튜토리얼 맵(튜토리얼 보스) → 허브 휴식처 → 포탈 던전 순차 해금(던전마다 컨셉·보스).
+- 사망: 허브 귀환, 런 강화 초기화, 해금·영구 재화 유지. 영구 성장은 허브 강화가 1차, 무기 숙련도 2차.
+- 스토리(미확정): 이면세계. 딸을 해친 범인들이 포탈 보스, 포탈 테마는 주인공의 복수 방식. 허브 NPC는 딸의 이면세계 모습.
+
+## 코딩 규칙
+- 주석은 한국어로 짧고 쉽게.
+- 수치·설정 하드코딩 금지: `[SerializeField]`, ScriptableObject(`Assets/Data/`), 씬 오브젝트로 노출해 사용자가 Inspector에서 바꿀 수 있게. UI도 씬 오브젝트로.
+- 확장성 우선: 새 무기/적/강화/보상은 기존 추상 클래스(Weapon, SwapSkill, EnemyAttackBase, UpgradeData, RewardData) 상속 + SO 추가로 끝나게.
+- 게임 업계식 구조(데이터/런타임 분리, 이벤트, 풀링). 스파게티·정크 코드 금지, Update 내 할당·Find 금지 등 최적화 고려.
+- 토큰 절약: 필요한 파일만 읽고, 설명은 짧게.
+
+## 인수인계 규칙
+- git: 작업 브랜치 `Roguelite_Proto`, main에 머지. 커밋 작성자 `HAL_KJW`. 커밋 메시지는 짧은 한국어(예: "달리기, 회피 추가"). 푸시는 사용자가 하거나 요청 시.
+- 세션을 마칠 때 반드시 커밋하고, 아래 "진행 상황 / 다음 작업"과 `Docs/ROADMAP.md` 체크를 갱신한 뒤 넘긴다.
+- 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
+
+## 진행 상황 / 다음 작업
+- 완료(프로토타입): 무기 2슬롯+교체 스킬, 달리기·회피, 적 3종 AI, 방·웨이브, 보상 3택, 던전 방 연결+문 선택(Dungeon_Tutorial: 전투방 4 + Room_Final), 사망 시 재시작. 최근 커밋 b495f4c.
+- 다음: 튜토리얼 보스 1종 (Room_Final에 배치, 처치 시 던전 클리어) → 이후 계열 1개씩(샷건·카타나) + 계열 강화.
+- 메모: ProjectSettings의 TimeManager/UnityConnectSettings 변경은 미커밋 상태(에디터 자동 변경).
