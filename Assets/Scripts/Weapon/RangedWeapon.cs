@@ -17,6 +17,7 @@ public class RangedWeapon : Weapon
     public bool IsReloading { get; private set; }
 
     public event Action<int, int> OnAmmoChanged; // (현재 탄약, 탄창 크기) - UI용
+    public event Action OnFired;
     public event Action<bool> OnReloadStateChanged; // 장전 시작(true)/종료(false) - UI용
 
     public override void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
@@ -102,6 +103,7 @@ public class RangedWeapon : Weapon
     /// </summary>
     private void FirePattern(float damageMultiplier)
     {
+        OnFired?.Invoke();
         int count = _rangedStats.BulletCount;
         Quaternion baseRotation = firePoint.rotation;
 

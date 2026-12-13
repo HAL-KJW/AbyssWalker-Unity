@@ -1,0 +1,108 @@
+using UnityEngine;
+
+// 물리와 전투 결과를 시각 모델에만 전달한다.
+[RequireComponent(typeof(WeaponSystem), typeof(PlayerDodge), typeof(PlayerSprint))]
+public sealed class PlayerCombatAnimator : MonoBehaviour
+{
+    [SerializeField] private Animator animator;
+    [SerializeField] private GameObject rangedVisual;
+    [SerializeField] private GameObject meleeVisual;
+    [SerializeField, Min(0)] private float directionDamping = 0.06f;
+    [SerializeField, Min(0)] private float movementThreshold = 0.1f;
+
+    private static readonly int MoveX = Animator.StringToHash("MoveX");
+    private static readonly int MoveZ = Animator.StringToHash("MoveZ");
+    private static readonly int ActionRate = Animator.StringToHash("ActionRate");
+    private static readonly int DodgeRate = Animator.StringToHash("DodgeRate");
+    private static readonly int Aim = Animator.StringToHash("Upper.Pistol_Aim");
+    private static readonly int Ready = Animator.StringToHash("Upper.Dagger_Idle");
+    private static readonly int Fire = Animator.StringToHash("Upper.Pistol_Fire");
+    private static readonly int Swing = Animator.StringToHash("Upper.Dagger_Attack");
+    private static readonly int Reload = Animator.StringToHash("Upper.Pistol_Reload");
+    private static readonly int Roll = Animator.StringToHash("Dodge.Pistol_Roll");
+    private static readonly int Dash = Animator.StringToHash("Dodge.Dagger_Dash");
+
+    private WeaponSystem _weapons;
+    private PlayerDodge _dodge;
+    private PlayerSprint _sprint;
+    private PlayerStats _stats;
+    private Rigidbody _body;
+    private int _upperLayer, _dodgeLayer;
+
+    private void Awake()
+    {
+        _weapons = GetComponent<WeaponSystem>();
+        _dodge = GetComponent<PlayerDodge>();
+        _sprint = GetComponent<PlayerSprint>();
+        _stats = GetComponent<PlayerStats>();
+        _body = GetComponent<Rigidbody>();
+        _upperLayer = animator.GetLayerIndex("Upper");
+        _dodgeLayer = animator.GetLayerIndex("Dodge");
+    }
+
+    private void OnEnable()
+    {
+        _weapons.OnWeaponSwapped += Equip;
+        _weapons.Ranged.OnFired += OnFire;
+        _weapons.Ranged.OnReloadStateChanged += OnReload;
+        _weapons.Melee.OnSwing += OnSwing;
+        _dodge.OnDodgeStarted += BeginDodge;
+        _dodge.OnDodgeEnded += EndDodge;
+        if (_weapons.CurrentWeapon != null) Equip(_weapons.CurrentWeapon);
+    }
+
+    private void OnDisable()
+    {
+        _weapons.OnWeaponSwapped -= Equip;
+        _weapons.Ranged.OnFired -= OnFire;
+        _weapons.Ranged.OnReloadStateChanged -= OnReload;
+        _weapons.Melee.OnSwing -= OnSwing;
+        _dodge.OnDodgeStarted -= BeginDodge;
+        _dodge.OnDodgeEnded -= EndDodge;
+    }
+
+    private void Update()
+    {
+        if (_dodge.IsDodging) return;
+        Vector3 local = transform.InverseTransformDirection(_body.linearVelocity);
+        local.y = 0;
+        // 트리 반경 1은 걷기, 2는 달리기
+        Vector3 input = local.sqrMagnitude > movementThreshold * movementThreshold
+            ? local.normalized * (_sprint.IsSprinting ? 2f : 1f) : Vector3.zero;
+        animator.SetFloat(MoveX, input.x, directionDamping, Time.deltaTime);
+        animator.SetFloat(MoveZ, input.z, directionDamping, Time.deltaTime);
+    }
+
+    private void Equip(Weapon weapon)
+    {
+        bool ranged = weapon == _weapons.Ranged;
+        rangedVisual.SetActive(ranged);
+        meleeVisual.SetActive(!ranged);
+        animator.Play(ranged ? Aim : Ready, _upperLayer, 0f);
+    }
+
+    private void OnFire() => Attack(Fire, _weapons.Ranged);
+    private void OnSwing(float range, float angle) => Attack(Swing, _weapons.Melee);
+
+    private void Attack(int state, Weapon weapon)
+    {
+        animator.SetFloat(ActionRate, _stats.RuntimeData.FireRateMultiplier / Mathf.Max(Mathf.Epsilon, weapon.Stats.AttackInterval));
+        animator.Play(state, _upperLayer, 0f);
+    }
+
+    private void OnReload(bool active)
+    {
+        if (_weapons.CurrentWeapon != _weapons.Ranged) return;
+        if (active) animator.SetFloat(ActionRate, 1f / Mathf.Max(Mathf.Epsilon, _weapons.Ranged.RangedStats.ReloadTime));
+        animator.Play(active ? Reload : Aim, _upperLayer, 0f);
+    }
+
+    private void BeginDodge(DodgeData data)
+    {
+        animator.SetLayerWeight(_dodgeLayer, 1f);
+        animator.SetFloat(DodgeRate, 1f / Mathf.Max(Mathf.Epsilon, data.duration));
+        animator.Play(data.dodgeType == DodgeType.Dash ? Dash : Roll, _dodgeLayer, 0f);
+    }
+
+    private void EndDodge() => animator.SetLayerWeight(_dodgeLayer, 0f);
+}
