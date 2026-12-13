@@ -5,7 +5,7 @@ using UnityEngine.AI;
 public class TutorialBossAttack : EnemyAttackBase
 {
     private enum Pattern { Slam, Charge, Sweep, Leap, Shockwave }
-    private enum Step { Warning, Moving, Impact, Stunned }
+    private enum Step { Warning, Moving, Impact, Stunned, Expanding }
 
     [SerializeField] private EnemyTelegraph circle;
     [SerializeField] private Transform body;
@@ -26,7 +26,8 @@ public class TutorialBossAttack : EnemyAttackBase
     [SerializeField, Min(0.1f)] private float leapTime = 0.6f;
     [SerializeField] private float leapHeight = 4f;
     [SerializeField] private float landingRadius = 3f;
-    [SerializeField] private float shockwaveRadius = 5f;
+    [SerializeField, Min(0.1f)] private float shockwaveRadius = 5f;
+    [SerializeField] private ExpandingShockwave shockwave;
     [SerializeField] private float landingSearch = 2f;
     [Header("임시 모델 동작")]
     [SerializeField] private float slamAngle = 55f;
@@ -116,17 +117,24 @@ public class TutorialBossAttack : EnemyAttackBase
             return;
         }
         circle.Hide();
+        if (_pattern == Pattern.Shockwave)
+        {
+            shockwave.Launch(target, shockwaveRadius);
+            _step = Step.Expanding;
+            return;
+        }
         if (_pattern == Pattern.Slam)
         {
             body.localRotation = Quaternion.Euler(slamAngle, 0, 0);
             StrikeBox(_start, TelegraphLength, TelegraphWidth);
         }
-        else StrikeCircle(_pattern == Pattern.Sweep ? sweepRadius : shockwaveRadius);
+        else StrikeCircle(sweepRadius);
         _step = Step.Impact;
     }
 
     public override bool Tick(float deltaTime)
     {
+        if (_step == Step.Expanding) return shockwave.Tick(deltaTime, Damage);
         if (_step == Step.Warning)
         {
             _timer -= deltaTime;
@@ -233,6 +241,7 @@ public class TutorialBossAttack : EnemyAttackBase
     public override void Cancel()
     {
         base.Cancel();
+        shockwave.Hide();
         _agent.updatePosition = true;
         circle.Hide();
         body.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
