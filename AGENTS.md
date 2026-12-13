@@ -54,6 +54,8 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 전투 모션: `Docs/PlayerCombatTest.blend` → AW_Combat 씬(60fps). CombatRig의 NLA에서 하체(정지·8방향 걷기/달리기), 상체, 전신 회피를 조합. 1~500 권총, 501~880 단검, 이후 방향별 이동. 장비는 표시용 임시 모델. 다음은 Unity Humanoid 호환과 이동 중 공격 전환 검증.
+- 확정 기획: 권총 양손, 단검 역수·단일 공격 반복. 양쪽 모두 공격 중 자유 이동, 이동속도 유지.
 - Blender 테스트: `Docs/PlayerMotionTest.blend`의 AbyssWalker_Test 씬에서 대기·걷기·달리기·대시·구르기 초안 재생 가능. 원본은 `Assets/Character Test Model/AbyssWalker_Player_Test.glb`. 다음은 코트 관통·발 접지 보정 후 Unity Humanoid 호환 확인. 게임에는 미적용.
 - 완료(프로토타입): 무기 2슬롯+교체 스킬, 달리기·회피, 적 3종 AI, 방·웨이브, 보상 3택, 던전 방 연결+문 선택(Dungeon_Tutorial: 전투방 4 + Room_Final), 사망 시 재시작. 최근 커밋 b495f4c.
 - 다음: 튜토리얼 보스 1종 (Room_Final에 배치, 처치 시 던전 클리어) → 이후 계열 1개씩(샷건·카타나) + 계열 강화.
