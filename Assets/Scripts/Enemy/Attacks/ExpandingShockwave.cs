@@ -15,6 +15,7 @@ public class ExpandingShockwave : MonoBehaviour
     private IDamageable _receiver;
     private float _radius, _limit, _previousGap;
     private bool _resolved;
+    private readonly ObstacleHits _obstacles = new();
 
     private void Awake()
     {
@@ -23,7 +24,7 @@ public class ExpandingShockwave : MonoBehaviour
         _ring.enabled = false;
     }
 
-    public void Launch(Transform target, float limit)
+    public void Launch(Transform target, float limit, float bodyRadius, int damage)
     {
         if (_target == null || _target.transform != target)
         {
@@ -31,12 +32,13 @@ public class ExpandingShockwave : MonoBehaviour
             _receiver = target.GetComponent<IDamageable>();
         }
         _limit = limit;
-        _radius = 0f;
+        _radius = Mathf.Min(limit, bodyRadius + width);
+        _obstacles.Begin();
         _resolved = _target == null || _receiver == null;
         if (!_resolved) _previousGap = DistanceToTarget();
         transform.localScale = Vector3.one * (2f * (limit + width));
         _properties.SetFloat(WidthId, width);
-        Draw();
+        Advance(damage);
     }
 
     public bool Tick(float dt, int damage)
@@ -47,7 +49,14 @@ public class ExpandingShockwave : MonoBehaviour
             return true;
         }
         _radius = Mathf.Min(_limit, _radius + speed * dt);
+        Advance(damage);
+        return false;
+    }
+
+    private void Advance(int damage)
+    {
         Draw();
+        _obstacles.Circle(transform.position, _radius, damage);
         if (!_resolved && _target != null)
         {
             // 이전 프레임과 현재 프레임 사이에 고리를 지나친 경우도 포함한다.
@@ -60,7 +69,6 @@ public class ExpandingShockwave : MonoBehaviour
             }
             _previousGap = gap;
         }
-        return false;
     }
 
     private float DistanceToTarget()

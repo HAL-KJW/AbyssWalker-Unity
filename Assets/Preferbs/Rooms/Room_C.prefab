@@ -609,7 +609,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &6938623324733331526
 MonoBehaviour:
@@ -770,7 +770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &2799844079633774805
 MonoBehaviour:
@@ -1092,7 +1092,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &310156618513431416
 MonoBehaviour:
@@ -1470,7 +1470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &6669033342100380919
 MonoBehaviour:
@@ -2029,7 +2029,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &6826425288050339788
 MonoBehaviour:
@@ -2474,7 +2474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &7421473270243856726
 MonoBehaviour:
@@ -2635,7 +2635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &8766247684850734996
 MonoBehaviour:
@@ -3418,7 +3418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &7994649495320698077
 MonoBehaviour:
@@ -3642,7 +3642,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &1563233410563505743
 MonoBehaviour:
@@ -3834,7 +3834,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b0d8704ccf043438b4593951267539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObstacle
-  maxHealth: 30
+  maxHealth: 1
   brokenEffect: {fileID: 0}
 --- !u!114 &6779272304713301281
 MonoBehaviour:

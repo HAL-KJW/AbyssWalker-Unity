@@ -11,6 +11,7 @@ public class MeleeEnemyAttack : EnemyAttackBase
     [SerializeField] private float hitWidth = 1.6f;
 
     private static readonly Collider[] HitBuffer = new Collider[4];
+    private readonly ObstacleHits _obstacles = new();
 
     protected override float TelegraphLength => hitLength;
     protected override float TelegraphWidth => hitWidth;
@@ -20,6 +21,8 @@ public class MeleeEnemyAttack : EnemyAttackBase
         base.Execute(target);
         Vector3 center = transform.position + transform.forward * (hitLength * 0.5f);
         Vector3 halfExtents = new Vector3(hitWidth * 0.5f, 1f, hitLength * 0.5f);
+        _obstacles.Begin();
+        _obstacles.Box(center, halfExtents, transform.rotation, Damage);
         int count = Physics.OverlapBoxNonAlloc(center, halfExtents, HitBuffer, transform.rotation, targetMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)
         {

@@ -4,7 +4,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent), typeof(EnemyHealth))]
 public class TutorialBossAttack : EnemyAttackBase
 {
-    private enum Pattern { Slam, Charge, Sweep, Leap, Shockwave }
+    private enum Pattern { Slam, Charge, Sweep, Leap }
     private enum Step { Warning, Moving, Impact, Stunned, Expanding }
 
     [SerializeField] private EnemyTelegraph circle;
@@ -26,7 +26,8 @@ public class TutorialBossAttack : EnemyAttackBase
     [SerializeField, Min(0.1f)] private float leapTime = 0.6f;
     [SerializeField] private float leapHeight = 4f;
     [SerializeField] private float landingRadius = 3f;
-    [SerializeField, Min(0.1f)] private float shockwaveRadius = 5f;
+    [Tooltip("2페이즈 착지 지점에서 충격파가 퍼지는 최대 거리(m)")]
+    [SerializeField, Min(0.1f)] private float shockwaveRadius = 9f;
     [SerializeField] private ExpandingShockwave shockwave;
     [SerializeField] private float landingSearch = 2f;
     [Header("임시 모델 동작")]
@@ -43,6 +44,7 @@ public class TutorialBossAttack : EnemyAttackBase
     private float _timer, _distance, _travelled;
     private Vector3 _start, _landing, _marker;
     private readonly Collider[] _hits = new Collider[4];
+    private readonly ObstacleHits _obstacles = new();
 
     private float SlamScale => _strike == 3 ? heavyScale : 1f;
     protected override float TelegraphLength => _pattern == Pattern.Charge ? _distance : slamLength * SlamScale;
@@ -98,8 +100,8 @@ public class TutorialBossAttack : EnemyAttackBase
                 circle.ShowCircle(_landing, landingRadius, duration + leapTime);
                 _marker = circle.transform.position;
                 break;
-            default:
-                circle.ShowCircle(_start, _pattern == Pattern.Sweep ? sweepRadius : shockwaveRadius, duration);
+            case Pattern.Sweep:
+                circle.ShowCircle(_start, sweepRadius, duration);
                 break;
         }
     }
@@ -107,6 +109,7 @@ public class TutorialBossAttack : EnemyAttackBase
     public override void Execute(Transform target)
     {
         base.Execute(target);
+        _obstacles.Begin();
         _hit = false;
         _travelled = 0;
         _timer = 0;
@@ -117,12 +120,6 @@ public class TutorialBossAttack : EnemyAttackBase
             return;
         }
         circle.Hide();
-        if (_pattern == Pattern.Shockwave)
-        {
-            shockwave.Launch(target, shockwaveRadius);
-            _step = Step.Expanding;
-            return;
-        }
         if (_pattern == Pattern.Slam)
         {
             body.localRotation = Quaternion.Euler(slamAngle, 0, 0);
@@ -173,7 +170,6 @@ public class TutorialBossAttack : EnemyAttackBase
         else
         {
             if (!_enhanced || _strike > 1) return false;
-            if (_pattern == Pattern.Leap) _pattern = Pattern.Shockwave;
         }
         _strike++;
         Vector3 dir = _target.position - transform.position;
@@ -186,6 +182,10 @@ public class TutorialBossAttack : EnemyAttackBase
     private void MoveCharge(float dt)
     {
         float step = Mathf.Min(chargeSpeed * dt, _distance - _travelled);
+        // 길이 막혀도 보스 몸 앞쪽에 닿은 상자는 부순다.
+        _obstacles.Box(_start + transform.forward * (_travelled + step * 0.5f),
+            new Vector3(chargeWidth * 0.5f, _agent.height * 0.5f, _agent.radius + step * 0.5f),
+            transform.rotation, Damage);
         if (!_hit && step > 0f) StrikeBox(_start + transform.forward * _travelled, step, chargeWidth);
         _travelled += step;
         _agent.Move(transform.forward * step);
@@ -209,6 +209,12 @@ public class TutorialBossAttack : EnemyAttackBase
         circle.Hide();
         StrikeCircle(landingRadius);
         _timer = 0;
+        if (_enhanced)
+        {
+            shockwave.Launch(_target, shockwaveRadius, _agent.radius, Damage);
+            _step = Step.Expanding;
+            return;
+        }
         _step = Step.Impact;
     }
 
@@ -216,12 +222,14 @@ public class TutorialBossAttack : EnemyAttackBase
     {
         Vector3 center = origin + transform.forward * (length * 0.5f);
         Vector3 size = new Vector3(width, _agent.height, length);
+        if (_pattern == Pattern.Slam) _obstacles.Box(center, size * 0.5f, transform.rotation, Damage);
         DealDamage(Physics.OverlapBoxNonAlloc(center, size * 0.5f, _hits, transform.rotation,
             targetMask, QueryTriggerInteraction.Ignore));
     }
 
     private void StrikeCircle(float radius)
     {
+        _obstacles.Circle(transform.position, radius, Damage);
         DealDamage(Physics.OverlapSphereNonAlloc(transform.position, radius, _hits,
             targetMask, QueryTriggerInteraction.Ignore));
     }

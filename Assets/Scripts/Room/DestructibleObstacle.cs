@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class DestructibleObstacle : MonoBehaviour, IDamageable, IDamageNotifier
 {
-    [SerializeField] private int maxHealth = 30;
+    [SerializeField, Min(1)] private int maxHealth = 1;
     [Tooltip("부서질 때 켤 오브젝트 (파편 등, 선택)")]
     [SerializeField] private GameObject brokenEffect;
 

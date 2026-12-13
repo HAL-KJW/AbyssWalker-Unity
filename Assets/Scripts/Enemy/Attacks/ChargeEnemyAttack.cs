@@ -14,6 +14,7 @@ public class ChargeEnemyAttack : EnemyAttackBase
     [SerializeField] private float hitRadius = 0.8f;
 
     private static readonly Collider[] HitBuffer = new Collider[4];
+    private readonly ObstacleHits _obstacles = new();
 
     private NavMeshAgent _agent;
     private float _traveled;
@@ -29,12 +30,15 @@ public class ChargeEnemyAttack : EnemyAttackBase
         base.Execute(target);
         _traveled = 0f;
         _hasHit = false;
+        _obstacles.Begin();
     }
 
     public override bool Tick(float deltaTime)
     {
         float step = chargeSpeed * deltaTime;
         Vector3 before = transform.position;
+        _obstacles.Box(before + transform.forward * (step * 0.5f),
+            new Vector3(hitRadius, hitRadius, hitRadius + step * 0.5f), transform.rotation, Damage);
         _agent.Move(transform.forward * step);
         float moved = (transform.position - before).magnitude;
         _traveled += step;

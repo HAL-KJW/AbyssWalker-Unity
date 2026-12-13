@@ -163,7 +163,7 @@ MonoBehaviour:
   leapTime: 0.6
   leapHeight: 4
   landingRadius: 3
-  shockwaveRadius: 5
+  shockwaveRadius: 9
   shockwave: {fileID: 4959197296313568198}
   landingSearch: 2
   slamAngle: 55
