@@ -91,7 +91,7 @@ public class Bullet : MonoBehaviour
     /// <summary>
     /// 풀 반환(Destroy 대신)
     /// </summary>
-    private void ReturnToPool()
+    internal void ReturnToPool()
     {
         if (_isReleased) return; // 중복 반환 방지
         _isReleased = true;

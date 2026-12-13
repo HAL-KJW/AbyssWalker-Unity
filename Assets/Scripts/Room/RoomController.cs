@@ -124,6 +124,20 @@ public class RoomController : MonoBehaviour
         if (_alive <= threshold) StartNextWave();
     }
 
+    // 강제 이동 시 처치 보상이나 다음 웨이브를 발생시키지 않는다.
+    internal void CancelCombatForBossTest()
+    {
+        StopAllCoroutines();
+        var pool = EnemyPool.Instance;
+        foreach (var enemy in pool.GetComponentsInChildren<EnemyController>())
+        {
+            enemy.OnDied -= HandleEnemyDied;
+            pool.Release(enemy);
+        }
+        foreach (var bullet in FindObjectsByType<Bullet>())
+            bullet.ReturnToPool();
+    }
+
     private void Clear()
     {
         if (_alive > 0) return; // 마지막 웨이브는 전멸해야 클리어

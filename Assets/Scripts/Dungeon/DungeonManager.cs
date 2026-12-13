@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 던전 진행: 방을 하나씩 생성 → 클리어 → 출구 선택 → 다음 방
@@ -16,9 +17,12 @@ public class DungeonManager : MonoBehaviour
     [Tooltip("방 바닥 NavMesh (방 생성 후 다시 굽기)")]
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private ScreenFader fader;
+    [Header("개발용")]
+    [SerializeField] private Key bossTestKey = Key.F8;
 
     private RoomController _room;
     private RoomController _lastPrefab;
+    private bool _transitioning;
 
     public int RoomIndex { get; private set; } = -1; // 0부터
     public int TotalRooms => data.TotalRooms;
@@ -27,18 +31,37 @@ public class DungeonManager : MonoBehaviour
     public event Action<int> OnRoomEntered; // 방 번호(0부터)
     public event Action OnDungeonCleared;
 
-    private void Start() => StartCoroutine(EnterRoom(data.firstReward, false));
+    private void Start() => EnterRoom(0, data.firstReward);
 
-    private IEnumerator EnterRoom(RewardData reward, bool fade)
+    private void Update()
     {
-        if (fade && fader != null) yield return fader.FadeOut();
+        // 에디터와 개발 빌드에서만 테스트 키를 읽는다.
+        if (!Debug.isDebugBuild) return;
+        var keyboard = Keyboard.current;
+        if (keyboard == null || bossTestKey == Key.None || !keyboard[bossTestKey].wasPressedThisFrame) return;
+        if (_transitioning || _room == null || RoomIndex >= TotalRooms - 1 || data.finalRoom == null) return;
+        if (GameManager.Instance.CurrentState != GameState.Playing) return;
 
-        RoomIndex++;
+        _room.CancelCombatForBossTest();
+        EnterRoom(TotalRooms - 1, null);
+        _room.Begin();
+    }
+
+    private IEnumerator EnterNextRoom(RewardData reward)
+    {
+        _transitioning = true;
+        if (fader != null) yield return fader.FadeOut();
+        EnterRoom(RoomIndex + 1, reward);
+        if (fader != null) yield return fader.FadeIn();
+        _transitioning = false;
+    }
+
+    private void EnterRoom(int index, RewardData reward)
+    {
+        RoomIndex = index;
         bool isFinal = RoomIndex == data.TotalRooms - 1;
         LoadRoom(isFinal && data.finalRoom != null ? data.finalRoom : PickRoom(), reward, isFinal);
         OnRoomEntered?.Invoke(RoomIndex);
-
-        if (fade && fader != null) yield return fader.FadeIn();
     }
 
     private void LoadRoom(RoomController prefab, RewardData reward, bool isFinal)
@@ -79,9 +102,10 @@ public class DungeonManager : MonoBehaviour
 
     private void HandleExitEntered(RoomExit exit)
     {
+        if (_transitioning) return;
         foreach (RoomExit e in _room.Exits) e.Entered -= HandleExitEntered;
 
-        StartCoroutine(EnterRoom(exit.NextReward, true));
+        StartCoroutine(EnterNextRoom(exit.NextReward));
     }
 
     private RoomController PickRoom()
