@@ -18,6 +18,8 @@ public abstract class EnemyAttackBase : MonoBehaviour
 
     public void SetDamage(int damage) => Damage = damage;
 
+    public virtual float Prepare(Transform target, float duration) => duration;
+
     public virtual void BeginWindup(float duration)
     {
         if (telegraph != null) telegraph.Show(TelegraphLength, TelegraphWidth, duration);

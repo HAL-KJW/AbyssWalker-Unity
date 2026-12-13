@@ -50,7 +50,8 @@ public class DungeonManager : MonoBehaviour
         }
         _lastPrefab = prefab;
         _room = Instantiate(prefab, roomRoot.position, roomRoot.rotation, roomRoot);
-        _room.SetReward(reward);
+        _room.SetReward(isFinal ? null : reward);
+        if (isFinal) _room.OnRoomCleared += CompleteDungeon;
         SetupExits(isFinal);
 
         navMeshSurface.BuildNavMesh();
@@ -60,26 +61,26 @@ public class DungeonManager : MonoBehaviour
     private void SetupExits(bool isFinal)
     {
         RoomExit[] exits = _room.Exits;
-        int used = isFinal ? 1 : exits.Length;
         for (int i = 0; i < exits.Length; i++)
         {
-            RewardData next = isFinal ? null : PickReward(i);
-            exits[i].Setup(i < used, next);
-            exits[i].Entered += HandleExitEntered;
+            bool leadsToBoss = RoomIndex == TotalRooms - 2;
+            exits[i].Setup(!isFinal, isFinal || leadsToBoss ? null : PickReward(i), leadsToBoss);
+            if (!isFinal) exits[i].Entered += HandleExitEntered;
         }
+    }
+
+    private void CompleteDungeon()
+    {
+        _room.OnRoomCleared -= CompleteDungeon;
+        IsCleared = true;
+        OnDungeonCleared?.Invoke();
+        GameManager.Instance.SetState(GameState.Cleared);
     }
 
     private void HandleExitEntered(RoomExit exit)
     {
         foreach (RoomExit e in _room.Exits) e.Entered -= HandleExitEntered;
 
-        if (RoomIndex >= data.TotalRooms - 1)
-        {
-            IsCleared = true;
-            OnDungeonCleared?.Invoke();
-            GameManager.Instance.SetState(GameState.Cleared);
-            return;
-        }
         StartCoroutine(EnterRoom(exit.NextReward, true));
     }
 

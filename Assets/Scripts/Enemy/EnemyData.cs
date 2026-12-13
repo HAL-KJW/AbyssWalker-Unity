@@ -8,6 +8,7 @@ public class EnemyData : ScriptableObject
 {
     [Header("기본 정보")]
     public string enemyName;
+    public bool isBoss;
 
     [Header("스탯")]
     public int maxHealth = 3;

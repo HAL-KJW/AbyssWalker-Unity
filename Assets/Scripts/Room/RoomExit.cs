@@ -14,6 +14,7 @@ public class RoomExit : MonoBehaviour
     [SerializeField] private Image labelIcon;
     [Tooltip("다음 방 보상이 없을 때 표시 (예: 마지막 문)")]
     [SerializeField] private string noRewardText = "출구";
+    [SerializeField] private string bossText = "보스";
 
     private RoomDoor _door;
     public RoomDoor Door => _door != null ? _door : (_door = GetComponent<RoomDoor>());
@@ -25,14 +26,15 @@ public class RoomExit : MonoBehaviour
     /// <summary>
     /// 던전이 정해주는 다음 방 보상. used=false면 쓰지 않는 문 (닫힌 채로 숨김)
     /// </summary>
-    public void Setup(bool used, RewardData nextReward)
+    public void Setup(bool used, RewardData nextReward, bool leadsToBoss = false)
     {
         IsUsed = used;
         NextReward = nextReward;
         label.SetActive(used);
         if (!used) return;
 
-        labelText.text = nextReward != null ? nextReward.displayName : noRewardText;
+        labelText.text = nextReward != null ? nextReward.displayName : leadsToBoss ? bossText : noRewardText;
+        labelIcon.enabled = nextReward != null;
         Color color = nextReward != null ? nextReward.color : Color.white;
         labelText.color = color;
         labelIcon.sprite = nextReward != null ? nextReward.icon : null;

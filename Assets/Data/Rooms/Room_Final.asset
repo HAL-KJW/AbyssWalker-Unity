@@ -14,30 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
   waves:
   - groups:
-    - prefab: {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
-      count: 3
-    - prefab: {fileID: 787866710314489925, guid: 4df4491247849814db074134eb7a574c, type: 3}
-      count: 2
-    nextWaveWhenRemaining: 2
-  - groups:
-    - prefab: {fileID: 787866710314489925, guid: dd421b6e5a4872141965d276e7136e16, type: 3}
-      count: 2
-    - prefab: {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
-      count: 3
-    nextWaveWhenRemaining: 2
-  - groups:
-    - prefab: {fileID: 787866710314489925, guid: 4df4491247849814db074134eb7a574c, type: 3}
-      count: 3
-    - prefab: {fileID: 787866710314489925, guid: dd421b6e5a4872141965d276e7136e16, type: 3}
-      count: 2
-    nextWaveWhenRemaining: 1
-  - groups:
-    - prefab: {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
-      count: 4
-    - prefab: {fileID: 787866710314489925, guid: 4df4491247849814db074134eb7a574c, type: 3}
-      count: 2
-    - prefab: {fileID: 787866710314489925, guid: dd421b6e5a4872141965d276e7136e16, type: 3}
-      count: 2
+    - prefab: {fileID: 6537879130120868746, guid: 3a73f0d5e4d579e44aa9cf6f86d99a53, type: 3}
+      count: 1
     nextWaveWhenRemaining: 0
   spawnWarningTime: 0.8
   spawnStagger: 0.15

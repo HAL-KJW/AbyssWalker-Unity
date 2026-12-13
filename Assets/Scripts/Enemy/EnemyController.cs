@@ -28,6 +28,7 @@ public class EnemyController : MonoBehaviour
     public EnemyController Prefab { get; private set; } // 어느 풀로 돌아갈지
 
     public event Action<EnemyController> OnDied; // 방 진행 체크용
+    public static event Action<EnemyHealth, string> OnBossSpawned;
 
     private void Awake()
     {
@@ -57,6 +58,7 @@ public class EnemyController : MonoBehaviour
         _health.Initialize(_enemyData.maxHealth);
         _attack.SetDamage(_enemyData.attackDamage);
         ChangeState(State.Idle);
+        if (_enemyData.isBoss) OnBossSpawned?.Invoke(_health, _enemyData.enemyName);
     }
 
     private void Update()
@@ -121,8 +123,9 @@ public class EnemyController : MonoBehaviour
                 _agent.isStopped = true;
                 _agent.ResetPath();
                 FacePlayer(); // 예고 시작 시 방향 고정 (피할 수 있게)
-                _attack.BeginWindup(_enemyData.windupTime);
-                _stateEndTime = Time.time + _enemyData.windupTime;
+                float duration = _attack.Prepare(_player, _enemyData.windupTime);
+                _attack.BeginWindup(duration);
+                _stateEndTime = Time.time + duration;
                 break;
 
             case State.Attack:

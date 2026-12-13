@@ -1,9 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// 공격 예고 표시 (바닥의 빨간 사각형)
-/// 적 정면 기준, 길이·폭은 공격 컴포넌트가 정함
-/// 자식 Quad(바닥에 눕힘)에 붙임
+/// 바닥 공격 예고. 직선은 Quad, 원형은 얇은 Cylinder 사용
 /// </summary>
 [RequireComponent(typeof(MeshRenderer))]
 public class EnemyTelegraph : MonoBehaviour
@@ -30,6 +28,19 @@ public class EnemyTelegraph : MonoBehaviour
         transform.localScale = new Vector3(width, length, 1f); // 눕힌 Quad: Y축이 앞쪽
         Vector3 pos = transform.localPosition;
         transform.localPosition = new Vector3(0f, pos.y, length * 0.5f);
+        StartWarning(duration);
+    }
+
+    public void ShowCircle(Vector3 center, float radius, float duration)
+    {
+        transform.localScale = new Vector3(radius * 2f, transform.localScale.y, radius * 2f);
+        center.y = transform.position.y;
+        transform.position = center;
+        StartWarning(duration);
+    }
+
+    private void StartWarning(float duration)
+    {
         _startTime = Time.time;
         _duration = Mathf.Max(0.01f, duration);
         _renderer.enabled = true;

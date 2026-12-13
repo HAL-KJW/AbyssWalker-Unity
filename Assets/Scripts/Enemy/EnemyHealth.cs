@@ -7,7 +7,8 @@ using System;
 public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
 {
     private int _maxHealth;
-    private int _currenHealth;
+    public int CurrentHealth { get; private set; }
+    public int MaxHealth => _maxHealth;
     private bool _isDead;
 
     /// <summary>
@@ -32,22 +33,22 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
     public void Initialize(int maxHealth)
     {
         _maxHealth = maxHealth;
-        _currenHealth = maxHealth;
+        CurrentHealth = maxHealth;
         _isDead = false;
-        OnHealthChanged?.Invoke(_currenHealth, _maxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, _maxHealth);
     }
 
     public void TakeDamage(int damage, bool isCritical = false)
     {
         if (_isDead) return;
 
-        _currenHealth = Mathf.Max(0, _currenHealth - damage);
+        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
 
         OnDamaged?.Invoke();
-        OnHealthChanged?.Invoke(_currenHealth, _maxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, _maxHealth);
         AnyDamaged?.Invoke(transform.position, damage, isCritical);
 
-        if (_currenHealth == 0)
+        if (CurrentHealth == 0)
         {
             _isDead = true;
             OnDeath?.Invoke();
