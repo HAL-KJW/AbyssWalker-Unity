@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,14 +21,21 @@ public class EnemyController : MonoBehaviour
     private EnemyAttackBase _attack;
     private EnemyPool _pool;
     private Transform _player;
+    private Collider _collider;
+    private EnemyAnimator _animator; // 없으면 사망 즉시 반환
+    private Coroutine _releaseRoutine;
 
     private float _stateEndTime;
     private float _nextPathTime;
 
     public State CurrentState { get; private set; }
     public EnemyController Prefab { get; private set; } // 어느 풀로 돌아갈지
+    public float StateDuration { get; private set; }    // 현재 상태의 예정 시간 (예고 길이 등)
+    public NavMeshAgent Agent => _agent;
+    public EnemyData Data => _enemyData;
 
     public event Action<EnemyController> OnDied; // 방 진행 체크용
+    public event Action<State> OnStateChanged;   // 애니메이션 연동용
     public static event Action<EnemyHealth, string> OnBossSpawned;
 
     private void Awake()
@@ -35,6 +43,8 @@ public class EnemyController : MonoBehaviour
         _health = GetComponent<EnemyHealth>();
         _agent = GetComponent<NavMeshAgent>();
         _attack = GetComponent<EnemyAttackBase>();
+        _collider = GetComponent<Collider>();
+        _animator = GetComponentInChildren<EnemyAnimator>();
     }
 
     private void OnEnable() => _health.OnDeath += HandleDeath;
@@ -52,6 +62,9 @@ public class EnemyController : MonoBehaviour
     public void Initialize(Transform player, Vector3 position)
     {
         _player = player;
+        _releaseRoutine = null;
+        if (_collider != null) _collider.enabled = true;
+        _agent.enabled = true;
         _agent.Warp(position);
         _agent.speed = _enemyData.moveSpeed;
         _agent.stoppingDistance = _enemyData.attackRange * 0.8f;
@@ -111,6 +124,7 @@ public class EnemyController : MonoBehaviour
     private void ChangeState(State next)
     {
         CurrentState = next;
+        StateDuration = 0f;
 
         switch (next)
         {
@@ -126,6 +140,7 @@ public class EnemyController : MonoBehaviour
                 float duration = _attack.Prepare(_player, _enemyData.windupTime);
                 _attack.BeginWindup(duration);
                 _stateEndTime = Time.time + duration;
+                StateDuration = duration;
                 break;
 
             case State.Attack:
@@ -134,6 +149,7 @@ public class EnemyController : MonoBehaviour
 
             case State.Recover:
                 _stateEndTime = Time.time + _enemyData.recoverTime;
+                StateDuration = _enemyData.recoverTime;
                 break;
 
             case State.Idle:
@@ -142,6 +158,8 @@ public class EnemyController : MonoBehaviour
                 _attack.Cancel();
                 break;
         }
+
+        OnStateChanged?.Invoke(next);
     }
 
     private void FacePlayer()
@@ -158,10 +176,28 @@ public class EnemyController : MonoBehaviour
         return d.sqrMagnitude;
     }
 
+    // 판정·방 진행은 즉시 처리하고, 풀 반환만 사망 모션 뒤로 미룬다
     private void HandleDeath()
     {
         ChangeState(State.Dead);
+        if (_collider != null) _collider.enabled = false; // 시체는 탄환·근접에 안 맞음
+        _agent.enabled = false;                            // 다른 적 길막 방지
         OnDied?.Invoke(this);
+
+        float delay = _animator != null ? _animator.DeathDuration : 0f;
+        if (delay > 0f) _releaseRoutine = StartCoroutine(ReleaseAfter(delay));
+        else Release();
+    }
+
+    private IEnumerator ReleaseAfter(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        _releaseRoutine = null;
+        Release();
+    }
+
+    private void Release()
+    {
         if (_pool != null) _pool.Release(this);
         else gameObject.SetActive(false);
     }

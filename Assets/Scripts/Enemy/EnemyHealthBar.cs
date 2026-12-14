@@ -59,6 +59,8 @@ public class EnemyHealthBar : MonoBehaviour
             visual.SetActive(true);
         }
 
+        if (current <= 0) visual.SetActive(false); // 사망 모션 중엔 숨김
+
         ApplyBar(fill, _ratio);
         ApplyBar(delayFill, _delayRatio);
         enabled = visual.activeSelf;

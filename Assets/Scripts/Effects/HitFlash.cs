@@ -8,12 +8,15 @@ using UnityEngine;
 public class HitFlash : MonoBehaviour
 {
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float duration = 0.08f;
     [SerializeField] private float blinkInterval = 0f; // 0이면 한 번만 번쩍
     [Tooltip("번쩍일 렌더러 (비우면 자식 전부)")]
     [SerializeField] private Renderer[] targets;
+    [Tooltip("텍스처 재질용 발광 세기 (0이면 사용 안 함, 재질의 Emission 켜야 함)")]
+    [SerializeField] private float emissionIntensity = 0f;
 
     private IDamageNotifier _notifier;
     private Renderer[] _renderers;
@@ -27,6 +30,7 @@ public class HitFlash : MonoBehaviour
         _renderers = targets != null && targets.Length > 0 ? targets : GetComponentsInChildren<Renderer>();
         _block = new MaterialPropertyBlock();
         _block.SetColor(BaseColorId, flashColor);
+        if (emissionIntensity > 0f) _block.SetColor(EmissionColorId, flashColor * emissionIntensity);
         if (_notifier != null) _notifier.OnDamaged += Flash;
         enabled = false; // 번쩍이는 동안만 Update 실행
     }

@@ -10,12 +10,12 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 - [게임 기획서](Docs/GAME_DESIGN.md) · [개발 로드맵](Docs/ROADMAP.md) (프로토타입 → 알파 → 베타).
 
 ## 폴더 구조
-- `Docs/Models/Enemies/캐릭터명/` 적 모델 원본 보관. 컨셉아트는 `Docs/ConceptArt/캐릭터명/`, Unity 적용본은 추후 `Assets/Art/Models/Enemies/`에 둔다.
+- `Docs/Models/Enemies/캐릭터명/` 적 모델 원본 보관. 컨셉아트는 `Docs/ConceptArt/캐릭터명/`, Unity 적용본은 `Assets/Art/Models/Enemies/캐릭터명/`(FBX·텍스처·재질·Animator)에 둔다.
 - `Assets/Scripts/` 기능별 폴더
   - `Player/` 이동·회전·체력·스태미나·달리기, `Dodge/` 대시/구르기(DodgeData SO)
   - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
   - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: BackstepShot, ShadowStab)
-  - `Enemy/` EnemyController(NavMesh+상태머신), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
+  - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정·방 진행 즉시, 풀 반환은 사망 모션 뒤), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
   - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
   - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), DungeonData SO
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
@@ -66,7 +66,10 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
-- 망각자 현재 작업본은 Tripo 기반 Enemy_Melee_Motion_v1.blend. Blender 모션과 가면 보정 완료, Unity 미적용. 다음은 근접 적 프리팹 연동과 사망 시 풀 반환 시점 검토.
+- 망각자 Unity 적용 완료. Motion_v1.blend → `Assets/Art/Models/Enemies/망각자/Enemy_Melee.fbx`(Generic, 클립 Idle·Chase·Strike·Hit·Death), M_Enemy_Melee(URP Lit, 금속·거칠기는 Mask.png로 변환), Enemy_Melee.controller(Locomotion 블렌드 Speed 0~3.5, Strike는 AttackSpeed 배속). Enemy_Melee 프리팹의 Model 자식(y -1, 180도 회전)에 EnemyAnimator. 기존 캡슐 렌더러는 끄고 판정 유지.
+- 타이밍: Strike 타격 0.6초 = windupTime, 나머지 0.8초 = recoverTime. 예고·회복 시간이 바뀌면 재생 속도가 자동으로 맞춰짐. 사망 시 콜라이더·에이전트 끄고 OnDied 즉시, 1.6초 뒤 풀 반환(EnemyAnimator의 Death Duration). 체력바는 사망 즉시 숨김. HitFlash는 텍스처 재질용 Emission Intensity 추가.
+- 플레이 모드 확인: 연속 공격 시 타격 프레임 0.59~0.60초, 이동 중 피격 모션, 사망 모션 후 풀 반환·재사용, 컴파일 에러 없음. 남은 것: 발 미끄러짐·천 관통 육안 확인, 이펙트는 미작업.
+- Blender 재내보내기: D:/Blender/blender.exe 배경 모드로 Motion_v1.blend의 AW_Melee_Motion 씬에서 AW_Melee_Rig·Melee_Skin만, Preview·QA 액션 제외, 모든 액션 베이크, 리프 본 없음. Unity 임포터에서 Bake Axis Conversion 켬.
 - 망각자 가면 수정 확인 후 부위별 리깅 규칙 추가. 다음 모델부터 부위별 변형 범위를 먼저 정하고 동작과 전환을 검증한다.
 - 망각자 리깅본과 모션본의 가면·가장자리 292정점을 Head에 100% 고정하고 후드 경계 가중치 보정. 527프레임에서 흰색·청색 가면 정점의 머리 기준 변위 0.002mm 미만 확인. 다음은 Unity 적용 후 가면과 천의 변형 확인.
 - 망각자 [Blender 모션](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v1.blend) → AW_Melee_Motion 씬, 60fps. 대기·추격·공격·피격·사망 5개와 [연결 미리보기](Docs/Models/Enemies/망각자/Enemy_Melee_Preview.mp4) 제작. [프레임 안내](Docs/ConceptArt/망각자/README.md). 다음은 Unity에서 이동 속도와 공격 판정을 맞추고, 사망 시 즉시 풀로 반환하는 구조에서 애니메이션 표시 방법 결정. 아직 Unity 미적용.
