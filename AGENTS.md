@@ -66,6 +66,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 주인공 [전투 모션](Docs/Models/Player/Player_Motion_v1.blend) · [미리보기](Docs/Models/Player/Player_Preview.mp4). AW_Player_Motion 씬, 60fps. 기존 Combat.fbx의 이름·길이에 맞춘 제자리 클립 25개(기본 1, 걷기·달리기 각 8, 권총 5, 단검 3). Preview_Player 1~674프레임에서 이동 사격·장전·구르기·교체·대시·연속 공격 확인. 코트 18본 후속 움직임과 구르기 접지 보정. 장비는 임시 표시용. 다음은 Preview·QA·임시 장비 제외 후 Unity 적용, 상하체 혼합 시 손·코트 관통과 발 미끄러짐 확인.
 - 주인공 [리깅본](Docs/Models/Player/Player_Rig_v1.blend) · [렌더](Docs/Models/Player/Player_Rig_v1.png). AW_Player_Rig 씬, 임시 2m, 70본(손가락 30·코트 18), 정점당 최대 4본. 엄지 외 8개 손가락 재구성(단색 피부), 코트와 허벅지 연결부를 위로 조정. 어깨·팔 붉은색 제거, 안감과 등 봉합선 유지. QA_Player_Flex(60fps) 23프레임 손 쥐기, 48 팔 뻗기, 96 걸음과 코트. 120프레임 수치 검증 완료. 다음은 전투 모션 적용 후 손 자세·코트 관통과 전환 확인, Unity 연동.
 - 주인공 [Tripo 원본](Docs/Models/Player/Player_Tripo_v1.glb) 이동 및 [Blender 검사본](Docs/Models/Player/Player_Tripo_Inspect_v1.blend) 저장. AW_Player_Tripo 씬, 1m, 58,964삼각형, 2K 3장, 미리깅. 양손 엄지 외 네 손가락은 끝부분만 분리. 코트 밑단은 다리와 분리되며 허벅지 위쪽에서 연결. 어깨·팔 붉은색은 기본색에 포함. 다음은 손 보정과 코트 상단 점검 후 리깅. 안감·등 봉합선과 어깨 색은 구분한다.
 - 주인공 모델링은 A안 그래픽 노블풍으로 진행. [Tripo용 4면도](Docs/ConceptArt/주인공/Tripo-A-v1) 제작 완료. 장비를 제외한 빈손 A포즈. 다음은 생성된 모델의 손·코트·다리 분리 상태와 등 봉합선 확인 후 리깅.
