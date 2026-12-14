@@ -66,6 +66,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 튜토리얼 [사수형·돌격형·보스 4면도](Docs/ConceptArt/Tutorial-Tripo-Codex-v1) Codex 비교 시안 제작. 폴더별 00은 전체 시트, 01~04는 Tripo용 개별 PNG. 사수형 구체는 제외. 다음은 시안 비교 후 선택한 안으로 모델 생성 및 후광·뒷다리·계단 확인.
 - 주인공 모션 v2 Unity 적용 완료. `Assets/Art/Models/Player/`: Player.fbx(Generic, 클립 25개, 임시 장비 Pistol_Preview·Dagger_Preview 포함), M_Player(URP Lit, Mask.png로 금속·거칠기), M_Player_Fingers, Player.controller(Combat.controller 구조 그대로 복사 후 클립만 교체), Player_Upper.mask(Spine 아래, 코트 18본 제외). SampleScene의 Player/Combat을 교체(Bake Axis Conversion 때문에 Y 180도 회전 필요), PlayerCombatAnimator·HitFlash 참조 갱신. 기존 `Character Test Model` 에셋은 보관만.
 - 휴머노이드는 리타깃 때 손 위치가 최대 8cm 어긋나서 Generic으로 변경. Blender와 비교해 손가락 끝·손 위치·코트 끝 거리가 0.1cm 단위로 일치. 플레이 모드에서 사격·단검 공격·교체·구르기·대시 상태 전환과 걷기 중 코트 움직임 확인. 남은 것: 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 육안 확인.
 - 주인공 재내보내기: Motion_v2.blend의 AW_Player_Motion 씬. Player_Rig이 숨김 상태라 내보내기 전 hide_set(False) 필요. Preview·QA 액션 제외, 무기 오브젝트는 애니메이션 제거 후 크기 1.95로 고정. Bake Axis Conversion 켬.

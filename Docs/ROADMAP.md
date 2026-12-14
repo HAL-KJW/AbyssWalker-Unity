@@ -8,6 +8,7 @@
 - [x] [게임 기획서](GAME_DESIGN.md) 초안 작성. 스토리 공개 순서, 분위기, 전투와 성장 방향 정리
 - [x] 던전과 몬스터의 디자인 원칙 정리. 튜토리얼·허브·포탈 4개 후보의 컨셉 초안 작성
 - [x] 튜토리얼 일반 적 3종과 보스의 1차 컨셉아트 제작
+- [x] 사수형·돌격형·튜토리얼 보스 [Tripo용 4면도 비교 시안](ConceptArt/Tutorial-Tripo-Codex-v1) 제작
 - [x] [주인공 컨셉아트](ConceptArt/주인공) 의상 3안, 쿼터뷰 뒷모습과 감정별 표정 시안 제작
 - [x] [검은 롱코트 2차 시안](ConceptArt/주인공/Player-Longcoat-v2.png) 전후면과 권총·단검 쿼터뷰 제작
 - [x] [주인공 롱코트 화풍 3종](ConceptArt/주인공/Player-Style-ABC-v1.png) 전신과 쿼터뷰 비교
