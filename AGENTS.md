@@ -59,8 +59,8 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
-- [망각자 Tripo 입력용 PNG 4장](Docs/ConceptArt/Tripo-Melee-v1) 준비. 앞·왼쪽·뒷면은 삼면도에서 분리하고 오른쪽은 새로 생성. 다음은 Tripo 결과와 Blender 초안의 비대칭 어깨·주먹, 천 형태 비교.
-- 근접형 ‘망각자’(가칭) [삼면도](Docs/ConceptArt/TutorialMelee-Turnaround-v1.png) 기반 [Blender 초안](Docs/TutorialMelee-v1.blend) 제작. AW_Melee 씬, 임시 높이 2.44m, 16,762삼각형. [렌더](Docs/ConceptArt/TutorialMelee-Model-v1.png)와 쿼터뷰 확인. 다음은 외형·크기 검토 후 변형용 메시 정리, UV·재질 베이크와 리깅. Unity 미적용.
+- [망각자 자료](Docs/ConceptArt/망각자) 정리 완료. 삼면도(00)와 Tripo용 4장(01~04)을 한 폴더에 보관. 앞·왼쪽·뒷면은 삼면도에서 분리하고 오른쪽은 새로 생성. 다음은 Tripo 결과와 Blender 초안의 비대칭 어깨·주먹, 천 형태 비교.
+- 근접형 ‘망각자’(가칭) [삼면도](Docs/ConceptArt/망각자/00-Turnaround-v1.png) 기반 [Blender 초안](Docs/TutorialMelee-v1.blend) 제작. AW_Melee 씬, 임시 높이 2.44m, 16,762삼각형. [렌더](Docs/ConceptArt/TutorialMelee-Model-v1.png)와 쿼터뷰 확인. 다음은 외형·크기 검토 후 변형용 메시 정리, UV·재질 베이크와 리깅. Unity 미적용.
 - 튜토리얼 [일반 적 3종](Docs/ConceptArt/TutorialEnemies-v1.png)·[보스](Docs/ConceptArt/TutorialBoss-v1.png) 1차 시안 제작. 흰 가면과 푸른 균열을 공유한다. 다음은 쿼터뷰 실루엣과 보스의 등 계단을 검토한 뒤 외형·크기 확정. 그림 속 크기는 임시다.
 - 기획서에 튜토리얼 ‘망각의 심연’과 허브, 불타는 폐공장·수몰된 미술관·얼어붙은 병원·붕괴하는 고층 빌딩 시안 기록. 포탈 수·순서와 세부 설정은 미정. 다음 아트 작업은 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정.
 - 2페이즈 도약은 착지 즉시 충격파 시작, 최대 반경 9m. 방 4종 상자 40개 체력 30 → 1. 플레이 모드에서 일반 적 3종·보스 4패턴·충격파·플레이어 탄환의 상자 파괴와 충격파 중복 피해 방지 확인.
