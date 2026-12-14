@@ -66,7 +66,10 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
-- 주인공 이동 모션 확정본 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) · [45도 비교 영상](Docs/Models/Player/Player_Gait_Compare_v2.mp4)(왼쪽 v1, 오른쪽 v2). 걷기·달리기 8방향씩 16개와 Preview_Player 수정. 골반을 높이고 디딤다리를 펴며 상체 숙임과 코트 들림을 줄였다. 정면 이동 시 무릎 최소 굽힘은 걷기 45→21도, 달리기 36→14도. Unity는 임시 모델 유지. 다음은 v2 적용 후 실제 이동 속도에서 발 미끄러짐·상하체 혼합·코트 관통 확인.
+- 주인공 모션 v2 Unity 적용 완료. `Assets/Art/Models/Player/`: Player.fbx(Generic, 클립 25개, 임시 장비 Pistol_Preview·Dagger_Preview 포함), M_Player(URP Lit, Mask.png로 금속·거칠기), M_Player_Fingers, Player.controller(Combat.controller 구조 그대로 복사 후 클립만 교체), Player_Upper.mask(Spine 아래, 코트 18본 제외). SampleScene의 Player/Combat을 교체, PlayerCombatAnimator·HitFlash 참조 갱신. 기존 `Character Test Model` 에셋은 보관만.
+- 휴머노이드는 리타깃 때 손 위치가 최대 8cm 어긋나서 Generic으로 변경. Blender와 비교해 손가락 끝·손 위치·코트 끝 거리가 0.1cm 단위로 일치. 플레이 모드에서 사격·단검 공격·교체·구르기·대시 상태 전환과 걷기 중 코트 움직임 확인. 남은 것: 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 육안 확인.
+- 주인공 재내보내기: Motion_v2.blend의 AW_Player_Motion 씬. Player_Rig이 숨김 상태라 내보내기 전 hide_set(False) 필요. Preview·QA 액션 제외, 무기 오브젝트는 애니메이션 제거 후 크기 1.95로 고정. Bake Axis Conversion 켬.
+- 주인공 이동 모션 확정본 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) · [45도 비교 영상](Docs/Models/Player/Player_Gait_Compare_v2.mp4)(왼쪽 v1, 오른쪽 v2). 걷기·달리기 8방향씩 16개와 Preview_Player 수정. 골반을 높이고 디딤다리를 펴며 상체 숙임과 코트 들림을 줄였다. 정면 이동 시 무릎 최소 굽힘은 걷기 45→21도, 달리기 36→14도.
 - 주인공 [전투 모션](Docs/Models/Player/Player_Motion_v1.blend) · [미리보기](Docs/Models/Player/Player_Preview.mp4). AW_Player_Motion 씬, 60fps. 기존 Combat.fbx의 이름·길이에 맞춘 제자리 클립 25개(기본 1, 걷기·달리기 각 8, 권총 5, 단검 3). Preview_Player 1~674프레임에서 이동 사격·장전·구르기·교체·대시·연속 공격 확인. 코트 18본 후속 움직임과 구르기 접지 보정. 장비는 임시 표시용. 다음은 Preview·QA·임시 장비 제외 후 Unity 적용, 상하체 혼합 시 손·코트 관통과 발 미끄러짐 확인.
 - 주인공 [리깅본](Docs/Models/Player/Player_Rig_v1.blend) · [렌더](Docs/Models/Player/Player_Rig_v1.png). AW_Player_Rig 씬, 임시 2m, 70본(손가락 30·코트 18), 정점당 최대 4본. 엄지 외 8개 손가락 재구성(단색 피부), 코트와 허벅지 연결부를 위로 조정. 어깨·팔 붉은색 제거, 안감과 등 봉합선 유지. QA_Player_Flex(60fps) 23프레임 손 쥐기, 48 팔 뻗기, 96 걸음과 코트. 120프레임 수치 검증 완료. 다음은 전투 모션 적용 후 손 자세·코트 관통과 전환 확인, Unity 연동.
 - 주인공 [Tripo 원본](Docs/Models/Player/Player_Tripo_v1.glb) 이동 및 [Blender 검사본](Docs/Models/Player/Player_Tripo_Inspect_v1.blend) 저장. AW_Player_Tripo 씬, 1m, 58,964삼각형, 2K 3장, 미리깅. 양손 엄지 외 네 손가락은 끝부분만 분리. 코트 밑단은 다리와 분리되며 허벅지 위쪽에서 연결. 어깨·팔 붉은색은 기본색에 포함. 다음은 손 보정과 코트 상단 점검 후 리깅. 안감·등 봉합선과 어깨 색은 구분한다.
@@ -92,7 +95,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 2페이즈 도약 충격파는 밝은 고리와 함께 퍼진다. 보스 프리팹의 TutorialBossAttack에서 최대 반경, 자식 Shockwave의 ExpandingShockwave에서 속도·두께, FX_Shockwave에서 색·잔광 조절. 플레이 모드에서 접촉 1회, 무적 통과, 범위 밖, 사망 시 제거 확인.
 - 튜토리얼 보스 단독전 구현. Enemy_TutorialBoss 데이터(임시 이름·체력 800), 동명 프리팹의 TutorialBossAttack(4패턴·절반 이하 강화·돌진 충돌 시 넘어짐), HUD/BossHealth(이름·현재/최대 체력). 공통 그로기 없음. 정식 외형·이름과 이면세계의 정체는 미정.
 - 플레이 모드에서 방 이동과 패턴을 직접 호출해 보스 입장, 두 페이즈, 체력바, 즉시 클리어, 사망·재시작 확인. 일반 방부터 직접 조작하는 밸런스 테스트는 남음.
-- Unity 연동: SampleScene의 Player/Combat에 `Assets/Character Test Model/Combat.fbx`(Humanoid) 적용. PlayerCombatAnimator가 실제 속도와 장비·회피 이벤트로 Combat.controller의 하체·상체(Upper.mask)·회피를 제어. 기존 Body와 Gun은 렌더러만 끄고 판정 유지. 모델 렌더러는 Player 레이어로 NavMesh에서 제외.
+- (이전, v2로 교체됨) Unity 연동: SampleScene의 Player/Combat에 `Assets/Character Test Model/Combat.fbx`(Humanoid) 적용. PlayerCombatAnimator가 실제 속도와 장비·회피 이벤트로 Combat.controller의 하체·상체(Upper.mask)·회피를 제어. 기존 Body와 Gun은 렌더러만 끄고 판정 유지. 모델 렌더러는 Player 레이어로 NavMesh에서 제외.
 - 플레이 모드 확인: 이동 사격·단검 공격 중 속도 5, 달리며 사격 8. 장전·교체·구르기·대시 확인. 임시 모델이라 손과 코트, 발 미끄러짐은 정식 모델 교체 때 보정.
 - 전투 모션 원본: `Docs/PlayerCombatTest.blend` → AW_Combat 씬(60fps). 1~500 권총, 501~880 단검, 이후 8방향 이동. 장비는 표시용 임시 모델.
 - 확정 기획: 권총 양손, 단검 역수·단일 공격 반복. 양쪽 모두 공격 중 자유 이동, 이동속도 유지.
