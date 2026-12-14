@@ -76,5 +76,6 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 다음은 충격파 회피 난이도와 상자 파괴 후 동선 확인 → 샷건·카타나와 계열 강화.
 - 주인공 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) Unity 적용 완료(Generic 25클립, 상체 마스크에서 코트 제외). 권총 양손·단검 역수, 공격 중 자유 이동 유지. 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 확인 필요.
 - 망각자 Unity 적용 완료. 발 미끄러짐·천 관통 확인과 전용 이펙트 작업 남음.
+- 사수형 Blender 작업 완료(Unity 적용 전): [Rig_v1](Docs/Models/Enemies/사수형/Enemy_Ranged_Rig_v1.blend)·[Motion_v1](Docs/Models/Enemies/사수형/Enemy_Ranged_Motion_v1.blend)·[미리보기](Docs/Models/Enemies/사수형/Enemy_Ranged_Preview.mp4). 후광을 몸에서 분리해 띄움, 42본(로브 8갈래×3), 60fps 5클립. Strike 115f·발사 43f → EnemyAnimator attackImpactTime 0.7·attackClipLength 1.9, Death 1.6초. firePoint는 손바닥 위치(오른쪽 0.15·높이 1.29m·정면 0.57m)로 옮기는 것 권장.
 - [사수형·돌격형·보스 4면도](Docs/ConceptArt/Tutorial-Tripo-Codex-v1) 제작 및 [원본 폴더](Docs/Models/Enemies) 준비 완료. 다음은 각 폴더에 Tripo GLB 저장 후 후광·뒷다리·계단 확인.
 - ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외 중.
