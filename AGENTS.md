@@ -66,6 +66,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 주인공 [롱코트 화풍 비교](Docs/ConceptArt/주인공/Player-Style-ABC-v1.png) 제작. A 그래픽 노블, B 셀 애니메이션, C 손채색 3D풍. 같은 의상으로 전신과 쿼터뷰 뒷모습을 비교한 원화다. 다음은 화풍과 외형 선택 후 모델링용 4면도 제작.
 - 주인공 [검은 롱코트 2차 시안](Docs/ConceptArt/주인공/Player-Longcoat-v2.png) 제작. 사용자는 첫 의상 시안의 인상과 비율, 몬스터 원화의 화풍을 선호한다. 과장된 감정 연출과 극단적인 흑백 데포르메는 피한다. 다음은 롱코트 전후면과 쿼터뷰 검토 후 외형 확정.
 - 주인공 [의상 3안과 쿼터뷰](Docs/ConceptArt/주인공/Player-Designs-v1.png), [롱코트 표정 시안](Docs/ConceptArt/주인공/Player-Expressions-v1.png) 제작. 검은 롱코트·붉은 재킷·잿빛 망토, 40대 초반 외모와 붉은 실팔찌는 후보. 다음은 사용자와 외형을 정한 뒤 모델링용 4면도 제작.
 - 망각자 Unity 적용 완료. Motion_v1.blend → `Assets/Art/Models/Enemies/망각자/Enemy_Melee.fbx`(Generic, 클립 Idle·Chase·Strike·Hit·Death), M_Enemy_Melee(URP Lit, 금속·거칠기는 Mask.png로 변환), Enemy_Melee.controller(Locomotion 블렌드 Speed 0~3.5, Strike는 AttackSpeed 배속). Enemy_Melee 프리팹의 Model 자식(y -1, 180도 회전)에 EnemyAnimator. 기존 캡슐 렌더러는 끄고 판정 유지.
