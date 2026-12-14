@@ -11,7 +11,8 @@
 - [x] [주인공 컨셉아트](ConceptArt/주인공) 의상 3안, 쿼터뷰 뒷모습과 감정별 표정 시안 제작
 - [x] [검은 롱코트 2차 시안](ConceptArt/주인공/Player-Longcoat-v2.png) 전후면과 권총·단검 쿼터뷰 제작
 - [x] [주인공 롱코트 화풍 3종](ConceptArt/주인공/Player-Style-ABC-v1.png) 전신과 쿼터뷰 비교
-- [ ] 주인공 화풍과 외형 확정 후 모델링용 4면도 제작
+- [x] 주인공 A안 검은 롱코트 [모델링용 4면도](ConceptArt/주인공/Tripo-A-v1) 제작 및 Tripo용 PNG 분리
+- [ ] Tripo 주인공 모델의 손·코트·다리 분리 상태와 등 봉합선 확인
 - [x] 근접형 망각자 모델링용 삼면도 초안 제작
 - [x] 망각자 Blender 모델과 재질 초안 제작 및 쿼터뷰 확인
 - [x] [망각자 컨셉아트](ConceptArt/망각자)에 삼면도와 Tripo 멀티뷰 입력용 PNG 4장 정리
