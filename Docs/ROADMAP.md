@@ -13,7 +13,8 @@
 - [x] [주인공 롱코트 화풍 3종](ConceptArt/주인공/Player-Style-ABC-v1.png) 전신과 쿼터뷰 비교
 - [x] 주인공 A안 검은 롱코트 [모델링용 4면도](ConceptArt/주인공/Tripo-A-v1) 제작 및 Tripo용 PNG 분리
 - [x] [Tripo 주인공 모델](Models/Player/Player_Tripo_Inspect_v1.blend)의 손·코트·다리 분리 상태와 등 봉합선, 어깨 기본색 확인
-- [ ] 주인공 손가락 보정과 코트 상단 점검 후 리깅
+- [x] 주인공 손가락·코트 상단·어깨 색 보정 및 리깅
+- [ ] 주인공 전투 모션 적용 후 손 자세·코트 관통·동작 전환 확인 및 Unity 연동
 - [x] 근접형 망각자 모델링용 삼면도 초안 제작
 - [x] 망각자 Blender 모델과 재질 초안 제작 및 쿼터뷰 확인
 - [x] [망각자 컨셉아트](ConceptArt/망각자)에 삼면도와 Tripo 멀티뷰 입력용 PNG 4장 정리

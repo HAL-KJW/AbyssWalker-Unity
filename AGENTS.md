@@ -66,6 +66,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 주인공 [리깅본](Docs/Models/Player/Player_Rig_v1.blend) · [렌더](Docs/Models/Player/Player_Rig_v1.png). AW_Player_Rig 씬, 임시 2m, 70본(손가락 30·코트 18), 정점당 최대 4본. 엄지 외 8개 손가락 재구성(단색 피부), 코트와 허벅지 연결부를 위로 조정. 어깨·팔 붉은색 제거, 안감과 등 봉합선 유지. QA_Player_Flex(60fps) 23프레임 손 쥐기, 48 팔 뻗기, 96 걸음과 코트. 120프레임 수치 검증 완료. 다음은 전투 모션 적용 후 손 자세·코트 관통과 전환 확인, Unity 연동.
 - 주인공 [Tripo 원본](Docs/Models/Player/Player_Tripo_v1.glb) 이동 및 [Blender 검사본](Docs/Models/Player/Player_Tripo_Inspect_v1.blend) 저장. AW_Player_Tripo 씬, 1m, 58,964삼각형, 2K 3장, 미리깅. 양손 엄지 외 네 손가락은 끝부분만 분리. 코트 밑단은 다리와 분리되며 허벅지 위쪽에서 연결. 어깨·팔 붉은색은 기본색에 포함. 다음은 손 보정과 코트 상단 점검 후 리깅. 안감·등 봉합선과 어깨 색은 구분한다.
 - 주인공 모델링은 A안 그래픽 노블풍으로 진행. [Tripo용 4면도](Docs/ConceptArt/주인공/Tripo-A-v1) 제작 완료. 장비를 제외한 빈손 A포즈. 다음은 생성된 모델의 손·코트·다리 분리 상태와 등 봉합선 확인 후 리깅.
 - 주인공 [롱코트 화풍 비교](Docs/ConceptArt/주인공/Player-Style-ABC-v1.png) 제작. A 그래픽 노블, B 셀 애니메이션, C 손채색 3D풍. 같은 의상으로 전신과 쿼터뷰 뒷모습을 비교한 원화다. 다음은 화풍과 외형 선택 후 모델링용 4면도 제작.
