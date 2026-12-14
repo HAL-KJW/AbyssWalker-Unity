@@ -60,7 +60,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
-- [망각자 Tripo 원본](Docs/Models/Enemies/망각자/Enemy_Melee_Tripo_v1.glb) 보관. 메시 1개, 이미지 3개, 스킨 없음. 다음은 Blender에서 원본의 크기·재질·관절 주변 메시 확인 후 리깅 방향 결정.
+- [망각자 비교 파일](Docs/Models/Enemies/망각자/TutorialMelee-Compare-v1.blend)에서 AW_Tripo와 AW_Melee 씬 전환. 같은 폴더에 기존 Blender 초안 복사. Tripo는 1m, 29,852삼각형, 2K 3장, 발광 채널·리깅 없음. 검사 복제본에서 중복 정점을 합치면 열린 경계 없음. 다음은 게임 크기 결정 후 어깨·팔꿈치·천 변형 테스트.
 - [망각자 자료](Docs/ConceptArt/망각자) 정리 완료. 삼면도(00)와 Tripo용 4장(01~04)을 한 폴더에 보관. 앞·왼쪽·뒷면은 삼면도에서 분리하고 오른쪽은 새로 생성. 다음은 Tripo 결과와 Blender 초안의 비대칭 어깨·주먹, 천 형태 비교.
 - 근접형 ‘망각자’(가칭) [삼면도](Docs/ConceptArt/망각자/00-Turnaround-v1.png) 기반 [Blender 초안](Docs/TutorialMelee-v1.blend) 제작. AW_Melee 씬, 임시 높이 2.44m, 16,762삼각형. [렌더](Docs/ConceptArt/TutorialMelee-Model-v1.png)와 쿼터뷰 확인. 다음은 외형·크기 검토 후 변형용 메시 정리, UV·재질 베이크와 리깅. Unity 미적용.
 - 튜토리얼 [일반 적 3종](Docs/ConceptArt/TutorialEnemies-v1.png)·[보스](Docs/ConceptArt/TutorialBoss-v1.png) 1차 시안 제작. 흰 가면과 푸른 균열을 공유한다. 다음은 쿼터뷰 실루엣과 보스의 등 계단을 검토한 뒤 외형·크기 확정. 그림 속 크기는 임시다.

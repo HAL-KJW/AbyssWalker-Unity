@@ -1,6 +1,6 @@
 # 망각자 · 튜토리얼 근접형
 
-[Tripo 모델 원본](../../Models/Enemies/망각자/Enemy_Melee_Tripo_v1.glb)
+[Tripo 모델 원본](../../Models/Enemies/망각자/Enemy_Melee_Tripo_v1.glb) · [Tripo 렌더](../../Models/Enemies/망각자/Enemy_Melee_Tripo_v1.png) · [Blender 비교 파일](../../Models/Enemies/망각자/TutorialMelee-Compare-v1.blend)
 
 ![망각자 삼면도](00-Turnaround-v1.png)
 
