@@ -66,13 +66,14 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
+- 망각자 현재 작업본은 Tripo 기반 Enemy_Melee_Motion_v1.blend. Blender 모션과 가면 보정 완료, Unity 미적용. 다음은 근접 적 프리팹 연동과 사망 시 풀 반환 시점 검토.
 - 망각자 가면 수정 확인 후 부위별 리깅 규칙 추가. 다음 모델부터 부위별 변형 범위를 먼저 정하고 동작과 전환을 검증한다.
 - 망각자 리깅본과 모션본의 가면·가장자리 292정점을 Head에 100% 고정하고 후드 경계 가중치 보정. 527프레임에서 흰색·청색 가면 정점의 머리 기준 변위 0.002mm 미만 확인. 다음은 Unity 적용 후 가면과 천의 변형 확인.
 - 망각자 [Blender 모션](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v1.blend) → AW_Melee_Motion 씬, 60fps. 대기·추격·공격·피격·사망 5개와 [연결 미리보기](Docs/Models/Enemies/망각자/Enemy_Melee_Preview.mp4) 제작. [프레임 안내](Docs/ConceptArt/망각자/README.md). 다음은 Unity에서 이동 속도와 공격 판정을 맞추고, 사망 시 즉시 풀로 반환하는 구조에서 애니메이션 표시 방법 결정. 아직 Unity 미적용.
-- [망각자 리깅본](Docs/Models/Enemies/망각자/Enemy_Melee_Rig_v1.blend) → AW_Melee_Rig 씬. 프리팹 충돌체 기준 임시 2m, 14,846정점·29,852삼각형. FK 31본(천 9개 포함), 정점당 최대 4본. 기본 자세로 저장. QA_Melee_Flex 액션으로 양팔·무릎·천 테스트. 다음은 실제 이동·공격 모션에서 천 관통과 관절 변형 확인 후 Unity 적용.
+- [망각자 리깅본](Docs/Models/Enemies/망각자/Enemy_Melee_Rig_v1.blend) → AW_Melee_Rig 씬. 프리팹 충돌체 기준 임시 2m, 14,846정점·29,852삼각형. FK 31본(천 9개 포함), 정점당 최대 4본. 기본 자세로 저장. QA_Melee_Flex 액션으로 양팔·무릎·천 테스트.
 - [망각자 비교 파일](Docs/Models/Enemies/망각자/TutorialMelee-Compare-v1.blend)에서 AW_Tripo와 AW_Melee 씬 전환. Tripo 원본은 1m, 29,852삼각형, 2K 3장, 발광 채널·리깅 없음.
-- [망각자 자료](Docs/ConceptArt/망각자) 정리 완료. 삼면도(00)와 Tripo용 4장(01~04)을 한 폴더에 보관. 앞·왼쪽·뒷면은 삼면도에서 분리하고 오른쪽은 새로 생성. 다음은 Tripo 결과와 Blender 초안의 비대칭 어깨·주먹, 천 형태 비교.
-- 근접형 ‘망각자’(가칭) [삼면도](Docs/ConceptArt/망각자/00-Turnaround-v1.png) 기반 [Blender 초안](Docs/TutorialMelee-v1.blend) 제작. AW_Melee 씬, 임시 높이 2.44m, 16,762삼각형. [렌더](Docs/ConceptArt/TutorialMelee-Model-v1.png)와 쿼터뷰 확인. 다음은 외형·크기 검토 후 변형용 메시 정리, UV·재질 베이크와 리깅. Unity 미적용.
+- [망각자 자료](Docs/ConceptArt/망각자) 정리 완료. 삼면도(00)와 Tripo용 4장(01~04)을 한 폴더에 보관. 앞·왼쪽·뒷면은 삼면도에서 분리하고 오른쪽은 새로 생성.
+- 근접형 ‘망각자’(가칭) [삼면도](Docs/ConceptArt/망각자/00-Turnaround-v1.png) 기반 [Blender 초안](Docs/TutorialMelee-v1.blend) 제작. AW_Melee 씬, 임시 높이 2.44m, 16,762삼각형. [렌더](Docs/ConceptArt/TutorialMelee-Model-v1.png)와 쿼터뷰 확인. 비교용으로 보관.
 - 튜토리얼 [일반 적 3종](Docs/ConceptArt/TutorialEnemies-v1.png)·[보스](Docs/ConceptArt/TutorialBoss-v1.png) 1차 시안 제작. 흰 가면과 푸른 균열을 공유한다. 다음은 쿼터뷰 실루엣과 보스의 등 계단을 검토한 뒤 외형·크기 확정. 그림 속 크기는 임시다.
 - 기획서에 튜토리얼 ‘망각의 심연’과 허브, 불타는 폐공장·수몰된 미술관·얼어붙은 병원·붕괴하는 고층 빌딩 시안 기록. 포탈 수·순서와 세부 설정은 미정. 다음 아트 작업은 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정.
 - 2페이즈 도약은 착지 즉시 충격파 시작, 최대 반경 9m. 방 4종 상자 40개 체력 30 → 1. 플레이 모드에서 일반 적 3종·보스 4패턴·충격파·플레이어 탄환의 상자 파괴와 충격파 중복 피해 방지 확인.
@@ -85,6 +86,6 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 전투 모션 원본: `Docs/PlayerCombatTest.blend` → AW_Combat 씬(60fps). 1~500 권총, 501~880 단검, 이후 8방향 이동. 장비는 표시용 임시 모델.
 - 확정 기획: 권총 양손, 단검 역수·단일 공격 반복. 양쪽 모두 공격 중 자유 이동, 이동속도 유지.
 - 초기 테스트: `Docs/PlayerMotionTest.blend`의 AbyssWalker_Test 씬에서 기본 동작 5종 재생 가능. 원본은 `Assets/Character Test Model/AbyssWalker_Player_Test.glb`.
-- 완료(프로토타입): 무기 2슬롯+교체 스킬, 달리기·회피, 적 3종 AI, 방·웨이브, 보상 3택, 던전 방 연결+문 선택(Dungeon_Tutorial: 전투방 4 + Room_Final), 사망 시 재시작. 최근 커밋 b495f4c.
+- 완료(프로토타입): 무기 2슬롯+교체 스킬, 달리기·회피, 적 3종 AI, 방·웨이브, 보상 3택, 던전 방 연결+문 선택(Dungeon_Tutorial: 전투방 4 + Room_Final), 사망 시 재시작.
 - 다음: 즉시 퍼지는 충격파의 회피 난이도와 상자 파괴 후 전투 동선 확인 → 샷건·카타나와 계열 강화.
 - 메모: ProjectSettings의 TimeManager/UnityConnectSettings 변경은 미커밋 상태(에디터 자동 변경).
