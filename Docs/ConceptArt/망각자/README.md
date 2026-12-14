@@ -1,5 +1,7 @@
 # 망각자 · 튜토리얼 근접형
 
+[Tripo 모델 원본](../../Models/Enemies/망각자/Enemy_Melee_Tripo_v1.glb)
+
 ![망각자 삼면도](00-Turnaround-v1.png)
 
 Tripo 멀티뷰에는 아래 네 장을 각각 넣는다.
