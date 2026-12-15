@@ -83,5 +83,5 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 주인공 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) Unity 적용 완료(Generic 25클립, 상체 마스크에서 코트 제외). 권총 양손·단검 역수, 공격 중 자유 이동 유지. 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 확인 필요.
 - 망각자 Unity 적용 완료. 발 미끄러짐·천 관통 확인과 전용 이펙트 작업 남음.
 - 사수형·돌격형 Unity 적용 완료. `Assets/Art/Models/Enemies/사수형`·`돌격형`에 FBX(Generic)·재질·컨트롤러, 프리팹 Model 자식(y -1, 180도)에 EnemyAnimator. 사수형 발사 0.7초/전체 1.9초, FirePoint를 손바닥(0.15, 0.29, 0.57)으로 이동. 돌격형은 EnemyAnimator 분할 공격(Windup→Charge→Recover, 돌진 클립은 EnemyAttackBase.ExpectedDuration에 맞춤). 플레이 모드에서 발사 프레임·탄 명중, 돌진 7m 0.44초·벽 충돌 시 회복 전환, 피격·사망·풀 반환 확인. 남은 것: 직접 조작으로 체감 확인, 전용 이펙트.
-- [사수형·돌격형·보스 4면도](Docs/ConceptArt/Tutorial-Tripo-Codex-v1)와 [Tripo 원본](Docs/Models/Enemies) 준비 완료. 다음 모델은 보스 등 계단 연결부 확인 후 리깅.
+- 튜토리얼 보스 [리그·모션 v1과 연결 안내](Docs/Models/Enemies/튜토리얼보스/README.md) 제작 완료. 35본, 60fps 31클립과 Preview_TutorialBoss. 등 계단 좌우 분리, 4패턴·2페이즈·충돌·사망 검증. Unity 미적용. 다음 연동 시 임시 body 회전 중복 제거, 패턴·단계·타수 전환과 사망 후 풀 반환 확인.
 - ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외 중.
