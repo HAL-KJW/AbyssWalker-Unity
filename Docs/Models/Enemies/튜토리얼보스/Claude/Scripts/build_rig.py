@@ -5,6 +5,15 @@ from mathutils import Vector, Matrix
 import math, bmesh
 o=load(); P=coords(o); C=colors(o); cl,gl,mk=classify(C); lab=np.load('D:/AW_ClaudeBoss/lab.npy')
 NV=len(P)
+# ---- 등 계단 강조: 어깨 받침(z 2.33) 기준으로 넓고 높은 아치로 키움
+SX,SY,SZ,SB=1.4,1.2,1.7,2.33
+_n=lab.max()+1
+_cen=np.array([P[lab==i].mean(0) for i in range(_n)]); _clf=np.array([cl[lab==i].mean() for i in range(_n)])
+_st=(_clf<0.5)&((_cen[:,2]>2.55)|((_cen[:,2]>2.35)&(np.abs(_cen[:,0])<0.5)&(_cen[:,1]>-0.3)))
+_sv=_st[lab]
+def SS(v): return Vector((v[0]*SX, 0.05+(v[1]-0.05)*SY, SB+(v[2]-SB)*SZ))
+for i in np.where(_sv)[0]:
+    P[i]=np.array(SS(P[i])); o.data.vertices[i].co=Vector(P[i])
 # ---- 뼈 정의 (이름, 머리, 꼬리, 부모, 변형여부)
 B=[]
 def b(n,h,t,p=None,d=True): B.append((n,Vector(h),Vector(t),p,d))
@@ -39,6 +48,7 @@ for s,k in (('L',-1),('R',1)):
     b(f'Pole_Elbow.{s}',X((1.6,1.3,1.3)),X((1.6,1.3,1.5)),'Root',False)
 b('Loin.F1',(0,-0.35,1.6),(0,-0.45,1.2),'Hips'); b('Loin.F2',(0,-0.45,1.2),(0,-0.5,0.82),'Loin.F1')
 b('Loin.B1',(0,0.7,1.6),(0,0.8,1.2),'Hips'); b('Loin.B2',(0,0.8,1.2),(0,0.85,0.8),'Loin.B1')
+B=[(n,SS(h),SS(t),p,d) if n.startswith('Stair') else (n,h,t,p,d) for n,h,t,p,d in B]
 arm=bpy.data.armatures.new('AW_TutorialBoss_Claude_Rig'); ao=bpy.data.objects.new('AW_TutorialBoss_Claude_Rig',arm)
 bpy.context.scene.collection.objects.link(ao); bpy.context.view_layer.objects.active=ao
 bpy.ops.object.mode_set(mode='EDIT')
@@ -82,7 +92,7 @@ x,y,z=P[:,0],P[:,1],P[:,2]
 ncl=lab.max()+1
 cen=np.array([P[lab==i].mean(0) for i in range(ncl)]); clf=np.array([cl[lab==i].mean() for i in range(ncl)])
 ext=np.array([np.linalg.norm(P[lab==i].max(0)-P[lab==i].min(0)) for i in range(ncl)])
-stair=(clf<0.5)&((cen[:,2]>2.55)|((cen[:,2]>2.35)&(np.abs(cen[:,0])<0.5)&(cen[:,1]>-0.3)))
+stair=_st
 sv=stair[lab]
 # 몸통·팔·다리 그룹 (표면거리 = 축거리 - 반경)
 groups={'T':(['Hips','Spine','Chest'],0.55)}
@@ -108,7 +118,7 @@ for gi,g in enumerate(gk):
 for i in range(NV): W[i]=dict(bodyW[i])
 def setall(m,bone):
     for i in np.where(m)[0]: W[i]={bone:1.0}
-for nm,lo,hi in [('Stair.L1',-9,-0.45),('Stair.L2',-0.45,0),('Stair.R2',0,0.45),('Stair.R1',0.45,9)]:
+for nm,lo,hi in [('Stair.L1',-9,-0.63),('Stair.L2',-0.63,0),('Stair.R2',0,0.63),('Stair.R1',0.63,9)]:
     isl=np.where(stair&(cen[:,0]>=lo)&(cen[:,0]<hi))[0]; setall(np.isin(lab,isl),nm)
 mask=(np.linalg.norm(P-np.array([0.19,-0.95,2.13]),axis=1)<0.2)&(y<-0.82)
 setall(mask,'Mask')

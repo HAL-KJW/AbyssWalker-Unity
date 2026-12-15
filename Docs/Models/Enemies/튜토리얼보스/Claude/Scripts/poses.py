@@ -261,18 +261,17 @@ def breath(base, n, amp, length, extra=()):
     return ks
 
 
-clip('Idle', 144, breath(S, 4, 1.0, 144), loop=True,
-     noise=[(0, 144, TREM_UP + ['IK_Hand.L', 'IK_Hand.R'], 0.5, 9)], desc='억눌린 숨, 미세한 떨림')
-# 숨 중간에 경련(가면 비틀기·주먹 쥠)
+clip('Idle', 240, breath(S, 4, 1.0, 240), loop=True, desc='돌덩이 몸의 느리고 무거운 숨 (4초에 2번)')
+# 두 번째 숨 끝에 한 번 가면이 비틀리고 주먹을 쥠 (억눌린 분노)
 _k = CLIPS['Idle']['keys']
-_tw = ov(_k[3][1], Mask={'r': (-8, 0, 12)}, IK_Hand__R={'p': (1.10, -0.95, 0.56), 'r': (-25, 0, -8)})
-_k.insert(3, (100, _tw, 'B'))
+_tw = ov(_k[3][1], Mask={'r': (-9, 0, 10)}, IK_Hand__R={'p': (1.10, -0.95, 0.56), 'r': (-20, 0, -6)})
+_k.insert(3, (168, _tw, 'B'))
 CLIPS['Idle']['keys'] = sorted(_k, key=lambda a: a[0])
-clip('Idle_P2', 144, breath(S2, 8, 1.4, 144), loop=True, p2=True,
-     noise=[(0, 144, TREM_UP + ['Stair.L2', 'Stair.R2', 'Stair.L1', 'Stair.R1'], 1.3, 11)], desc='2페이즈: 계단 갈라짐, 빠른 숨')
+clip('Idle_P2', 240, breath(S2, 6, 1.3, 240), loop=True, p2=True,
+     noise=[(0, 240, TREM_UP, 0.8, 2)], desc='2페이즈: 계단 아치 벌어짐, 거칠어진 숨 (4초에 3번)')
 # 2페이즈 계단 덮어쓰기용 (Unity 덮어쓰기 레이어)
-clip('Stairs_P2', 72, [(0, S2, 'B'), (36, ov(S2, Stair2__L={'r': (0, -30, 0)}, Stair2__R={'r': (0, 30, 0)}), 'B'), (72, S2, 'B')],
-     loop=True, p2=True, noise=[(0, 72, ['Stair.L2', 'Stair.R2', 'Stair.L1', 'Stair.R1'], 1.5, 12.5)], desc='계단 뼈만 사용')
+clip('Stairs_P2', 120, [(0, S2, 'B'), (60, ov(S2, Stair2__L={'r': (0, -27, 0)}, Stair2__R={'r': (0, 27, 0)}), 'B'), (120, S2, 'B')],
+     loop=True, p2=True, desc='계단 뼈만 사용. 벌어진 아치가 숨에 맞춰 천천히 들썩임')
 
 # 내려찍기
 clip('Slam_Windup', 57, [(0, S, 'B'), (8, ov(S, Hips={'l': (0, -0.02, -0.16), 'r': (14, 0, 0)}), 'B'), (24, SL_UP, 'B'),

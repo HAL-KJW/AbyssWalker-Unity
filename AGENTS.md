@@ -84,5 +84,5 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 망각자 Unity 적용 완료. 발 미끄러짐·천 관통 확인과 전용 이펙트 작업 남음.
 - 사수형·돌격형 Unity 적용 완료. `Assets/Art/Models/Enemies/사수형`·`돌격형`에 FBX(Generic)·재질·컨트롤러, 프리팹 Model 자식(y -1, 180도)에 EnemyAnimator. 사수형 발사 0.7초/전체 1.9초, FirePoint를 손바닥(0.15, 0.29, 0.57)으로 이동. 돌격형은 EnemyAnimator 분할 공격(Windup→Charge→Recover, 돌진 클립은 EnemyAttackBase.ExpectedDuration에 맞춤). 플레이 모드에서 발사 프레임·탄 명중, 돌진 7m 0.44초·벽 충돌 시 회복 전환, 피격·사망·풀 반환 확인. 남은 것: 직접 조작으로 체감 확인, 전용 이펙트.
 - 튜토리얼 보스 [리그·모션 v1과 연결 안내](Docs/Models/Enemies/튜토리얼보스/README.md) 제작 완료. 35본, 60fps 31클립과 Preview_TutorialBoss. 등 계단 좌우 분리, 4패턴·2페이즈·충돌·사망 검증. Unity 미적용. 다음 연동 시 임시 body 회전 중복 제거, 패턴·단계·타수 전환과 사망 후 풀 반환 확인.
-- 비교용 튜토리얼 보스 [Claude 버전 리그·모션 v1](Docs/Models/Enemies/튜토리얼보스/Claude/README.md) 제작. Codex 버전과 독립, 41본·31클립·쿼터뷰 영상. 계단 4조각(아치가 2페이즈에 갈라짐, 사망 시 분리), 억눌린 떨림, 자동 접지 보정. Unity 미적용. 사용자가 두 버전 비교 후 채택본 결정.
+- 비교용 튜토리얼 보스 [Claude 버전 리그·모션 v1](Docs/Models/Enemies/튜토리얼보스/Claude/README.md) 제작. Codex 버전과 독립, 41본·31클립·쿼터뷰 영상. 계단 4조각을 큰 아치로 강조(2페이즈에 갈라짐, 사망 시 무너지며 미끄러져 떨어짐), 부위 재질별 움직임(돌은 출렁임 없음, 천만 관성), 억눌린 떨림, 자동 접지 보정. Unity 미적용. 사용자가 두 버전 비교 후 채택본 결정.
 - ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외 중.

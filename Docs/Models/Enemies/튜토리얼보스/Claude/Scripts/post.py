@@ -64,11 +64,12 @@ def add_noise(frames, specs, loop, seed):
     L = len(frames) - 1
     rnd = random.Random(seed)
     for (f0, f1, bones, amp, hz) in specs:
+        amp, hz = amp * 0.45, min(hz * 0.5, 5.5)  # 돌덩이: 잘게 떨지 않고 힘주며 버티는 정도
         if loop:
             cyc = max(1, round(hz * L / FPS)); hz = cyc * FPS / L
         for bn in bones:
             n = {'IK_Hand.L': 'Hand.L', 'IK_Hand.R': 'Hand.R'}.get(bn, bn)
-            if n not in BONES: continue
+            if n not in BONES or n.startswith('Stair'): continue
             ph = [rnd.random() * 6.283 for _ in range(6)]
             sc = 0.35 if n == 'Hips' else 1.0
             for f in range(max(0, f0), min(L, f1) + 1):
@@ -86,8 +87,8 @@ def add_noise(frames, specs, loop, seed):
 
 # ---- 2차 움직임: 꼬리 점 스프링 (월드 기준)
 CH = [  # 사슬, 강성, 감쇠비, 중력쪽 매달림, 충돌 대상
-    (['Stair.L1', 'Stair.L2'], 520, 0.22, 0.0, []),
-    (['Stair.R1', 'Stair.R2'], 520, 0.22, 0.0, []),
+    (['Stair.L1', 'Stair.L2'], 2600, 1.1, 0.0, []),
+    (['Stair.R1', 'Stair.R2'], 2600, 1.1, 0.0, []),
     (['Cape.L1', 'Cape.L2', 'Cape.L3'], 95, 0.42, 0.3, ['torso', 'thigh']),
     (['Cape.R1', 'Cape.R2', 'Cape.R3'], 95, 0.42, 0.3, ['torso', 'thigh']),
     (['Loin.F1', 'Loin.F2'], 130, 0.45, 0.25, ['thigh', 'shin']),
@@ -100,7 +101,7 @@ CH = [  # 사슬, 강성, 감쇠비, 중력쪽 매달림, 충돌 대상
 CAPS = {'torso': [('Hips', 0.55), ('Spine', 0.6), ('Chest', 0.62)],
         'thigh': [('Thigh.L', 0.34), ('Thigh.R', 0.34)], 'shin': [('Shin.L', 0.30), ('Shin.R', 0.30)],
         'arm': [('UpperArm.L', 0.33), ('UpperArm.R', 0.33), ('Forearm.L', 0.33), ('Forearm.R', 0.33)]}
-MAXDEV = {'Stair': math.radians(22)}
+MAXDEV = {'Stair': math.radians(3)}
 
 
 def seg_push(p, a, b, r):
@@ -167,36 +168,55 @@ def simulate(frames, objm=None, loop=False, skip=None):
 
 
 # ---- 사망: 계단이 등에서 떨어져 바닥에 남음
+# 계단 조각의 정점(뼈 휴식 공간) - 바닥 높이 계산용
+STV = {}
+_vg = {g.index: g.name for g in me.vertex_groups}
+for v in me.data.vertices:
+    for g in v.groups:
+        nm = _vg[g.group]
+        if nm.startswith('Stair') and g.weight > 0.5:
+            STV.setdefault(nm, []).append(MR[nm].inverted() @ v.co)
+DETACH = {'Stair.L2': 118, 'Stair.R2': 123, 'Stair.L1': 129, 'Stair.R1': 133}
+
+
 def death_stairs(frames, objm=None):
-    plan = {  # 뼈: (분리 프레임, 착지 프레임, 착지 머리 xy(몸 기준), 회전 yaw, 바닥에서 머리 높이)
-        'Stair.L2': (52, 82, (-2.3, 1.5), 38, 0.64), 'Stair.R2': (56, 84, (2.4, 1.2), -42, 0.66),
-        'Stair.L1': (86, 110, (-1.7, 0.85), 20, 0.14), 'Stair.R1': (90, 112, (1.8, 0.55), -18, 0.14)}
-    O0 = objm[0] if objm else Matrix()
-    for n in ['Stair.L1', 'Stair.R1', 'Stair.L2', 'Stair.R2']:
-        fd, fl, xy, yaw, hz = plan[n]
-        M0 = O0 @ fk(frames[fd])[n]
-        # 착지 자세: 등에 있던 원래 방향을 유지한 채 바닥에 선 폐허 계단
-        R0 = MR[n].to_3x3()
-        tr = Matrix.Rotation(math.radians(yaw), 3, 'Z') @ R0
-        tgt = Matrix.Translation(O0 @ Vector((xy[0], xy[1], hz))) @ tr.to_4x4()
-        q0 = M0.to_quaternion(); q1 = tgt.to_quaternion()
+    """몸이 앞으로 무너질 때 무거운 돌 계단이 등에서 미끄러져 옆으로 떨어진다(튀어 오르지 않음)."""
+    G = 9.8
+    for n, fd in DETACH.items():
+        side = -1 if '.L' in n else 1
+        O = lambda f: (objm[f] if objm else Matrix())
+        Ma = O(fd) @ fk(frames[fd])[n]; Mb = O(fd - 2) @ fk(frames[fd - 2])[n]
+        p0 = Ma.translation.copy(); v0 = (Ma.translation - Mb.translation) / (2 * DT)
+        v0.z = min(v0.z, 0.0)  # 위로 튀지 않게
+        ox = O(fd).to_3x3() @ Vector((side, 0, 0)); fy = O(fd).to_3x3() @ Vector((0, -1, 0))
+        v0 += ox * 1.3 + fy * 0.4  # 등에서 바깥·앞으로 미끄러짐
+        q0 = Ma.to_quaternion()
+        # 눕는 자세: 바깥쪽으로 75도 넘어간 원래 방향
+        R1 = O(fd).to_3x3() @ Matrix.Rotation(math.radians(side * 75), 3, 'Y') @ MR[n].to_3x3()
+        q1 = R1.to_quaternion()
         if q0.dot(q1) < 0: q1 = -q1
+        zmin = min((R1 @ v).z for v in STV[n])
+        zg = -zmin + 0.01
+        tl = (v0.z + math.sqrt(max(0, v0.z ** 2 + 2 * G * (p0.z - zg)))) / G  # 착지 시간
+        fl = fd + max(8, round(tl * FPS))
+        pl = p0 + Vector((v0.x, v0.y, 0)) * tl; pl.z = zg
         for f in range(fd, len(frames)):
             if f <= fl:
-                t = (f - fd) / (fl - fd); e = t ** 1.7
-                pos = M0.translation.lerp(tgt.translation, e) + Vector((0, 0, 1.0 * 4 * t * (1 - t)))
-                rot = q0.slerp(q1, t * t * (3 - 2 * t))
+                t = (f - fd) / FPS; u = min(1, t / tl)
+                pos = p0 + Vector((v0.x, v0.y, 0)) * t; pos.z = max(zg, p0.z + v0.z * t - 0.5 * G * t * t)
+                rot = q0.slerp(q1, u * u)
             else:
-                t = (f - fl) / FPS; bounce = math.exp(-t * 9) * abs(math.sin(t * 22))
-                pos = tgt.translation + Vector((0, 0, 0.05 * bounce))
-                rot = q1 @ Quaternion((1, 0, 0), math.radians(3 * bounce))
+                t = (f - fl) / FPS
+                slide = 0.25 * (1 - math.exp(-t * 10))  # 짧게 끌리며 멈춤
+                hv = Vector((v0.x, v0.y, 0)); hv = hv.normalized() if hv.length > 1e-4 else Vector()
+                pos = pl + hv * slide
+                rot = q1 @ Quaternion(Vector((0, 1, 0)), math.radians(-side * 2.5 * math.exp(-t * 12)))
             Wd = Matrix.Translation(pos) @ rot.to_matrix().to_4x4()
-            O = objm[f] if objm else Matrix()
             M = fk(frames[f])
-            PW = O @ M[PAR[n]]
+            PW = O(f) @ M[PAR[n]]
             loc = (PW @ REL[n]).inverted() @ Wd
             frames[f][n] = (tuple(loc.to_translation()), tuple(loc.to_quaternion()))
-    return lambda n, f: n.startswith('Stair') and f >= {'Stair.L1': 86, 'Stair.R1': 90, 'Stair.L2': 52, 'Stair.R2': 56}.get(n, 9999)
+    return lambda n, f: n.startswith('Stair') and f >= DETACH.get(n, 9999)
 
 
 # ---- 액션 쓰기
@@ -280,7 +300,7 @@ SEQ = [
     ('Hit', None, dict(lab='피격')),
     ('Idle', 24, {}),
     ('Enrage', None, dict(lab='2페이즈 전환 · 계단 아치가 갈라짐')),
-    ('Idle_P2', 72, dict(lab='대기 (2페이즈)')),
+    ('Idle_P2', 120, dict(lab='대기 (2페이즈)')),
     ('Slam_Windup', None, dict(lab='2페이즈 · 내려찍기 3연타', p2g=True, tel=('rect', 5, 3.5), xf=10, turn=20)),
     ('Slam_Strike', None, dict(p2g=True)),
     ('Slam_ReWindup', None, dict(p2g=True, turn=-25, tel=('rect', 5, 3.5))),
