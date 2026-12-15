@@ -187,30 +187,29 @@ def death_stairs(frames, objm=None):
         O = lambda f: (objm[f] if objm else Matrix())
         Ma = O(fd) @ fk(frames[fd])[n]; Mb = O(fd - 2) @ fk(frames[fd - 2])[n]
         p0 = Ma.translation.copy(); v0 = (Ma.translation - Mb.translation) / (2 * DT)
-        v0.z = min(v0.z, 0.0)  # 위로 튀지 않게
+        v0.z = min(v0.z, 0.0)
         ox = O(fd).to_3x3() @ Vector((side, 0, 0)); fy = O(fd).to_3x3() @ Vector((0, -1, 0))
-        v0 += ox * 0.35 - fy * 1.3  # 등 뒤로 미끄러져 떨어짐
         q0 = Ma.to_quaternion()
-        # 눕는 자세: 바깥쪽으로 75도 넘어간 원래 방향
-        R1 = O(fd).to_3x3() @ Matrix.Rotation(math.radians(-70), 3, 'X') @ Matrix.Rotation(math.radians(side * 12), 3, 'Y') @ MR[n].to_3x3()
+        # 등을 타고 스르륵 미끄러져 바로 밑(등 뒤 발치)에 비스듬히 내려앉음
+        R1 = O(fd).to_3x3() @ Matrix.Rotation(math.radians(-28), 3, 'X') @ Matrix.Rotation(math.radians(side * 8), 3, 'Y') @ MR[n].to_3x3()
         q1 = R1.to_quaternion()
         if q0.dot(q1) < 0: q1 = -q1
         zmin = min((R1 @ v).z for v in STV[n])
-        zg = -zmin + 0.01
-        tl = (v0.z + math.sqrt(max(0, v0.z ** 2 + 2 * G * (p0.z - zg)))) / G  # 착지 시간
-        fl = fd + max(8, round(tl * FPS))
-        pl = p0 + Vector((v0.x, v0.y, 0)) * tl; pl.z = zg
+        pl = p0 - fy * 0.3 + ox * 0.08; pl.z = -zmin + 0.01
+        dur = 44 if n.endswith('2') else 38
+        fl = fd + dur
         for f in range(fd, len(frames)):
             if f <= fl:
-                t = (f - fd) / FPS; u = min(1, t / tl)
-                pos = p0 + Vector((v0.x, v0.y, 0)) * t; pos.z = max(zg, p0.z + v0.z * t - 0.5 * G * t * t)
-                rot = q0.slerp(q1, u * u)
+                u = (f - fd) / dur
+                e = u * u * (3 - 2 * u) if u < 0.35 else None
+                # 처음엔 천천히 미끄러지고(가속) 끝에서 무게로 툭 내려앉음
+                k = u ** 2.2
+                pos = p0.lerp(pl, k)
+                rot = q0.slerp(q1, u ** 1.6)
             else:
                 t = (f - fl) / FPS
-                slide = 0.25 * (1 - math.exp(-t * 10))  # 짧게 끌리며 멈춤
-                hv = Vector((v0.x, v0.y, 0)); hv = hv.normalized() if hv.length > 1e-4 else Vector()
-                pos = pl + hv * slide
-                rot = q1 @ Quaternion(Vector((0, 1, 0)), math.radians(-side * 2.5 * math.exp(-t * 12)))
+                pos = pl.copy()
+                rot = q1 @ Quaternion(Vector((1, 0, 0)), math.radians(1.5 * math.exp(-t * 14)))
             Wd = Matrix.Translation(pos) @ rot.to_matrix().to_4x4()
             M = fk(frames[f])
             PW = O(f) @ M[PAR[n]]
