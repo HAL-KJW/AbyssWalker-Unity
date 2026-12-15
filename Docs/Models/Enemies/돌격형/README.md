@@ -1,14 +1,16 @@
-# 돌격형 모션 v1
+# 돌격형 모션 v2
 
-[모션 파일](Enemy_Charger_Motion_v1.blend)의 AW_Charger_Motion 씬에서 스페이스바로 Preview_Charger를 재생한다. 60fps 제자리 동작이다. [영상](Enemy_Charger_Preview.mp4)의 바닥 이동과 예고선은 비교용이다.
+[모션 파일](Enemy_Charger_Motion_v2.blend)의 AW_Charger_Motion 씬에서 스페이스바로 Preview_Charger를 재생한다. 60fps 제자리 동작이다. [영상](Enemy_Charger_Preview_v2.mp4)의 바닥 이동과 예고선은 비교용이다. [기존 v1](Enemy_Charger_Preview.mp4)은 비교용으로 보관한다.
+
+추격은 네 발로 달리고 공격은 낮게 한 번 도약한다. Strike 기준 75프레임에 양 앞발, 81프레임에 양 뒷발이 닿는다. 도약 높이는 뼈의 움직임으로 표현한다. 이동과 판정은 지면의 직선 경로를 유지한다.
 
 | 동작 | 길이 | 연결 미리보기 시작 프레임 |
 |---|---|---|
 | Idle 대기 | 2.4초 | 1 |
 | Chase 추격 | 26/60초 | 89, 370 |
 | Windup 앞발 긁기·웅크리기 | 0.8초 | 184, 437 |
-| Charge 돌진 | 26/60초 | 232, 485 |
-| Recover 제동·회복 | 1.2초 | 258, 511 |
+| Charge 도약 | 26/60초 | 232, 485 |
+| Recover 착지·회복 | 1.2초 | 258, 511 |
 | Hit 피격 | 32/60초 | 331 |
 | Death 쓰러지기 | 1.6초 | 584 |
 

@@ -80,6 +80,6 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 주인공 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) Unity 적용 완료(Generic 25클립, 상체 마스크에서 코트 제외). 권총 양손·단검 역수, 공격 중 자유 이동 유지. 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 확인 필요.
 - 망각자 Unity 적용 완료. 발 미끄러짐·천 관통 확인과 전용 이펙트 작업 남음.
 - 사수형 Blender 작업 완료(Unity 적용 전): [Rig_v1](Docs/Models/Enemies/사수형/Enemy_Ranged_Rig_v1.blend)·[Motion_v1](Docs/Models/Enemies/사수형/Enemy_Ranged_Motion_v1.blend)·[미리보기](Docs/Models/Enemies/사수형/Enemy_Ranged_Preview.mp4). 후광을 몸에서 분리해 띄움, 42본(로브 8갈래×3), 60fps 5클립. Strike 115f·발사 43f → EnemyAnimator attackImpactTime 0.7·attackClipLength 1.9, Death 1.6초. firePoint는 손바닥 위치(오른쪽 0.15·높이 1.29m·정면 0.57m)로 옮기는 것 권장.
-- 돌격형 [리깅](Docs/Models/Enemies/돌격형/Enemy_Charger_Rig_v1.blend)·[모션](Docs/Models/Enemies/돌격형/Enemy_Charger_Motion_v1.blend)·[영상](Docs/Models/Enemies/돌격형/Enemy_Charger_Preview.mp4) 제작. Unity 미적용. 다음은 Generic으로 Windup·Charge·Recover를 AI 상태에 연결하고 벽 충돌·접지 확인. [클립 안내](Docs/Models/Enemies/돌격형/README.md).
+- 돌격형 [리깅](Docs/Models/Enemies/돌격형/Enemy_Charger_Rig_v1.blend)·[도약 모션 v2](Docs/Models/Enemies/돌격형/Enemy_Charger_Motion_v2.blend)·[영상](Docs/Models/Enemies/돌격형/Enemy_Charger_Preview_v2.mp4). 낮게 한 번 도약해 앞발부터 착지한다. Unity 미적용. 다음은 Generic으로 Windup·Charge·Recover를 AI 상태에 연결하고 직선 판정 유지 및 벽 충돌 시 착지 확인. [클립 안내](Docs/Models/Enemies/돌격형/README.md).
 - [사수형·돌격형·보스 4면도](Docs/ConceptArt/Tutorial-Tripo-Codex-v1)와 [Tripo 원본](Docs/Models/Enemies) 준비 완료. 다음 모델은 보스 등 계단 연결부 확인 후 리깅.
 - ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외 중.
