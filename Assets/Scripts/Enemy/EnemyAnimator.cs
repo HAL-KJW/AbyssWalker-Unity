@@ -23,6 +23,16 @@ public class EnemyAnimator : MonoBehaviour
     [Tooltip("공격 클립 전체 길이(초)")]
     [SerializeField] private float attackClipLength = 1.4f;
 
+    [Header("분할 공격 (선택, 비우면 공격 클립 하나로 재생)")]
+    [Tooltip("Attack 상태에서 재생할 상태 (예: 돌진)")]
+    [SerializeField] private string attackActiveState = "";
+    [Tooltip("Attack 상태 클립 길이(초)")]
+    [SerializeField] private float attackActiveClipLength = 0.433f;
+    [Tooltip("Recover 상태에서 재생할 상태 (예: 착지·회복)")]
+    [SerializeField] private string recoverState = "";
+    [Tooltip("Recover 상태 클립 길이(초)")]
+    [SerializeField] private float recoverClipLength = 1.2f;
+
     [Header("사망")]
     [Tooltip("사망 모션 재생 후 풀 반환까지 시간(초)")]
     [SerializeField] private float deathDuration = 1.6f;
@@ -36,6 +46,9 @@ public class EnemyAnimator : MonoBehaviour
     private EnemyController _controller;
     private EnemyHealth _health;
     private int _locomotionHash, _attackHash, _hitHash, _deathHash, _speedId, _attackSpeedId;
+    private int _attackActiveHash, _recoverHash;
+    private bool _hasActive, _hasRecover;
+    private EnemyAttackBase _attack;
 
     public float DeathDuration => deathDuration;
 
@@ -51,6 +64,12 @@ public class EnemyAnimator : MonoBehaviour
         _deathHash = Animator.StringToHash(deathState);
         _speedId = Animator.StringToHash(speedParam);
         _attackSpeedId = Animator.StringToHash(attackSpeedParam);
+
+        _attack = GetComponentInParent<EnemyAttackBase>();
+        _hasActive = !string.IsNullOrEmpty(attackActiveState);
+        _hasRecover = !string.IsNullOrEmpty(recoverState);
+        if (_hasActive) _attackActiveHash = Animator.StringToHash(attackActiveState);
+        if (_hasRecover) _recoverHash = Animator.StringToHash(recoverState);
     }
 
     private void OnEnable()
@@ -91,7 +110,22 @@ public class EnemyAnimator : MonoBehaviour
                 else Play(_attackHash);
                 break;
 
+            case EnemyController.State.Attack:
+                // 분할 공격: 공격 클립을 예상 진행 시간에 맞춰 재생
+                if (!_hasActive) break;
+                float expected = _attack != null ? _attack.ExpectedDuration : 0f;
+                SetAttackSpeed(attackActiveClipLength, expected > 0f ? expected : attackActiveClipLength);
+                Play(_attackActiveHash);
+                break;
+
             case EnemyController.State.Recover:
+                if (_hasRecover)
+                {
+                    // 회복 클립을 회복 시간에 맞춤 (돌진이 일찍 끝나도 바로 섞어 넘어감)
+                    SetAttackSpeed(recoverClipLength, _controller.StateDuration);
+                    Play(_recoverHash);
+                    break;
+                }
                 // 남은 모션을 회복 시간 안에 끝냄
                 SetAttackSpeed(attackClipLength - attackImpactTime, _controller.StateDuration);
                 break;

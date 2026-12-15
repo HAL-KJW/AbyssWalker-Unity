@@ -39,6 +39,11 @@ public abstract class EnemyAttackBase : MonoBehaviour
     public virtual bool Tick(float deltaTime) => true;
 
     /// <summary>
+    /// 공격 진행 예상 시간 (애니메이션 속도 맞춤용). 즉시 끝나는 공격은 0
+    /// </summary>
+    public virtual float ExpectedDuration => 0f;
+
+    /// <summary>
     /// 사망·풀 반환 시 정리
     /// </summary>
     public virtual void Cancel()

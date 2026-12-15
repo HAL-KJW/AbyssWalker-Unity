@@ -22,6 +22,7 @@ public class ChargeEnemyAttack : EnemyAttackBase
 
     protected override float TelegraphLength => chargeDistance;
     protected override float TelegraphWidth => hitRadius * 2f;
+    public override float ExpectedDuration => chargeSpeed > 0f ? chargeDistance / chargeSpeed : 0f;
 
     private void Awake() => _agent = GetComponent<NavMeshAgent>();
 

@@ -53,3 +53,8 @@
 - 완료(프로토타입): 무기 2슬롯+교체 스킬, 달리기·회피, 적 3종 AI, 방·웨이브, 보상 3택, 던전 방 연결+문 선택(Dungeon_Tutorial: 전투방 4 + Room_Final), 사망 시 재시작.
 - 다음: 즉시 퍼지는 충격파의 회피 난이도와 상자 파괴 후 전투 동선 확인 → 샷건·카타나와 계열 강화.
 - 메모: ProjectSettings의 TimeManager/UnityConnectSettings 변경은 미커밋 상태(에디터 자동 변경).
+
+## 사수형·돌격형
+- 돌격형 [리깅](Models/Enemies/돌격형/Enemy_Charger_Rig_v1.blend)·[도약 모션 v2](Models/Enemies/돌격형/Enemy_Charger_Motion_v2.blend)·[영상](Models/Enemies/돌격형/Enemy_Charger_Preview_v2.mp4). 낮게 한 번 도약해 앞발부터 착지. [클립 안내](Models/Enemies/돌격형/README.md).
+- 사수형 [Rig_v1](Models/Enemies/사수형/Enemy_Ranged_Rig_v1.blend)·[Motion_v1](Models/Enemies/사수형/Enemy_Ranged_Motion_v1.blend)·[미리보기](Models/Enemies/사수형/Enemy_Ranged_Preview.mp4). 후광 분리, 42본, 60fps 5클립.
+- Unity 재내보내기: D:/Blender/blender.exe 배경 모드, Rig·Skin만 선택, Preview·Strike(돌격형)·PV 액션 제외, 리프 본 없음, FBX_SCALE_ALL, 모든 액션 베이크. 텍스처 RM(G 거칠기·B 금속) → Mask(R 금속·A 매끄러움).
