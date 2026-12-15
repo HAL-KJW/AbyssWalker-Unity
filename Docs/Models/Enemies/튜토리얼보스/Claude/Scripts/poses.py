@@ -346,10 +346,15 @@ clip('Enrage', 150, [(0, S, 'B'), (20, EN_HUNCH, 'B'), (78, ov(EN_HUNCH, Hips={'
                      (150, S2, 'B')], p2=True,
      noise=[(20, 80, TREM_UP + ['IK_Hand.L', 'IK_Hand.R', 'Stair.L1', 'Stair.R1', 'Stair.L2', 'Stair.R2'], 1.8, 13),
             (88, 130, TREM_UP + ['Stair.L2', 'Stair.R2'], 2.6, 14)], desc='페이즈 전환: 억눌린 떨림 → 계단 아치가 갈라지며 포효')
-clip('Death', 210, [(0, S, 'O'), (6, DE_STAG, 'B'), (24, DE_SCREAM, 'B'), (60, ov(DE_SCREAM, Chest={'r': (-30, 0, 0)}), 'B'),
-                    (66, ov(DE_SCREAM, Chest={'r': (-29, 0, 0)}), 'B'), (84, DE_SAG, 'B'), (112, DE_KNEEL, 'I'), (138, DE_DOWN, 'O'),
-                    (146, ov(DE_DOWN, Hips={'l': (0, -0.62, -0.42)}), 'B'), (160, DE_DOWN, 'B'), (210, DE_DOWN, 'B')],
-     noise=[(20, 62, TREM_UP + ['IK_Hand.L', 'IK_Hand.R'], 3.0, 14)], desc='비명 → 끊김 → 무너짐, 계단이 등에서 떨어짐')
+DE_SLUMP = side(P(Hips={'l': (0, -0.02, -0.24), 'r': (15, 0, 3)}, Spine={'r': (14, 0, 0)}, Chest={'r': (20, 0, -3)},
+                  Mask={'r': (6, 0, -6)}, Shoulder=(0, -9, 8), hand=((-1.18, -1.05, 0.56), (-4, 0, 6)),
+                  elbow=(-1.7, 1.4, 1.2)), 'R', hand=((1.08, -0.9, 0.56), (-6, 0, -4)))
+DE_SLUMP2 = ov(DE_SLUMP, Hips={'l': (0, -0.02, -0.27), 'r': (16, 0, 3)}, Chest={'r': (22, 0, -3)}, Mask={'r': (9, 0, -7)})
+clip('Death', 180, [(0, S, 'O'), (6, DE_STAG, 'B'), (24, DE_SCREAM, 'B'), (60, ov(DE_SCREAM, Chest={'r': (-30, 0, 0)}), 'B'),
+                    (66, ov(DE_SCREAM, Chest={'r': (-29, 0, 0)}), 'B'), (92, ov(DE_SLUMP, Hips={'l': (0, 0.02, -0.18), 'r': (6, 0, 2)}, Chest={'r': (6, 0, -2)}), 'B'),
+                    (124, DE_SLUMP2, 'B'), (140, DE_SLUMP, 'B'), (180, DE_SLUMP, 'B')],
+     noise=[(20, 62, TREM_UP + ['IK_Hand.L', 'IK_Hand.R'], 3.0, 14)],
+     desc='비명 중 계단이 등 뒤로 떨어짐 → 비명이 끊기고 힘 빠진 채 선 자세로 멈춤(쓰러지지 않음)')
 
 
 # ---------------- 질주 사이클 (절차 생성) ----------------

@@ -176,11 +176,11 @@ for v in me.data.vertices:
         nm = _vg[g.group]
         if nm.startswith('Stair') and g.weight > 0.5:
             STV.setdefault(nm, []).append(MR[nm].inverted() @ v.co)
-DETACH = {'Stair.L2': 118, 'Stair.R2': 123, 'Stair.L1': 129, 'Stair.R1': 133}
+DETACH = {'Stair.L2': 32, 'Stair.R2': 37, 'Stair.L1': 44, 'Stair.R1': 49}
 
 
 def death_stairs(frames, objm=None):
-    """몸이 앞으로 무너질 때 무거운 돌 계단이 등에서 미끄러져 옆으로 떨어진다(튀어 오르지 않음)."""
+    """비명 중 무거운 돌 계단이 등에서 미끄러져 뒤로 넘어지며 떨어진다(튀어 오르지 않음)."""
     G = 9.8
     for n, fd in DETACH.items():
         side = -1 if '.L' in n else 1
@@ -189,10 +189,10 @@ def death_stairs(frames, objm=None):
         p0 = Ma.translation.copy(); v0 = (Ma.translation - Mb.translation) / (2 * DT)
         v0.z = min(v0.z, 0.0)  # 위로 튀지 않게
         ox = O(fd).to_3x3() @ Vector((side, 0, 0)); fy = O(fd).to_3x3() @ Vector((0, -1, 0))
-        v0 += ox * 1.3 + fy * 0.4  # 등에서 바깥·앞으로 미끄러짐
+        v0 += ox * 0.35 - fy * 1.3  # 등 뒤로 미끄러져 떨어짐
         q0 = Ma.to_quaternion()
         # 눕는 자세: 바깥쪽으로 75도 넘어간 원래 방향
-        R1 = O(fd).to_3x3() @ Matrix.Rotation(math.radians(side * 75), 3, 'Y') @ MR[n].to_3x3()
+        R1 = O(fd).to_3x3() @ Matrix.Rotation(math.radians(-70), 3, 'X') @ Matrix.Rotation(math.radians(side * 12), 3, 'Y') @ MR[n].to_3x3()
         q1 = R1.to_quaternion()
         if q0.dot(q1) < 0: q1 = -q1
         zmin = min((R1 @ v).z for v in STV[n])
@@ -324,7 +324,7 @@ SEQ = [
     ('Leap_Air', None, dict(leap=7.0, p2g=True)),
     ('Leap_LandShock', None, dict(tel=('ring', 1.0, 9.0), xf=2)),
     ('Leap_Recover', None, dict(p2g=True)),
-    ('Death', None, dict(lab='사망 · 비명이 끊기고 무너짐', xf=8)),
+    ('Death', None, dict(lab='사망 · 비명 속에 계단이 떨어지고 힘이 빠짐', xf=8)),
     ('Death', 60, dict(hold=True)),
 ]
 STP2 = FINAL['Stairs_P2']
@@ -398,13 +398,14 @@ for si, (clip, n, o) in enumerate(SEQ):
         wall = dict(s=start - 60, p=tuple(pos + fwd * 1.6), yaw=yaw)
 print('preview frames', len(PF))
 skip = None
+DL = len(FINAL['Death'])
 if death_at is not None:
-    sub = PF[death_at:death_at + 211]
-    sk = death_stairs(sub, OM[death_at:death_at + 211])
-    PF[death_at:death_at + 211] = sub
+    sub = PF[death_at:death_at + DL]
+    sk = death_stairs(sub, OM[death_at:death_at + DL])
+    PF[death_at:death_at + DL] = sub
     # 사망 이후 정지 구간도 계단은 바닥에 둔다
-    for f in range(death_at + 211, len(PF)):
-        for b in STB: PF[f][b] = PF[death_at + 210][b]
+    for f in range(death_at + DL, len(PF)):
+        for b in STB: PF[f][b] = PF[death_at + DL - 1][b]
     skip = lambda nm, f: f >= death_at and sk(nm, f - death_at)
 simulate(PF, objm=OM, skip=skip)
 write_action('Preview_TutorialBoss_Claude', PF, objm=OM)
