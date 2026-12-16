@@ -43,7 +43,7 @@
 - [x] 비교용 튜토리얼 보스 [Claude 버전 리깅·모션·영상](Models/Enemies/튜토리얼보스/Claude/README.md) 제작
 - [x] 튜토리얼 보스 Unity 적용(Claude 버전)과 패턴별 타격 시점·재조준·충돌 중단 확인. 클리어 화면이 사망 즉시 멈춰 사망 모션이 안 보이는 점은 남음
 - [ ] 사수형·돌격형 직접 조작 체감 확인과 전용 이펙트
-- [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png) 제작
+- [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작
 - [ ] 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정
 - [x] 정리: WIP 커밋, 줄바꿈 통일, Unity 6.7 업그레이드, GameManager 배치
 - [x] 무기 2슬롯: 권총 + 단검, Q 교체(쿨타임 5초) + 교체 스킬, 탄창·장전, 스태미나
