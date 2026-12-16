@@ -124,7 +124,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
 
 ### 확인된 사실
-- [망각의 심연 샘플 방 v1](Docs/Models/Environment/TutorialMap/Codex/README.md)을 Blender로 제작했다. 40×40m, Codex 기둥 사용. 저장본 재개방과 원화 구도·45도 렌더를 확인했다. 왼쪽 기둥 조정 후 Blender 바닥 누락 0/688, 시선 가림 0/1,376이었다. Unity 적용은 하지 않았다.
+- [망각의 심연 샘플 방 v2](Docs/Models/Environment/TutorialMap/Codex/README.md) 제작. v1과 같은 40×40m 바닥·석문·카메라를 유지하고 다리·절벽·원경을 보정했다. Blender 재개방과 두 구도 렌더 확인. 중앙·다리 3,446점에서 바닥 누락·가림 0. 계단은 윗단 양끝에 받침이 있어 중앙을 통과 동선으로 본다. Unity 미적용.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
@@ -137,4 +137,4 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/Models/Environment/TutorialMap/Codex/README.md를 읽고 망각의 심연 샘플 방의 Unity 적용 계획을 정리해 줘. 원화와 렌더를 비교하고 동선·가림·재질·성능 검증 순서를 제안해 줘.
+> AGENTS.md와 Docs/Models/Environment/TutorialMap/Codex/README.md를 읽고 망각의 심연 샘플 방 v2의 Unity 적용 계획을 정리해 줘. 원화와 렌더를 비교하고 동선·가림·재질·성능 검증 순서를 제안해 줘.
