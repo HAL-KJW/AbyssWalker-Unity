@@ -1,13 +1,13 @@
 # 튜토리얼 보스 · Claude 버전 (리그·모션 v1)
 
-Codex 버전과 비교하기 위해 Tripo 원본(`../Enemy_TutorialBoss_Tripo_v1.glb.glb`)에서 리깅부터 따로 만들었다. Codex 파일과 애니메이션은 열거나 참고하지 않았다. Unity에는 아직 적용하지 않았다.
+Codex 버전과 비교하기 위해 Tripo 원본(`../Enemy_TutorialBoss_Tripo_v1.glb.glb`)에서 리깅부터 따로 만들었다. Codex 파일과 애니메이션은 열거나 참고하지 않았다. 이 버전을 Unity에 적용했다(`Assets/Art/Models/Enemies/튜토리얼보스/`, 재내보내기는 `Scripts/export_unity.py`).
 
 | 파일 | 내용 |
 |---|---|
 | [Enemy_TutorialBoss_Claude_Rig_v1.blend](Enemy_TutorialBoss_Claude_Rig_v1.blend) | 작업용 리그. 가중치, IK 조작부(손·발 목표, 무릎·팔꿈치 극), 클립별 조작 키(`클립명_Ctrl` 액션 31개) |
 | [Enemy_TutorialBoss_Claude_Motion_v1.blend](Enemy_TutorialBoss_Claude_Motion_v1.blend) | 내보내기용 FK 리그 + 31클립 + 연결 미리보기(Preview 컬렉션·Quarter45 카메라) |
 | [Enemy_TutorialBoss_Claude_Preview.mp4](Enemy_TutorialBoss_Claude_Preview.mp4) | 전체 동작 연결 쿼터뷰 영상 (854×480, 20fps, 약 41초) |
-| [Scripts/](Scripts) | 재생성 스크립트(작업 폴더 `D:/AW_ClaudeBoss` 기준). 순서: ana → build_rig → anim_a(조작 키·IK 굽기·접지 보정) → post(떨림·관성·사망 계단·미리보기) → prep_render → render_seq. 자세 수정은 `poses.py` |
+| [Scripts/](Scripts) | `export_unity.py`: Motion 파일에서 Unity용 FBX(60fps, 미리보기 제외)와 텍스처(RM→Mask) 내보내기. 재생성 스크립트(작업 폴더 `D:/AW_ClaudeBoss` 기준). 순서: ana → build_rig → anim_a(조작 키·IK 굽기·접지 보정) → post(떨림·관성·사망 계단·미리보기) → prep_render → render_seq. 자세 수정은 `poses.py` |
 
 ## 연출 방향: 억눌린 분노와 등 계단
 

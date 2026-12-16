@@ -52,7 +52,7 @@ public class EnemyAnimator : MonoBehaviour
 
     public float DeathDuration => deathDuration;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _animator = GetComponent<Animator>();
         _controller = GetComponentInParent<EnemyController>();
@@ -72,13 +72,13 @@ public class EnemyAnimator : MonoBehaviour
         if (_hasRecover) _recoverHash = Animator.StringToHash(recoverState);
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         _controller.OnStateChanged += HandleStateChanged;
         _health.OnDamaged += HandleDamaged;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         _controller.OnStateChanged -= HandleStateChanged;
         _health.OnDamaged -= HandleDamaged;
@@ -93,13 +93,20 @@ public class EnemyAnimator : MonoBehaviour
         _animator.SetFloat(_speedId, speed, speedDamp, Time.deltaTime);
     }
 
-    private void HandleStateChanged(EnemyController.State state)
+    protected Animator Anim => _animator;
+    protected EnemyController Controller => _controller;
+    protected float CrossFade => crossFade;
+
+    // 대기·추격 상태 (보스 페이즈처럼 바뀌는 경우 하위 클래스에서 교체)
+    protected virtual int LocomotionHash => _locomotionHash;
+
+    protected virtual void HandleStateChanged(EnemyController.State state)
     {
         switch (state)
         {
             case EnemyController.State.Idle:
             case EnemyController.State.Chase:
-                Play(_locomotionHash);
+                Play(LocomotionHash);
                 break;
 
             case EnemyController.State.Windup:
@@ -146,13 +153,13 @@ public class EnemyAnimator : MonoBehaviour
             _animator.CrossFadeInFixedTime(_hitHash, crossFade, 0, 0f);
     }
 
-    private void Play(int hash) => _animator.CrossFadeInFixedTime(hash, crossFade, 0);
+    protected void Play(int hash) => _animator.CrossFadeInFixedTime(hash, crossFade, 0);
 
     private bool IsInState(int hash) =>
         _animator.GetCurrentAnimatorStateInfo(0).shortNameHash == hash ||
         _animator.GetNextAnimatorStateInfo(0).shortNameHash == hash;
 
-    private void SetAttackSpeed(float clipTime, float stateTime)
+    protected void SetAttackSpeed(float clipTime, float stateTime)
     {
         _animator.SetFloat(_attackSpeedId, stateTime > 0.01f ? clipTime / stateTime : 1f);
     }

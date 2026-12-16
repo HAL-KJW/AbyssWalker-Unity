@@ -1,15 +1,26 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(EnemyHealth))]
 public class TutorialBossAttack : EnemyAttackBase
 {
-    private enum Pattern { Slam, Charge, Sweep, Leap }
+    // 모델 모션 연동용 단계 (TutorialBossAnimator가 받아 클립으로 바꾼다)
+    public enum Motion
+    {
+        SlamWindup, SlamReWindup, SlamHeavyWindup, SlamStrike, SlamHeavyStrike,
+        SweepWindup, SweepReverseWindup, SweepSpin, SweepReverseSpin,
+        ChargeWindup, ChargeReWindup, ChargeRun, ChargeStop, ChargeCrash,
+        LeapWindup, LeapAir, LeapLand, LeapLandShock, Enrage
+    }
+
+    private enum Pattern { Slam, Charge, Sweep, Leap, Enrage }
     private enum Step { Warning, Moving, Impact, Stunned, Expanding }
 
     [SerializeField] private EnemyTelegraph circle;
-    [SerializeField] private Transform body;
     [SerializeField, Range(0f, 1f)] private float phaseThreshold = 0.5f;
+    [Tooltip("2페이즈 진입 포효 시간(초). 뒤이은 회복 시간까지 포효 모션이 이어진다")]
+    [SerializeField, Min(0f)] private float enrageTime = 1.4f;
     [SerializeField, Min(0.1f)] private float comboWarning = 0.65f;
     [SerializeField, Min(0.05f)] private float impactTime = 0.22f;
     [Header("내려찍기")]
@@ -30,9 +41,6 @@ public class TutorialBossAttack : EnemyAttackBase
     [SerializeField, Min(0.1f)] private float shockwaveRadius = 9f;
     [SerializeField] private ExpandingShockwave shockwave;
     [SerializeField] private float landingSearch = 2f;
-    [Header("임시 모델 동작")]
-    [SerializeField] private float slamAngle = 55f;
-    [SerializeField] private float fallenAngle = 85f;
 
     private NavMeshAgent _agent;
     private EnemyHealth _health;
@@ -45,6 +53,10 @@ public class TutorialBossAttack : EnemyAttackBase
     private Vector3 _start, _landing, _marker;
     private readonly Collider[] _hits = new Collider[4];
     private readonly ObstacleHits _obstacles = new();
+
+    public bool Enhanced => _enhanced;
+    /// <summary>모션 단계 시작 (단계, 맞춰야 할 시간. 0이면 원래 속도)</summary>
+    public event Action<Motion, float> OnMotion;
 
     private float SlamScale => _strike == 3 ? heavyScale : 1f;
     protected override float TelegraphLength => _pattern == Pattern.Charge ? _distance : slamLength * SlamScale;
@@ -60,8 +72,14 @@ public class TutorialBossAttack : EnemyAttackBase
     public override float Prepare(Transform target, float duration)
     {
         _target = target;
-        _enhanced = _health.CurrentHealth <= _health.MaxHealth * phaseThreshold;
         _strike = 1;
+        // 체력이 기준 아래로 처음 내려가면 공격 대신 포효하며 2페이즈 진입
+        if (!_enhanced && _health.CurrentHealth <= _health.MaxHealth * phaseThreshold)
+        {
+            _enhanced = true;
+            _pattern = Pattern.Enrage;
+            return enrageTime;
+        }
         Vector3 delta = target.position - transform.position;
         delta.y = 0;
         if (delta.magnitude <= sweepRadius)
@@ -85,23 +103,29 @@ public class TutorialBossAttack : EnemyAttackBase
         switch (_pattern)
         {
             case Pattern.Charge:
+                Raise(_strike == 1 ? Motion.ChargeWindup : Motion.ChargeReWindup, duration);
                 _blocked = _agent.Raycast(_start + transform.forward * chargeRange, out NavMeshHit hit);
                 _distance = _blocked ? Vector3.Dot(hit.position - _start, transform.forward) : chargeRange;
                 _distance = Mathf.Clamp(_distance, 0f, chargeRange);
                 base.BeginWindup(duration);
                 break;
             case Pattern.Slam:
-                body.localRotation = Quaternion.Euler(-slamAngle, 0, 0);
+                Raise(_strike == 1 ? Motion.SlamWindup : _strike == 2 ? Motion.SlamReWindup : Motion.SlamHeavyWindup, duration);
                 base.BeginWindup(duration);
                 break;
             case Pattern.Leap:
+                Raise(Motion.LeapWindup, duration);
                 _landing = NavMesh.SamplePosition(_target.position, out NavMeshHit floor, landingSearch, _agent.areaMask)
                     ? floor.position + Vector3.up * _agent.baseOffset : _start;
                 circle.ShowCircle(_landing, landingRadius, duration + leapTime);
                 _marker = circle.transform.position;
                 break;
             case Pattern.Sweep:
+                Raise(_strike == 1 ? Motion.SweepWindup : Motion.SweepReverseWindup, duration);
                 circle.ShowCircle(_start, sweepRadius, duration);
+                break;
+            case Pattern.Enrage:
+                Raise(Motion.Enrage, 0f);
                 break;
         }
     }
@@ -113,24 +137,32 @@ public class TutorialBossAttack : EnemyAttackBase
         _hit = false;
         _travelled = 0;
         _timer = 0;
+        if (_pattern == Pattern.Enrage) return;
         if (_pattern == Pattern.Charge || _pattern == Pattern.Leap)
         {
             if (_pattern == Pattern.Leap) _agent.updatePosition = false;
+            Raise(_pattern == Pattern.Charge ? Motion.ChargeRun : Motion.LeapAir,
+                _pattern == Pattern.Charge ? 0f : leapTime);
             _step = Step.Moving;
             return;
         }
         circle.Hide();
         if (_pattern == Pattern.Slam)
         {
-            body.localRotation = Quaternion.Euler(slamAngle, 0, 0);
+            Raise(_strike == 3 ? Motion.SlamHeavyStrike : Motion.SlamStrike, impactTime);
             StrikeBox(_start, TelegraphLength, TelegraphWidth);
         }
-        else StrikeCircle(sweepRadius);
+        else
+        {
+            Raise(_strike == 1 ? Motion.SweepSpin : Motion.SweepReverseSpin, impactTime);
+            StrikeCircle(sweepRadius);
+        }
         _step = Step.Impact;
     }
 
     public override bool Tick(float deltaTime)
     {
+        if (_pattern == Pattern.Enrage) return true;
         if (_step == Step.Expanding) return shockwave.Tick(deltaTime, Damage);
         if (_step == Step.Warning)
         {
@@ -147,17 +179,9 @@ public class TutorialBossAttack : EnemyAttackBase
         }
         if (_step == Step.Stunned)
         {
-            if (_timer < stunTime) return false;
-            body.localRotation = Quaternion.identity;
-            return true;
-        }
-        if (_pattern == Pattern.Sweep)
-        {
-            float turn = Mathf.Clamp01(_timer / impactTime) * 360f;
-            body.localRotation = Quaternion.Euler(0, _strike == 1 ? turn : -turn, 0);
+            return _timer >= stunTime;
         }
         if (_timer < impactTime) return false;
-        body.localRotation = Quaternion.identity;
         return !ContinueCombo();
     }
 
@@ -193,7 +217,8 @@ public class TutorialBossAttack : EnemyAttackBase
 
         _timer = 0;
         _step = _blocked ? Step.Stunned : Step.Impact;
-        if (_blocked) body.localRotation = Quaternion.Euler(fallenAngle, 0, 0);
+        if (_blocked) Raise(Motion.ChargeCrash, stunTime);
+        else Raise(Motion.ChargeStop, impactTime);
     }
 
     private void MoveLeap()
@@ -211,10 +236,12 @@ public class TutorialBossAttack : EnemyAttackBase
         _timer = 0;
         if (_enhanced)
         {
+            Raise(Motion.LeapLandShock, 0f);
             shockwave.Launch(_target, shockwaveRadius, _agent.radius, Damage);
             _step = Step.Expanding;
             return;
         }
+        Raise(Motion.LeapLand, impactTime);
         _step = Step.Impact;
     }
 
@@ -246,13 +273,17 @@ public class TutorialBossAttack : EnemyAttackBase
         }
     }
 
+    private void Raise(Motion motion, float duration) => OnMotion?.Invoke(motion, duration);
+
+    // 풀에서 다시 꺼내면 1페이즈부터
+    private void OnEnable() => _enhanced = false;
+
     public override void Cancel()
     {
         base.Cancel();
         shockwave.Hide();
         _agent.updatePosition = true;
         circle.Hide();
-        body.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         _nextSweep = _nextLeap = false;
     }
 }

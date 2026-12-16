@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TutorialBoss_Stairs
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+  m_Elements:
+  - m_Path: AW_TutorialBoss_Claude_Rig
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Loin.B1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Loin.B1/Loin.B2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Loin.F1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Loin.F1/Loin.F2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.L1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.L1/Cape.L2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.L1/Cape.L2/Cape.L3
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.R1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.R1/Cape.R2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Cape.R1/Cape.R2/Cape.R3
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Drape.L1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Drape.L1/Drape.L2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Drape.R1
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Drape.R1/Drape.R2
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Mask
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L/Pauldron.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L/UpperArm.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L/UpperArm.L/Forearm.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L/UpperArm.L/Forearm.L/Hand.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.L/UpperArm.L/Sleeve.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R/Pauldron.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R/UpperArm.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R/UpperArm.R/Forearm.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R/UpperArm.R/Forearm.R/Hand.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Shoulder.R/UpperArm.R/Sleeve.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Stair.L1
+    m_Weight: 1
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Stair.L1/Stair.L2
+    m_Weight: 1
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Stair.R1
+    m_Weight: 1
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Spine/Chest/Stair.R1/Stair.R2
+    m_Weight: 1
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.L/Shin.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.L/Shin.L/Foot.L
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.R/Shin.R
+    m_Weight: 0
+  - m_Path: AW_TutorialBoss_Claude_Rig/Root/Hips/Thigh.R/Shin.R/Foot.R
+    m_Weight: 0
