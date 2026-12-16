@@ -97,7 +97,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
 
 ## 진행 상황 / 다음 작업
-- 망각의 심연 [일반 전투방 시안 v1](Docs/ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](Docs/ConceptArt/TutorialMap-v2.png) 제작. 튜토리얼 몹 원화의 석재 표현과 붓질 참고. v2 기반 [석조 기둥 공통 원화](Docs/ConceptArt/TutorialPillar-v1.png) 제작. 다음은 Claude와 Codex가 각각 높이 3.5m로 Blender 모델 제작 후 쿼터뷰 비교.
+- 망각의 심연 [일반 전투방 시안 v1](Docs/ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](Docs/ConceptArt/TutorialMap-v2.png) 제작. 튜토리얼 몹 원화의 석재 표현과 붓질 참고. v2 기반 [석조 기둥 공통 원화](Docs/ConceptArt/TutorialPillar-v1.png) 제작. [Codex 기둥 모델](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 정면·45도 렌더 제작. 높이 3.5m, 7,868삼각형, 천 고정, 절차적 재질. 다음은 Claude 버전과 비교 후 채택본 재질 베이크·Unity 적용.
 - C드라이브의 프로젝트 중복본·임시 파일 정리 완료. 이후 렌더 프레임과 대용량 임시 파일은 D드라이브의 프로젝트 밖에 우선 저장한다.
 - Claude·Codex 공통 리깅·애니메이션 절차 정리 완료. 다음 제작부터 참고 영상 직접 조사·프레임 분석과 45도 쿼터뷰 렌더링·수정·재검증을 적용한다. 재내보내기 설정은 [지난 작업 이력](Docs/WORK_HISTORY.md) 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 다음은 충격파 회피 난이도와 상자 파괴 후 동선 확인 → 샷건·카타나와 계열 강화.
