@@ -58,3 +58,13 @@
 - 돌격형 [리깅](Models/Enemies/돌격형/Enemy_Charger_Rig_v1.blend)·[도약 모션 v2](Models/Enemies/돌격형/Enemy_Charger_Motion_v2.blend)·[영상](Models/Enemies/돌격형/Enemy_Charger_Preview_v2.mp4). 낮게 한 번 도약해 앞발부터 착지. [클립 안내](Models/Enemies/돌격형/README.md).
 - 사수형 [Rig_v1](Models/Enemies/사수형/Enemy_Ranged_Rig_v1.blend)·[Motion_v1](Models/Enemies/사수형/Enemy_Ranged_Motion_v1.blend)·[미리보기](Models/Enemies/사수형/Enemy_Ranged_Preview.mp4). 후광 분리, 42본, 60fps 5클립.
 - Unity 재내보내기: D:/Blender/blender.exe 배경 모드, Rig·Skin만 선택, Preview·Strike(돌격형)·PV 액션 제외, 리프 본 없음, FBX_SCALE_ALL, 모든 액션 베이크. 텍스처 RM(G 거칠기·B 금속) → Mask(R 금속·A 매끄러움).
+
+## 2026-12-16 기둥 비교 및 캐릭터 연동 세부 기록
+- 망각의 심연 [일반 전투방 시안 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작. 튜토리얼 몹 원화의 석재 표현과 붓질 참고. v2 기반 [석조 기둥 공통 원화](ConceptArt/TutorialPillar-v1.png) 제작. [Codex 기둥 모델](Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 정면·45도 렌더 제작. 높이 3.5m, 7,868삼각형, 천 고정, 절차적 재질. [Claude 기둥 모델](Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend)과 정면·45도 렌더·원화 비교 시트 제작(Codex 결과물 미열람, 독립 제작). 높이 3.5m, 약 12,500삼각형(석재 10,280·천 2,244), 석재·천 2메시, 재질 3슬롯(석재·균열 홈·균열 발광), 석재 UV 펼침, 절차적 재질(Cycles 베벨·AO 사용이라 Unity 전 베이크 필요), 생성 스크립트 `scripts/`.
+- 주인공 [모션 v2](Models/Player/Player_Motion_v2.blend) Unity 적용 완료(Generic 25클립, 상체 마스크에서 코트 제외). 권총 양손·단검 역수, 공격 중 자유 이동 유지. 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 확인 필요.
+- 사수형·돌격형 Unity 적용 완료. `Assets/Art/Models/Enemies/사수형`·`돌격형`에 FBX(Generic)·재질·컨트롤러, 프리팹 Model 자식(y -1, 180도)에 EnemyAnimator. 사수형 발사 0.7초/전체 1.9초, FirePoint를 손바닥(0.15, 0.29, 0.57)으로 이동. 돌격형은 EnemyAnimator 분할 공격(Windup→Charge→Recover, 돌진 클립은 EnemyAttackBase.ExpectedDuration에 맞춤). 플레이 모드에서 발사 프레임·탄 명중, 돌진 7m 0.44초·벽 충돌 시 회복 전환, 피격·사망·풀 반환 확인. 남은 것: 직접 조작으로 체감 확인, 전용 이펙트.
+- 튜토리얼 보스 [리그·모션 v1과 연결 안내](Models/Enemies/튜토리얼보스/README.md) 제작 완료. 35본, 60fps 31클립과 Preview_TutorialBoss. 등 계단 좌우 분리, 4패턴·2페이즈·충돌·사망 검증. 보관용(Unity에는 Claude 버전 적용).
+- 튜토리얼 보스는 Claude 버전으로 Unity 적용. `Assets/Art/Models/Enemies/튜토리얼보스/`에 FBX(Generic 32클립)·M_Enemy_TutorialBoss·컨트롤러(Locomotion/Locomotion_P2 + 패턴 상태, Stairs 레이어는 계단 4뼈 마스크로 Stairs_P2 덮어쓰기). TutorialBossAttack이 OnMotion(단계, 시간)을 보내고 Model의 TutorialBossAnimator(EnemyAnimator 상속)가 인스펙터 표로 상태·회복 클립을 골라 단계 시간에 맞춰 재생. 임시 body 회전 제거, 2페이즈 첫 진입 시 공격 대신 포효(enrageTime). 플레이 모드에서 내려찍기 2·3연타, 휩쓸기 역회전, 돌진 충돌 기절, 도약 충격파, 포효·계단 레이어 확인. 남은 것: 보스 처치 즉시 클리어 화면(timeScale 0)이라 사망 모션이 멈춤, 직접 조작 체감·발 미끄러짐, 전용 이펙트. Codex 버전은 Docs에 보관만.
+
+### 해결한 문제
+- Codex 기둥 초안에서 돌 모서리를 자를 때 하단까지 잘렸다. 절단면을 임의 꼭짓점 대신 절단 방향의 가장 바깥점 기준으로 계산했다. 정면과 45도 렌더에서 하단이 이어지는 것을 확인했다.

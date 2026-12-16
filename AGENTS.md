@@ -90,20 +90,42 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 참고 영상과 주요 자세·타이밍을 비교한다. 정상 속도에서 자연스러움·무게감·타격감·생동감·감정 표현을 평가하고, 어색한 구간은 느리게 재생해 접지·관통·판정 시점·전환을 점검한다.
 - 부족한 부분은 스스로 수정하고 같은 구간을 다시 렌더링해 개선 여부를 직접 확인한다. 코드 실행이나 애니메이션 생성 성공만으로 완료 처리하지 않는다.
 
+## 작업 시작과 검증
+- 새 세션에서는 아래 진행 상황과 관련 로드맵 항목을 먼저 본다. 구현 상태는 현재 파일·실행 결과로, 기획은 최신 사용자 결정과 기획서로 확인한다. 과거 이력은 근거가 필요할 때만 읽는다.
+- 여러 단계가 필요한 작업은 시작 전에 아래 항목을 짧게 정리한다. 단순 작업은 바로 처리한다.
+  - 목표와 범위 — 이번에 바꿀 것과 제외할 것
+  - 참고 자료 — 기준 문서·원화·실제 코드나 프리팹 경로
+  - 순서와 완료 조건 — 단계별 결과물과 통과 여부를 확인할 방법
+- 사용자가 방향을 바꾸면 영향받는 단계와 완료 조건을 갱신한다. 별도 아이디어는 미정으로 남기고 현재 작업에 섞지 않는다.
+- 완료 조건마다 실제 결과를 대조한다. 실패하면 원인을 확인하고 수정 후 같은 조건으로 재검증한다. 확인하지 못한 항목은 이유와 다음 확인 방법을 적고 완료 처리하지 않는다.
+- 핵심 로직이나 큰 변경은 다른 도구로 독립 검토를 권장한다. 검토 시 같은 입력과 완료 조건을 쓰고 차이는 재현 결과로 판단한다. Claude와 Codex는 번갈아 작업한다.
+
 ## 인수인계 규칙
 - Claude와 Codex는 기획 관련 작업 전에 `Docs/GAME_DESIGN.md`의 해당 부분을 읽는다. 기획이 바뀌면 기획서와 이 요약을 함께 갱신한다. 아이디어와 미정 사항은 확정 전에 사용자에게 묻는다.
 - git: 작업 브랜치 `Roguelite_Proto`, main에 머지. 커밋 작성자 `HAL_KJW`. 커밋 메시지는 짧은 한국어(예: "달리기, 회피 추가"). 푸시는 사용자가 하거나 요청 시.
 - 세션을 마칠 때 반드시 커밋하고, 아래 "진행 상황 / 다음 작업"과 `Docs/ROADMAP.md` 체크를 갱신한 뒤 넘긴다.
 - 씬·프리팹 변경은 Unity에서 컴파일 에러 없는지 확인 후 커밋.
+- 아래 상태는 항목별로 교체한다. 구현·검증 결과에는 근거를, 사용자 결정에는 적용 범위를 남긴다. 가설은 확인 방법과 함께 쓰고 AI 제안을 사용자 결정으로 올리지 않는다.
+- 반복할 위험이 있는 실패는 증상 → 시도 → 확인된 원인 또는 가설 → 조치·재검증 순으로 기록한다. 해결한 문제와 폐기한 안은 이유와 함께 작업 이력으로 옮긴다.
+- 큰 단계가 끝나면 새 세션을 권장한다. 이어갈 작업이 있으면 아래 시작 문구를 최신화하고 완료 보고에 복사할 수 있게 제공한다. 미정인 선택은 문구에 확정된 것처럼 쓰지 않는다.
+- 렌더와 대용량 임시 파일은 D드라이브의 프로젝트 밖에 우선 저장한다. ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외한다.
 
 ## 진행 상황 / 다음 작업
-- 망각의 심연 [일반 전투방 시안 v1](Docs/ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](Docs/ConceptArt/TutorialMap-v2.png) 제작. 튜토리얼 몹 원화의 석재 표현과 붓질 참고. v2 기반 [석조 기둥 공통 원화](Docs/ConceptArt/TutorialPillar-v1.png) 제작. [Codex 기둥 모델](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 정면·45도 렌더 제작. 높이 3.5m, 7,868삼각형, 천 고정, 절차적 재질. [Claude 기둥 모델](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend)과 정면·45도 렌더·원화 비교 시트 제작(Codex 결과물 미열람, 독립 제작). 높이 3.5m, 약 12,500삼각형(석재 10,280·천 2,244), 석재·천 2메시, 재질 3슬롯(석재·균열 홈·균열 발광), 석재 UV 펼침, 절차적 재질(Cycles 베벨·AO 사용이라 Unity 전 베이크 필요), 생성 스크립트 `scripts/`. 다음은 두 버전 비교 후 채택본 재질 베이크·Unity 적용.
-- C드라이브의 프로젝트 중복본·임시 파일 정리 완료. 이후 렌더 프레임과 대용량 임시 파일은 D드라이브의 프로젝트 밖에 우선 저장한다.
-- Claude·Codex 공통 리깅·애니메이션 절차 정리 완료. 다음 제작부터 참고 영상 직접 조사·프레임 분석과 45도 쿼터뷰 렌더링·수정·재검증을 적용한다. 재내보내기 설정은 [지난 작업 이력](Docs/WORK_HISTORY.md) 참고.
-- 튜토리얼 방 연결·보상·보스전·재시작 구현. 다음은 충격파 회피 난이도와 상자 파괴 후 동선 확인 → 샷건·카타나와 계열 강화.
-- 주인공 [모션 v2](Docs/Models/Player/Player_Motion_v2.blend) Unity 적용 완료(Generic 25클립, 상체 마스크에서 코트 제외). 권총 양손·단검 역수, 공격 중 자유 이동 유지. 직접 조작으로 발 미끄러짐·코트 관통·상하체 혼합 확인 필요.
-- 망각자 Unity 적용 완료. 발 미끄러짐·천 관통 확인과 전용 이펙트 작업 남음.
-- 사수형·돌격형 Unity 적용 완료. `Assets/Art/Models/Enemies/사수형`·`돌격형`에 FBX(Generic)·재질·컨트롤러, 프리팹 Model 자식(y -1, 180도)에 EnemyAnimator. 사수형 발사 0.7초/전체 1.9초, FirePoint를 손바닥(0.15, 0.29, 0.57)으로 이동. 돌격형은 EnemyAnimator 분할 공격(Windup→Charge→Recover, 돌진 클립은 EnemyAttackBase.ExpectedDuration에 맞춤). 플레이 모드에서 발사 프레임·탄 명중, 돌진 7m 0.44초·벽 충돌 시 회복 전환, 피격·사망·풀 반환 확인. 남은 것: 직접 조작으로 체감 확인, 전용 이펙트.
-- 튜토리얼 보스 [리그·모션 v1과 연결 안내](Docs/Models/Enemies/튜토리얼보스/README.md) 제작 완료. 35본, 60fps 31클립과 Preview_TutorialBoss. 등 계단 좌우 분리, 4패턴·2페이즈·충돌·사망 검증. 보관용(Unity에는 Claude 버전 적용).
-- 튜토리얼 보스는 Claude 버전으로 Unity 적용. `Assets/Art/Models/Enemies/튜토리얼보스/`에 FBX(Generic 32클립)·M_Enemy_TutorialBoss·컨트롤러(Locomotion/Locomotion_P2 + 패턴 상태, Stairs 레이어는 계단 4뼈 마스크로 Stairs_P2 덮어쓰기). TutorialBossAttack이 OnMotion(단계, 시간)을 보내고 Model의 TutorialBossAnimator(EnemyAnimator 상속)가 인스펙터 표로 상태·회복 클립을 골라 단계 시간에 맞춰 재생. 임시 body 회전 제거, 2페이즈 첫 진입 시 공격 대신 포효(enrageTime). 플레이 모드에서 내려찍기 2·3연타, 휩쓸기 역회전, 돌진 충돌 기절, 도약 충격파, 포효·계단 레이어 확인. 남은 것: 보스 처치 즉시 클리어 화면(timeScale 0)이라 사망 모션이 멈춤, 직접 조작 체감·발 미끄러짐, 전용 이펙트. Codex 버전은 Docs에 보관만.
-- ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외 중.
+
+### 사용자 결정
+- 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
+
+### 확인된 사실
+- [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
+- 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
+
+### 미정·제안·가설
+- 기둥 최종 채택본과 환경 제작 순서는 미정이다. 바닥·절벽부터 샘플 방을 만드는 안이 있다.
+- 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
+
+### 알려진 문제·미검증
+- 보스 처치 즉시 클리어 화면에서 timeScale이 0이 되어 사망 모션이 멈춘다. 수정 후 F8 보스전에서 처치 → 사망 모션 → 풀 반환과 클리어 화면 순서를 확인한다.
+- 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
+
+### 다음 세션 시작 문구
+> AGENTS.md와 Docs/ROADMAP.md의 기둥 항목을 읽고 TutorialPillar-v1.png와 두 모델의 45도 렌더를 비교해 줘. 원화 재현도와 Unity 적용에 필요한 작업을 기준으로 추천안과 미검증 항목을 정리해 줘. 이번에는 모델과 Unity 파일은 수정하지 마.
