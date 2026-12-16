@@ -46,6 +46,7 @@
 - [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작
 - [x] Blender 비교용 [석조 기둥 정면·쿼터뷰 원화](ConceptArt/TutorialPillar-v1.png) 제작
 - [x] [Codex 석조 기둥](Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend) 제작과 정면·45도 렌더 검토
+- [x] [Claude 석조 기둥](Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 독립 제작과 정면·45도 렌더·원화 비교
 - [ ] 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정
 - [x] 정리: WIP 커밋, 줄바꿈 통일, Unity 6.7 업그레이드, GameManager 배치
 - [x] 무기 2슬롯: 권총 + 단검, Q 교체(쿨타임 5초) + 교체 스킬, 탄창·장전, 스태미나
