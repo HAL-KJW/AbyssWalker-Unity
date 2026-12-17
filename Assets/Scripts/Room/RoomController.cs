@@ -27,9 +27,10 @@ public class RoomController : MonoBehaviour
 
     private ObjectPool<SpawnMarker> _markerPool;
     private int _waveIndex = -1;
-    private int _alive;          // 살아있는 적 + 소환 대기 중인 적
+    private int _alive;          // 처치 대기 수 (소환 대기와 최종 보스 사망 연출 포함)
     private int _spawnPointCursor;
     private bool _hasReward = true;
+    private bool _isFinal;
 
     public State CurrentState { get; private set; } = State.Waiting;
     public RoomExit[] Exits => exits;
@@ -52,12 +53,10 @@ public class RoomController : MonoBehaviour
         foreach (RoomExit exit in exits) exit.Door.SetOpen(false);
     }
 
-    /// <summary>
-    /// 이 방의 클리어 보상 (null이면 보상 없음)
-    /// </summary>
-    public void SetReward(RewardData reward)
+    public void Setup(RewardData reward, bool isFinal)
     {
-        _hasReward = reward != null;
+        _isFinal = isFinal;
+        _hasReward = !isFinal && reward != null;
         if (_hasReward) rewardPickup.SetReward(reward);
     }
 
@@ -110,12 +109,15 @@ public class RoomController : MonoBehaviour
         _markerPool.Release(marker);
 
         EnemyController enemy = EnemyPool.Instance.Spawn(prefab, position);
-        enemy.OnDied += HandleEnemyDied;
+        // 최종 방은 보스가 풀로 돌아온 뒤에 시간을 멈춘다.
+        if (_isFinal && enemy.Data.isBoss) enemy.OnDeathFinished += HandleEnemyDied;
+        else enemy.OnDied += HandleEnemyDied;
     }
 
     private void HandleEnemyDied(EnemyController enemy)
     {
         enemy.OnDied -= HandleEnemyDied;
+        enemy.OnDeathFinished -= HandleEnemyDied;
         _alive--;
 
         if (CurrentState != State.Combat) return;
@@ -132,6 +134,7 @@ public class RoomController : MonoBehaviour
         foreach (var enemy in pool.GetComponentsInChildren<EnemyController>())
         {
             enemy.OnDied -= HandleEnemyDied;
+            enemy.OnDeathFinished -= HandleEnemyDied;
             pool.Release(enemy);
         }
         foreach (var bullet in FindObjectsByType<Bullet>())

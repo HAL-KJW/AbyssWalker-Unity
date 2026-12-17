@@ -34,7 +34,8 @@ public class EnemyController : MonoBehaviour
     public NavMeshAgent Agent => _agent;
     public EnemyData Data => _enemyData;
 
-    public event Action<EnemyController> OnDied; // 방 진행 체크용
+    public event Action<EnemyController> OnDied;
+    internal event Action<EnemyController> OnDeathFinished; // 사망 모션과 풀 반환 완료
     public event Action<State> OnStateChanged;   // 애니메이션 연동용
     public static event Action<EnemyHealth, string> OnBossSpawned;
 
@@ -176,7 +177,7 @@ public class EnemyController : MonoBehaviour
         return d.sqrMagnitude;
     }
 
-    // 판정·방 진행은 즉시 처리하고, 풀 반환만 사망 모션 뒤로 미룬다
+    // 판정은 즉시 끄고 사망 모션 뒤에 풀로 돌려보낸다.
     private void HandleDeath()
     {
         ChangeState(State.Dead);
@@ -200,5 +201,6 @@ public class EnemyController : MonoBehaviour
     {
         if (_pool != null) _pool.Release(this);
         else gameObject.SetActive(false);
+        OnDeathFinished?.Invoke(this);
     }
 }

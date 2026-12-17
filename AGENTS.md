@@ -15,7 +15,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `Player/` 이동·회전·체력·스태미나·달리기, `Dodge/` 대시/구르기(DodgeData SO)
   - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
   - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: BackstepShot, ShadowStab)
-  - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정·방 진행 즉시, 풀 반환은 사망 모션 뒤), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
+  - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정 즉시 해제, 모션 뒤 풀 반환, 최종 보스만 반환 후 방 완료), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
   - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
   - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), DungeonData SO
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
@@ -131,6 +131,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - [망각의 심연 샘플 방 v2](Docs/Models/Environment/TutorialMap/Codex/README.md)를 Unity에 적용했다. 환경 프리팹 8종, 방 전체 70,122삼각형. Room_A와 일반 방 목록은 그대로다. 자체 바닥과 NavMesh를 사용하며 다른 방에서는 공용 바닥을 복원한다.
 - Unity 플레이 모드에서 실제 캐릭터로 다리 이동, 구르기·대시, 적 3종과 3웨이브 전투, 석함 파괴, E 보상 3택, 계단·출구와 다음 방 전투를 확인했다. 소환점 8곳 경로 연결, 바닥 누락 0/3,457. F8 보스 이동도 확인했다. [세부 검증](Docs/WORK_HISTORY.md)과 로컬 자료 `D:\AW_Temp\OblivionV2_20261217` 참고.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
+- 최종 방은 보스 사망 모션과 풀 반환 뒤에 클리어된다. SampleScene F8에서 처치 1011프레임 → Death 완료 1192프레임 → 풀 반환·클리어 1204프레임을 확인했다. 일시정지·재개, 일반 방 3웨이브·보상·출구, 클리어·사망 후 재시작도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossDeath_20261217_1422` 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
 ### 미정·제안·가설
@@ -138,8 +139,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
-- 보스 처치 즉시 클리어 화면에서 timeScale이 0이 되어 사망 모션이 멈춘다. 수정 후 F8 보스전에서 처치 → 사망 모션 → 풀 반환과 클리어 화면 순서를 확인한다.
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/ROADMAP.md를 읽고 튜토리얼 보스 처치 시 사망 모션이 멈추는 문제를 수정해 줘. F8로 사망 모션, 풀 반환, 클리어 화면 순서를 검증하고 인수인계 갱신과 커밋까지 진행해 줘.
+> AGENTS.md와 Docs/ROADMAP.md를 읽고 일반 방부터 튜토리얼 보스까지 직접 플레이로 상자 파괴 후 동선, 충격파 회피와 반격 시간을 확인해 줘. 밸런스 변경 없이 검증 결과를 기록해 줘.

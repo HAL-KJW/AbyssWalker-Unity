@@ -88,7 +88,7 @@ public class DungeonManager : MonoBehaviour
         }
         _lastPrefab = prefab;
         _room = Instantiate(prefab, roomRoot.position, roomRoot.rotation, roomRoot);
-        _room.SetReward(isFinal ? null : reward);
+        _room.Setup(reward, isFinal);
         if (isFinal) _room.OnRoomCleared += CompleteDungeon;
         SetupExits(isFinal);
 

@@ -43,7 +43,8 @@
 - [x] 돌격형 Unity 적용(분할 클립 Windup→Charge→Recover) 및 돌진 조기 종료·회복 전환 확인
 - [x] 튜토리얼 보스 [리깅·모션 31종·쿼터뷰 영상](Models/Enemies/튜토리얼보스/README.md) 제작, 등 계단 분리와 두 페이즈의 클립 연결·접지 검증
 - [x] 비교용 튜토리얼 보스 [Claude 버전 리깅·모션·영상](Models/Enemies/튜토리얼보스/Claude/README.md) 제작
-- [x] 튜토리얼 보스 Unity 적용(Claude 버전)과 패턴별 타격 시점·재조준·충돌 중단 확인. 클리어 화면이 사망 즉시 멈춰 사망 모션이 안 보이는 점은 남음
+- [x] 튜토리얼 보스 Unity 적용(Claude 버전)과 패턴별 타격 시점·재조준·충돌 중단 확인
+- [x] 최종 보스 사망 모션과 풀 반환 뒤 클리어 화면 표시. F8 처치·일시정지·재개·재시작과 일반 방 진행 확인
 - [ ] 사수형·돌격형 직접 조작 체감 확인과 전용 이펙트
 - [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작
 - [x] Blender 비교용 [석조 기둥 정면·쿼터뷰 원화](ConceptArt/TutorialPillar-v1.png) 제작
