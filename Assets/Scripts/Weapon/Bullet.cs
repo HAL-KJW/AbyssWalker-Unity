@@ -8,6 +8,7 @@ public class Bullet : MonoBehaviour
 {
     private Rigidbody _rigidbody;
     private TrailRenderer _trail; // 없어도 동작 (선택)
+    private Gradient _defaultTrail;
     private int _damage;
     private bool _isCritical;
     private float _speed;
@@ -33,7 +34,7 @@ public class Bullet : MonoBehaviour
     /// <summary>
     /// 무기에서 생성 시 호출하여 스탯 설정
     /// </summary>
-    public void Initialize(int damage, float speed, float lifeTime, bool isCritical = false)
+    public void Initialize(int damage, float speed, float lifeTime, bool isCritical = false, Gradient trailColor = null)
     {
         _damage = damage;
         _isCritical = isCritical;
@@ -41,7 +42,15 @@ public class Bullet : MonoBehaviour
         _isPiercing = false; 
         _isReleased = false;
         ApplyVelocity();
-        if (_trail != null) _trail.Clear(); // 풀 재사용 시 이전 꼬리 제거
+        if (_trail != null)
+        {
+            _trail.Clear();
+            if (trailColor != null)
+            {
+                _defaultTrail ??= _trail.colorGradient;
+                _trail.colorGradient = trailColor;
+            }
+        }
         CancelInvoke(); // 이전 ReturnToPool 호출 취소
         Invoke(nameof(ReturnToPool), lifeTime); // 일정 시간 후 풀로 반환
     }
@@ -53,6 +62,13 @@ public class Bullet : MonoBehaviour
     {
         _isPiercing = piercing;
     }
+
+    // 강화탄을 풀에 돌려줄 때 원래 궤적을 복원한다.
+    private void OnDisable()
+    {
+        if (_defaultTrail != null && _trail != null) _trail.colorGradient = _defaultTrail;
+    }
+
     private void InitializeRigidbody()
     {
         _rigidbody.useGravity = false; // 총알은 중력 영향 x

@@ -82,12 +82,12 @@ public class RangedWeapon : Weapon
     }
 
     // 교체탄은 탄창과 산탄 수에 관계없이 한 발만 쏜다.
-    public void FireSwapShot(float damageMultiplier, float fireRateMultiplier, float duration)
+    public void FireSwapShot(float damageMultiplier, float fireRateMultiplier, float duration, Gradient trailColor)
     {
         _boostMultiplier = Mathf.Max(1f, fireRateMultiplier);
         _boostEndTime = Time.time + duration;
         StartAttackCooldown();
-        FirePattern(damageMultiplier, 1);
+        FirePattern(damageMultiplier, 1, trailColor);
     }
 
     private void OnDisable() => ClearTransientState();
@@ -128,14 +128,14 @@ public class RangedWeapon : Weapon
     /// <summary>
     /// 이번 조준 방향을 중심으로 부채꼴 발사
     /// </summary>
-    private void FirePattern(float damageMultiplier, int count)
+    private void FirePattern(float damageMultiplier, int count, Gradient trailColor = null)
     {
         OnFired?.Invoke();
         Quaternion baseRotation = _aim?.GetShotRotation(firePoint) ?? firePoint.rotation;
 
         if (count <= 1)
         {
-            SpawnBullet(baseRotation, damageMultiplier);
+            SpawnBullet(baseRotation, damageMultiplier, trailColor);
             return;
         }
 
@@ -149,12 +149,12 @@ public class RangedWeapon : Weapon
         }
     }
 
-    private void SpawnBullet(Quaternion rotation, float damageMultiplier)
+    private void SpawnBullet(Quaternion rotation, float damageMultiplier, Gradient trailColor = null)
     {
         int damage = RollDamage(damageMultiplier, out bool isCritical); // 총알마다 치명타 판정
         Bullet bullet = BulletPool.For(BulletOwner.Player).Get();
         bullet.transform.SetPositionAndRotation(firePoint.position, rotation);
-        bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime, isCritical);
+        bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime, isCritical, trailColor);
         bullet.SetPiercing(_rangedStats.IsPiercing);
     }
 

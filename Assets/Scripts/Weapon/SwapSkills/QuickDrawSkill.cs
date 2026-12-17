@@ -10,9 +10,11 @@ public class QuickDrawSkill : SwapSkill
     [SerializeField, Min(1f)] private float fireRateMultiplier = 1.2f;
     [SerializeField, Min(0f)] private float duration = 2f;
 
+    [SerializeField] private Gradient trailColor;
+
     public override void Execute(in SwapSkillContext context)
     {
         if (context.Weapon is RangedWeapon ranged)
-            ranged.FireSwapShot(damageMultiplier, fireRateMultiplier, duration);
+            ranged.FireSwapShot(damageMultiplier, fireRateMultiplier, duration, trailColor);
     }
 }
