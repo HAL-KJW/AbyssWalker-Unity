@@ -125,7 +125,7 @@ public class RoomController : MonoBehaviour
     }
 
     // 강제 이동 시 처치 보상이나 다음 웨이브를 발생시키지 않는다.
-    internal void CancelCombatForBossTest()
+    internal void CancelCombatForTest()
     {
         StopAllCoroutines();
         var pool = EnemyPool.Instance;

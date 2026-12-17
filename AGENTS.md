@@ -24,10 +24,12 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `GameManager/` 게임 상태·일시정지, `Camera/`, `Effects/`(피격 플래시·근접 스윙)
 - `Assets/Data/` 모든 수치 SO: Weapons, SwapSkills, Dodge, Enemies, Rooms, Dungeons(Dungeon_Tutorial), Rewards, Upgrades(UpgradePool_Tutorial)
 - `Assets/Preferbs/`(오타 폴더명 그대로 사용) 총알, Enemies, Rooms(Room_A/B/C/Final), UI
+- 망각의 심연 v2 샘플은 `Assets/Preferbs/Rooms/Room_OblivionV2.prefab`에 둔다. 환경 모듈은 `Assets/Preferbs/Environment/OblivionV2/`, 적용 모델과 베이크는 `Assets/Art/Models/Environment/OblivionV2/`에 있다.
 - 레이어: Bullet, EnemyBullet
 
 ## 조작
 WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기, Space 회피, E 상호작용
+- 에디터·개발 빌드에서 첫 방 클리어 전에 F7을 누르면 망각의 심연 샘플로 바뀐다. 다리에서 W+A로 진입한다. DungeonManager의 Sample Room과 Sample Room Test Key에서 변경한다.
 - 테스트 전용 F8: 에디터·개발 빌드에서 현재 체력과 강화를 유지해 보스전으로 바로 이동. DungeonManager의 Boss Test Key에서 변경 가능.
 
 ## 현재 기획 (요약)
@@ -115,21 +117,24 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 아래 상태는 항목별로 교체한다. 구현·검증 결과에는 근거를, 사용자 결정에는 적용 범위를 남긴다. 가설은 확인 방법과 함께 쓰고 AI 제안을 사용자 결정으로 올리지 않는다.
 - 반복할 위험이 있는 실패는 증상 → 시도 → 확인된 원인 또는 가설 → 조치·재검증 순으로 기록한다. 해결한 문제와 폐기한 안은 이유와 함께 작업 이력으로 옮긴다.
 - 큰 단계가 끝나면 새 세션을 권장한다. 이어갈 작업이 있으면 아래 시작 문구를 최신화하고 완료 보고에 복사할 수 있게 제공한다. 미정인 선택은 문구에 확정된 것처럼 쓰지 않는다.
-- 렌더와 대용량 임시 파일은 D드라이브의 프로젝트 밖에 우선 저장한다. ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외한다.
+- 모델·원화·에셋·검증 자료와 임시 작업 파일은 모두 D드라이브에 보관한다. 렌더·임시 파일은 프로젝트 밖 `D:\AW_Temp`에 둔다. 도구가 C에 만든 이 프로젝트의 결과물은 D 사본의 해시를 확인한 뒤 C에서 지운다. 다른 프로젝트·공용 캐시는 건드리지 않는다.
+- ProjectSettings의 TimeManager·UnityConnectSettings 자동 변경은 커밋에서 제외한다.
 
 ## 진행 상황 / 다음 작업
 
 ### 사용자 결정
 - 모델링은 원화의 분위기와 부위별 재질 특성을 살린다. 세부 규격은 제작자가 기존 게임에 맞춰 정한다.
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
+- 이번 Unity 적용은 별도 샘플 방에 한정한다. Room_A 원본을 보존하고 작업 데이터는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [망각의 심연 샘플 방 v2](Docs/Models/Environment/TutorialMap/Codex/README.md) 제작. v1과 같은 40×40m 바닥·석문·카메라를 유지하고 다리·절벽·원경을 보정했다. Blender 재개방과 두 구도 렌더 확인. 중앙·다리 3,446점에서 바닥 누락·가림 0. 계단은 윗단 양끝에 받침이 있어 중앙을 통과 동선으로 본다. Unity 미적용.
+- [망각의 심연 샘플 방 v2](Docs/Models/Environment/TutorialMap/Codex/README.md)를 Unity에 적용했다. 환경 프리팹 8종, 방 전체 70,122삼각형. Room_A와 일반 방 목록은 그대로다. 자체 바닥과 NavMesh를 사용하며 다른 방에서는 공용 바닥을 복원한다.
+- Unity 플레이 모드에서 실제 캐릭터로 다리 이동, 구르기·대시, 적 3종과 3웨이브 전투, 석함 파괴, E 보상 3택, 계단·출구와 다음 방 전투를 확인했다. 소환점 8곳 경로 연결, 바닥 누락 0/3,457. F8 보스 이동도 확인했다. [세부 검증](Docs/WORK_HISTORY.md)과 로컬 자료 `D:\AW_Temp\OblivionV2_20261217` 참고.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
 ### 미정·제안·가설
-- 기둥 최종 채택본과 샘플 방의 Unity 적용 범위는 미정이다. 외곽·계단 가림과 충돌, NavMesh, 재질 변환과 성능은 Unity에서 확인해야 한다.
+- 기둥 최종 채택본과 일반 방 목록 편입 여부는 미정이다. 베이크에 긴 그림자가 들어 있어 기둥·석문 배치를 크게 바꾸면 바닥도 다시 굽는다.
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
@@ -137,4 +142,4 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/Models/Environment/TutorialMap/Codex/README.md를 읽고 망각의 심연 샘플 방 v2의 Unity 적용 계획을 정리해 줘. 원화와 렌더를 비교하고 동선·가림·재질·성능 검증 순서를 제안해 줘.
+> AGENTS.md와 Docs/ROADMAP.md를 읽고 튜토리얼 보스 처치 시 사망 모션이 멈추는 문제를 수정해 줘. F8로 사망 모션, 풀 반환, 클리어 화면 순서를 검증하고 인수인계 갱신과 커밋까지 진행해 줘.

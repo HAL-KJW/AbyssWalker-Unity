@@ -51,6 +51,7 @@
 - [x] [Claude 석조 기둥](Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 독립 제작과 정면·45도 렌더·원화 비교
 - [x] 망각의 심연 [Blender 샘플 방 v1](Models/Environment/TutorialMap/Codex/README.md) 제작, 원화 구도·45도 렌더와 Blender 시선 검사
 - [x] [망각의 심연 샘플 방 v2](Models/Environment/TutorialMap/Codex/README.md) 다리·절벽·원경 파손과 안개 보정, v1 비교 및 Blender 시점 검증
+- [x] [망각의 심연 v2 독립 샘플 방](../Assets/Preferbs/Rooms/Room_OblivionV2.prefab) Unity 적용. 재질 베이크·메시 경량화·환경 프리팹 8종, 충돌체·NavMesh, Blender 전경 비교와 F7 플레이 검증(이동·회피·3웨이브·보상·다음 방)
 - [ ] 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정
 - [x] 정리: WIP 커밋, 줄바꿈 통일, Unity 6.7 업그레이드, GameManager 배치
 - [x] 무기 2슬롯: 권총 + 단검, Q 교체(쿨타임 5초) + 교체 스킬, 탄창·장전, 스태미나

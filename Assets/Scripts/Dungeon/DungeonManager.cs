@@ -14,10 +14,13 @@ public class DungeonManager : MonoBehaviour
     [SerializeField] private Rigidbody player;
     [Tooltip("방을 넣을 부모 (위치 기준)")]
     [SerializeField] private Transform roomRoot;
-    [Tooltip("방 바닥 NavMesh (방 생성 후 다시 굽기)")]
+    [Tooltip("공용 바닥과 NavMesh. 자체 NavMeshSurface가 있는 방에서는 이 오브젝트를 끈다.")]
     [SerializeField] private NavMeshSurface navMeshSurface;
     [SerializeField] private ScreenFader fader;
     [Header("개발용")]
+    [Tooltip("첫 방에서 샘플 방으로 교체한다. 일반 방 목록에는 넣지 않는다.")]
+    [SerializeField] private RoomController sampleRoom;
+    [SerializeField] private Key sampleRoomTestKey = Key.F7;
     [SerializeField] private Key bossTestKey = Key.F8;
 
     private RoomController _room;
@@ -38,11 +41,23 @@ public class DungeonManager : MonoBehaviour
         // 에디터와 개발 빌드에서만 테스트 키를 읽는다.
         if (!Debug.isDebugBuild) return;
         var keyboard = Keyboard.current;
-        if (keyboard == null || bossTestKey == Key.None || !keyboard[bossTestKey].wasPressedThisFrame) return;
-        if (_transitioning || _room == null || RoomIndex >= TotalRooms - 1 || data.finalRoom == null) return;
+        if (keyboard == null || _transitioning || _room == null || RoomIndex >= TotalRooms - 1) return;
+        bool testRoom = sampleRoomTestKey != Key.None && keyboard[sampleRoomTestKey].wasPressedThisFrame;
+        bool testBoss = bossTestKey != Key.None && keyboard[bossTestKey].wasPressedThisFrame;
+        if (!testRoom && !testBoss) return;
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
 
-        _room.CancelCombatForBossTest();
+        if (testRoom && RoomIndex == 0 && sampleRoom != null && _lastPrefab != sampleRoom
+            && _room.CurrentState != RoomController.State.Cleared)
+        {
+            _room.CancelCombatForTest();
+            LoadRoom(sampleRoom, data.firstReward, false);
+            OnRoomEntered?.Invoke(RoomIndex);
+            return;
+        }
+
+        if (!testBoss || data.finalRoom == null) return;
+        _room.CancelCombatForTest();
         EnterRoom(TotalRooms - 1, null);
         _room.Begin();
     }
@@ -77,7 +92,12 @@ public class DungeonManager : MonoBehaviour
         if (isFinal) _room.OnRoomCleared += CompleteDungeon;
         SetupExits(isFinal);
 
-        navMeshSurface.BuildNavMesh();
+        // 자체 바닥을 쓰는 방에서는 공용 바닥의 충돌과 경로도 함께 제외한다.
+        bool ownFloor = _room.TryGetComponent(out NavMeshSurface roomSurface);
+        navMeshSurface.gameObject.SetActive(!ownFloor);
+        if (_room.TryGetComponent(out RoomOcclusion occlusion)) occlusion.SetTarget(player.transform);
+        Physics.SyncTransforms();
+        (ownFloor ? roomSurface : navMeshSurface).BuildNavMesh();
         MovePlayer(_room.PlayerSpawn);
     }
 
