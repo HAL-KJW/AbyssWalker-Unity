@@ -14,7 +14,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 - `Assets/Scripts/` 기능별 폴더
   - `Player/` 이동·회전·체력·스태미나·달리기, `Dodge/` 대시/구르기(DodgeData SO)
   - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
-  - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: BackstepShot, ShadowStab)
+  - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: QuickDraw, ShadowStab)
   - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정 즉시 해제, 모션 뒤 풀 반환, 최종 보스만 반환 후 방 완료), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
   - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
   - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), DungeonData SO
@@ -36,7 +36,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 슬롯: 총 1 + 근접 1, 둘 다 주무기. 시작 권총+단검 → 허브에서 런마다 계열 선택(총: 샷건/라이플/스나이퍼, 근접: 카타나/둔기/너클) → 그 계열 전용 강화 획득.
 - 계열 성격: 라이플 저뎀·대탄창·빠른장전 / 샷건 확산·근거리·느린장전 / 스나이퍼 고뎀·소탄창·관통 / 카타나 중~빠른 공속 / 둔기 느림·고뎀·넉백·범위 / 너클 빠름·기동성. 탄약 무한, 장전만.
 - 회피: 손에 든 무기 기준. 대시=단검·라이플·카타나·너클, 구르기=권총·샷건·스나이퍼·둔기. 회피 중 교체 불가.
-- 교체: 바꿔 든 무기의 교체 스킬 발동(근접=파고들기, 총=빠지기/견제+탄창 즉시 충전), 스태미나 소모 없음, 교체 쿨타임(약 5초).
+- 교체: 바꿔 든 무기의 교체 스킬 발동(근접=파고들기, 총=탄창 즉시 충전, 권총=강제 이동 없이 강화탄+일시 연사 강화), 스태미나 소모 없음, 교체 쿨타임(약 5초).
 - 스태미나: 달리기·회피·근접 공격에 소모, 총은 소모 없음.
 - 밸런스 방향: 근접은 위험한 대신 딜 높게. 치명타는 모든 무기 공용 필드.
 - 던전: 방이 일렬로 이어짐. 클리어 → 보상 → 출구 문 1~3개(문 위에 다음 방 보상 아이콘) 선택. 마지막에 보스.
@@ -123,12 +123,14 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ## 진행 상황 / 다음 작업
 
 ### 사용자 결정
+- 권총 Q 교체 시 탄창을 채우고 커서 방향으로 탄약 소모 없이 일반 피해의 1.5배인 강화탄 1발을 쏜다. 이후 2초간 연사 속도 +20%. 시간 걸리는 수동·자동 장전에만 머리 위에 원형 게이지를 표시한다.
 - 원거리 탄은 매 발 총구에서 커서에 직접 노출된 적 표면을 향한다. 적이 없거나 가려지면 총구 높이 평면을 쓴다. 근처 적 보정·유도·히트스캔·조준 UI는 제외하고 몸 회전과 단검 범위는 유지한다.
 - 모델링은 원화의 분위기와 부위별 재질 특성을 살린다. 세부 규격은 제작자가 기존 게임에 맞춰 정한다.
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
+- 권총 교체는 `QuickDraw` SO에서 피해·연사 배율과 지속시간을 조절한다. 게이지는 SampleScene의 `HUD/ReloadGauge`에서 높이·크기·두께·색을 조절한다. 정식 방 B·C 가상 입력에서 교체 직후 탄창 6/6, 이동 0m, 발사 간격 0.5 → 0.4167 → 0.5초와 장전·취소·사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Pistol_20261218_0003` 참고.
 - [망각자 모션 v2](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v2.blend) 5종을 기존 Unity FBX에 적용했다. SampleScene 자동 검증에서 추격·피격, 예고 뒤 0.614초에 피해, 0.814초 회복, 사망 1.618초 후 풀 반환·재사용을 확인했다. 왼쪽 어깨 안쪽의 작은 천 겹침은 튜토리얼 테스트 범위에서 허용한다. [검증 기록](Docs/WORK_HISTORY.md#망각자) 참고.
 - `PlayerRotator`의 `IRangedAim`으로 몸 회전과 발사 방향을 분리했다. 정식 방에서 가상 입력으로 2~5m 정지 적 네 방향 첫발 명중이 1/4 → 4/4로 바뀌었다. 관통탄도 기둥에서 멈춘다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Aim_20261217_154350` 참고.
 - [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
@@ -147,4 +149,4 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/ROADMAP.md를 읽고 정식 튜토리얼을 직접 플레이할 때 망각자 v2의 추격과 공격 예고가 잘 읽히는지 확인해 줘. 판정이나 배치에 영향 없는 작은 천 겹침은 그대로 둬.
+> AGENTS.md와 Docs/ROADMAP.md를 읽고 정식 튜토리얼에서 움직이는 망각자를 상대로 급회전 직후 권총 교체탄과 근접 연사 조작감, 머리 위 장전 게이지와 공격 예고의 가독성을 확인해 줘. 작은 천 겹침은 그대로 둬.

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public interface IRangedAim
@@ -18,6 +17,15 @@ public class RangedWeapon : Weapon
     private IRangedAim _aim;
     private RangedWeaponRuntimeData _rangedStats;
     private float _reloadEndTime;
+    private float _reloadDuration;
+    private float _boostEndTime;
+    private float _boostMultiplier;
+    private PlayerHealth _health;
+
+    public override float AttackInterval => Time.time < _boostEndTime
+        ? base.AttackInterval / _boostMultiplier : base.AttackInterval;
+    public float ReloadProgress => IsReloading
+        ? Mathf.Clamp01(1f - (_reloadEndTime - Time.time) / _reloadDuration) : 0f;
 
     public int CurrentAmmo { get; private set; }
     public bool IsReloading { get; private set; }
@@ -28,7 +36,13 @@ public class RangedWeapon : Weapon
 
     public override void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
     {
+        ClearTransientState();
+        if (_rangedStats != null) _rangedStats.OnStatsChanged -= NotifyAmmo;
+        if (_health != null) _health.OnDeath -= ClearTransientState;
+
         base.Initialize(stats, owner, playerStats);
+        _health = owner != null ? owner.GetComponent<PlayerHealth>() : null;
+        if (_health != null) _health.OnDeath += ClearTransientState;
         _aim = owner != null ? owner.GetComponent<IRangedAim>() : null;
         _rangedStats = (RangedWeaponRuntimeData)stats;
         _rangedStats.OnStatsChanged += NotifyAmmo; // 탄창 강화 시 UI 갱신
@@ -46,7 +60,14 @@ public class RangedWeapon : Weapon
     {
         if (IsReloading || CurrentAmmo >= _rangedStats.MagazineSize) return;
 
-        _reloadEndTime = Time.time + _rangedStats.ReloadTime;
+        _reloadDuration = _rangedStats.ReloadTime;
+        if (_reloadDuration <= 0f)
+        {
+            Refill();
+            return;
+        }
+
+        _reloadEndTime = Time.time + _reloadDuration;
         SetReloading(true);
     }
 
@@ -60,18 +81,27 @@ public class RangedWeapon : Weapon
         NotifyAmmo();
     }
 
-    /// <summary>
-    /// 탄약 소모 없이 연발 (교체 스킬용)
-    /// </summary>
-    public void FireBurst(int shots, float interval, float damageMultiplier = 1f)
+    // 교체탄은 탄창과 산탄 수에 관계없이 한 발만 쏜다.
+    public void FireSwapShot(float damageMultiplier, float fireRateMultiplier, float duration)
     {
-        StartCoroutine(FireBurstRoutine(shots, interval, damageMultiplier));
+        _boostMultiplier = Mathf.Max(1f, fireRateMultiplier);
+        _boostEndTime = Time.time + duration;
+        StartAttackCooldown();
+        FirePattern(damageMultiplier, 1);
     }
 
-    public override void OnUnequip()
+    private void OnDisable() => ClearTransientState();
+
+    private void ClearTransientState()
     {
-        SetReloading(false); // 교체하면 장전 취소 (다시 꺼낼 때 Refill)
-        base.OnUnequip();
+        _boostEndTime = 0f;
+        SetReloading(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (_health != null) _health.OnDeath -= ClearTransientState;
+        if (_rangedStats != null) _rangedStats.OnStatsChanged -= NotifyAmmo;
     }
 
     protected override bool TryPayCost()
@@ -91,27 +121,16 @@ public class RangedWeapon : Weapon
 
     protected override void PerformAttack()
     {
-        FirePattern(1f);
+        FirePattern(1f, _rangedStats.BulletCount);
         if (CurrentAmmo <= 0) StartReload();
-    }
-
-    private IEnumerator FireBurstRoutine(int shots, float interval, float damageMultiplier)
-    {
-        var wait = new WaitForSeconds(interval);
-        for (int i = 0; i < shots; i++)
-        {
-            FirePattern(damageMultiplier);
-            if (i < shots - 1) yield return wait;
-        }
     }
 
     /// <summary>
     /// 이번 조준 방향을 중심으로 부채꼴 발사
     /// </summary>
-    private void FirePattern(float damageMultiplier)
+    private void FirePattern(float damageMultiplier, int count)
     {
         OnFired?.Invoke();
-        int count = _rangedStats.BulletCount;
         Quaternion baseRotation = _aim?.GetShotRotation(firePoint) ?? firePoint.rotation;
 
         if (count <= 1)

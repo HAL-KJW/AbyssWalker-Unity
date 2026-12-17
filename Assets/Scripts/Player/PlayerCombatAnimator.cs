@@ -25,7 +25,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private WeaponSystem _weapons;
     private PlayerDodge _dodge;
     private PlayerSprint _sprint;
-    private PlayerStats _stats;
+    private int _lastFireFrame = -1;
     private Rigidbody _body;
     private int _upperLayer, _dodgeLayer;
 
@@ -34,7 +34,6 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _weapons = GetComponent<WeaponSystem>();
         _dodge = GetComponent<PlayerDodge>();
         _sprint = GetComponent<PlayerSprint>();
-        _stats = GetComponent<PlayerStats>();
         _body = GetComponent<Rigidbody>();
         _upperLayer = animator.GetLayerIndex("Upper");
         _dodgeLayer = animator.GetLayerIndex("Dodge");
@@ -78,15 +77,21 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         bool ranged = weapon == _weapons.Ranged;
         rangedVisual.SetActive(ranged);
         meleeVisual.SetActive(!ranged);
+        // 교체 직전에 발사한 모션을 조준 자세로 덮지 않는다.
+        if (ranged && _lastFireFrame == Time.frameCount) return;
         animator.Play(ranged ? Aim : Ready, _upperLayer, 0f);
     }
 
-    private void OnFire() => Attack(Fire, _weapons.Ranged);
+    private void OnFire()
+    {
+        _lastFireFrame = Time.frameCount;
+        Attack(Fire, _weapons.Ranged);
+    }
     private void OnSwing(float range, float angle) => Attack(Swing, _weapons.Melee);
 
     private void Attack(int state, Weapon weapon)
     {
-        animator.SetFloat(ActionRate, _stats.RuntimeData.FireRateMultiplier / Mathf.Max(Mathf.Epsilon, weapon.Stats.AttackInterval));
+        animator.SetFloat(ActionRate, 1f / Mathf.Max(Mathf.Epsilon, weapon.AttackInterval));
         animator.Play(state, _upperLayer, 0f);
     }
 

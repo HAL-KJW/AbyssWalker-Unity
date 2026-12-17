@@ -14,6 +14,10 @@ public abstract class Weapon : MonoBehaviour
 
     private float _nextAttackTime;
 
+    public virtual float AttackInterval => Stats.AttackInterval / Mathf.Max(0.01f, PlayerStats.FireRateMultiplier);
+
+    protected void StartAttackCooldown() => _nextAttackTime = Time.time + AttackInterval;
+
     public virtual void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
     {
         Stats = stats;
@@ -28,8 +32,7 @@ public abstract class Weapon : MonoBehaviour
     {
         if (Time.time < _nextAttackTime || !TryPayCost()) return false;
 
-        // 플레이어 공속 배율이 클수록 간격이 짧아짐
-        _nextAttackTime = Time.time + Stats.AttackInterval / Mathf.Max(0.01f, PlayerStats.FireRateMultiplier);
+        StartAttackCooldown();
         PerformAttack();
         return true;
     }

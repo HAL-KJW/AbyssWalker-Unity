@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95d2cad81e0a4c238ed66e6740fe6f0d, type: 3}
-  m_Name: BackstepShot
-  m_EditorClassIdentifier: Assembly-CSharp::BackstepShotSkill
+  m_Name: QuickDraw
+  m_EditorClassIdentifier: Assembly-CSharp::QuickDrawSkill
   blinkBlockMask:
     serializedVersion: 2
     m_Bits: 4225
@@ -19,6 +19,6 @@ MonoBehaviour:
   blinkBottom: -0.6
   blinkTop: 0.6
   blinkSkin: 0.1
-  backstepDistance: 2
-  shotCount: 2
-  shotInterval: 0.1
+  damageMultiplier: 1.5
+  fireRateMultiplier: 1.2
+  duration: 2
