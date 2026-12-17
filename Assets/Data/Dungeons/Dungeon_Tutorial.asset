@@ -15,10 +15,10 @@ MonoBehaviour:
   displayName: "\uD29C\uD1A0\uB9AC\uC5BC"
   combatRoomCount: 4
   roomPool:
-  - {fileID: 1040131956420090315, guid: ff3ed59b649b2884ca9661135be91e44, type: 3}
-  - {fileID: 3044416112404522111, guid: 11df4a0fbdf43014eaa6a085c4da0c0e, type: 3}
-  - {fileID: 835723010092635308, guid: abc8b9db3d2732840b208074c7b8aae3, type: 3}
-  finalRoom: {fileID: 731492624732486266, guid: 36878b65e2706974ab0f783590faa598, type: 3}
+  - {fileID: 3931194928547322789, guid: 3f31dbc083843dd48a603631c4ab5aed, type: 3}
+  - {fileID: 4813793130838857650, guid: 71184690fd4829848ba690015091362a, type: 3}
+  - {fileID: 4167620447765011149, guid: 5040eff367b036b47aa6810ca9bca523, type: 3}
+  finalRoom: {fileID: 8841052736688822423, guid: a83045b513d09ba40a7db6845480447a, type: 3}
   firstReward: {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}
   rewardPool:
   - {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}

@@ -24,7 +24,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `GameManager/` 게임 상태·일시정지, `Camera/`, `Effects/`(피격 플래시·근접 스윙)
 - `Assets/Data/` 모든 수치 SO: Weapons, SwapSkills, Dodge, Enemies, Rooms, Dungeons(Dungeon_Tutorial), Rewards, Upgrades(UpgradePool_Tutorial)
 - `Assets/Preferbs/`(오타 폴더명 그대로 사용) 총알, Enemies, Rooms(Room_A/B/C/Final), UI
-- 망각의 심연 v2 샘플은 `Assets/Preferbs/Rooms/Room_OblivionV2.prefab`에 둔다. 환경 모듈은 `Assets/Preferbs/Environment/OblivionV2/`, 적용 모델과 베이크는 `Assets/Art/Models/Environment/OblivionV2/`에 있다.
+- 정식 튜토리얼은 `Assets/Preferbs/Rooms/`의 `Room_Oblivion_A`, `Room_Oblivion_B`, `Room_Oblivion_C`, `Room_Oblivion_Final`을 쓴다. 기존 A·B·C·Final은 원형, `Room_OblivionV2`는 F7 전용이다. 환경 프리팹은 `Assets/Preferbs/Environment/OblivionV2/`, 모델·재질·베이크는 `Assets/Art/Models/Environment/OblivionV2/`에 둔다.
 - 레이어: Bullet, EnemyBullet
 
 ## 조작
@@ -125,21 +125,22 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ### 사용자 결정
 - 모델링은 원화의 분위기와 부위별 재질 특성을 살린다. 세부 규격은 제작자가 기존 게임에 맞춰 정한다.
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
-- 이번 Unity 적용은 별도 샘플 방에 한정한다. Room_A 원본을 보존하고 작업 데이터는 D드라이브에 둔다.
+- 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [망각의 심연 샘플 방 v2](Docs/Models/Environment/TutorialMap/Codex/README.md)를 Unity에 적용했다. 환경 프리팹 8종, 방 전체 70,122삼각형. Room_A와 일반 방 목록은 그대로다. 자체 바닥과 NavMesh를 사용하며 다른 방에서는 공용 바닥을 복원한다.
-- Unity 플레이 모드에서 실제 캐릭터로 다리 이동, 구르기·대시, 적 3종과 3웨이브 전투, 석함 파괴, E 보상 3택, 계단·출구와 다음 방 전투를 확인했다. 소환점 8곳 경로 연결, 바닥 누락 0/3,457. F8 보스 이동도 확인했다. [세부 검증](Docs/WORK_HISTORY.md)과 로컬 자료 `D:\AW_Temp\OblivionV2_20261217` 참고.
+- [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
+- SampleScene 플레이 모드에서 가상 키보드·강화 버튼 호출·테스트 무적·런타임 피해로 일반 4방부터 보스 처치까지 확인했다. 일반 출구 7개, 석함 파괴와 경로 갱신, 구르기·대시, F7 샘플과 F8 이동도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\TutorialRooms_20261217` 참고.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
 - 최종 방은 보스 사망 모션과 풀 반환 뒤에 클리어된다. SampleScene F8에서 처치 1011프레임 → Death 완료 1192프레임 → 풀 반환·클리어 1204프레임을 확인했다. 일시정지·재개, 일반 방 3웨이브·보상·출구, 클리어·사망 후 재시작도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossDeath_20261217_1422` 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
 ### 미정·제안·가설
-- 기둥 최종 채택본과 일반 방 목록 편입 여부는 미정이다. 베이크에 긴 그림자가 들어 있어 기둥·석문 배치를 크게 바꾸면 바닥도 다시 굽는다.
+- 기둥 최종 채택본은 미정이다. 정식 방도 F7의 기둥을 임시로 쓴다. 기둥이나 문 위치를 바꾸면 해당 방 판석에 구운 그늘과 빛을 다시 맞춘다. 바닥 생성용 코드는 검증 폴더의 `FloorBake.cs.txt`에 있다.
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
+- 플레이어가 보스 도약 착지점에 그대로 서면 바닥에 눌렸다 위로 튈 수 있다. `MatchedLanding.txt`의 Z -10.5m에서 원본·적용본 모두 캡슐이 약 1.33m 내려갔다가 복귀했다. 두 캡슐의 겹침을 우선 조사한다. 공격 예고·피해와 보스 사망 순서는 유지한다.
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/ROADMAP.md를 읽고 일반 방부터 튜토리얼 보스까지 직접 플레이로 상자 파괴 후 동선, 충격파 회피와 반격 시간을 확인해 줘. 밸런스 변경 없이 검증 결과를 기록해 줘.
+> AGENTS.md와 Docs/ROADMAP.md를 읽고, 튜토리얼 보스가 플레이어 바로 위에 착지할 때 발생하는 캡슐 겹침과 위로 튀는 현상을 원본·적용본에서 비교해 줘. 도약 타이밍과 피해 판정을 유지할 수 있는 조치부터 검토해 줘.
