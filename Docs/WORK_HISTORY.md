@@ -69,6 +69,34 @@
 - 주인공 [의상 3안과 쿼터뷰](ConceptArt/주인공/Player-Designs-v1.png), [롱코트 표정 시안](ConceptArt/주인공/Player-Expressions-v1.png) 제작. 검은 롱코트·붉은 재킷·잿빛 망토, 40대 초반 외모와 붉은 실팔찌는 후보. 다음은 사용자와 외형을 정한 뒤 모델링용 4면도 제작.
 
 ## 망각자
+
+### 근접 모션 v2 · 2026-12-17
+
+[Blender 소스](Models/Enemies/망각자/Enemy_Melee_Motion_v2.blend)의 `AW_Melee_Motion` 씬에서 `AW_Melee_Preview`를 재생한다. 60fps, 1~527프레임이며 대기 → 추격(145) → 공격(253, 타격 289) → 피격(337) → 재추격(371) → 사망(443) 순이다. 전환은 Blender 예시다. Unity에는 아직 v1이 연결되어 있다.
+
+| 클립 | Blender / Unity 프레임 | 길이 | 반복 | 동작 |
+| --- | --- | --- | --- | --- |
+| Idle | 1~145 / 0~144 | 2.4초 | 예 | 구부정한 몸을 한쪽에 기대고 숨을 고른다. 가면이 몸보다 먼저 돌아가고 양 주먹은 서로 다른 시점에 멎는다. |
+| Chase | 1~37 / 0~36 | 0.6초 | 예 | 3.5m/s에서 한 주기 2.1m. 뒤꿈치에서 발끝으로 지지점을 옮기고 골반과 반대로 어깨가 돌며 무거운 팔이 뒤따른다. |
+| Strike | 1~85 / 0~84 | 1.4초 | 아니요 | 골반을 뒤로 싣고(23) 가슴을 비틀어 왼주먹을 든다(29). 37에서 가장 멀리 뻗고 42에 몸이 가장 낮아진 뒤 반동을 흡수한다. |
+| Hit | 1~27 / 0~26 | 약 0.433초 | 아니요 | 가슴이 먼저 밀리고 가면과 팔, 천이 따라온다. 무릎으로 충격을 흡수한 뒤 몸을 한 번 앞으로 접고 돌아온다. |
+| Death | 1~85 / 0~84 | 1.4초 | 아니요 | 오른주먹(30), 오른무릎(31), 왼무릎(36), 왼주먹(39) 순서로 바닥을 받친다. 고개와 옷자락이 뒤늦게 가라앉는다. |
+
+- 인계 폴더는 `D:\AW_Temp\MeleeV2_20261217`이다. 독립 파일은 `fbx\Enemy_Melee.fbx`, 같은 45도 카메라로 촬영한 좌측 v1·우측 v2 비교 영상은 `Enemy_Melee_Compare_v2.mp4`, 단독 영상은 `Enemy_Melee_Preview_v2.mp4`다. 소스와 FBX는 각각 검증한 `trial7.blend`, `fbx_check\Enemy_Melee.fbx`와 동일하다.
+- 기존 FBX의 GUID와 .meta, M_Enemy_Melee, Generic·Bake Axis Conversion, 컨트롤러와 프리팹을 유지한다. 테이크 이름은 `AW_Melee_Rig|AW_Melee_<클립>`이며 Preview·QA·리프 본은 내보내지 않았다. 기본색과 노멀은 FBX에도 내장했다. Root 이동은 없고 이동 주체는 NavMeshAgent다. 가면과 의상, 돌주먹, 원본 메시 14,846정점·29,852삼각형, 31본(천 9개), 정점당 최대 4본을 유지했다.
+- Enemy_Melee 데이터와 프리팹, EnemyController·MeleeEnemyAttack·EnemyAnimator 기준으로 예고 0.6초 뒤 정면 OverlapBox 1회(길이 2m, 폭 1.6m), 회복 0.8초다. 타격은 Blender 37 / Unity 36에서 왼주먹 앞끝이 전방 1.942m에 이른다. AttackSpeed와 기존 코드 판정을 유지한다. 사망 즉시 충돌체·에이전트를 끄고 OnDied를 보낸 뒤 1.6초에 풀로 돌아가므로 마지막 자세가 약 0.2초 남는다. Unity에서 연속 공격, 이동 중 피격, 사망·풀 재사용을 확인할 것.
+- 첫 시안의 사망 시 옷자락이 최대 25.3cm 바닥 아래로 내려갔다. 손·무릎만 맞춘 상태에서 앞뒤 천과 띠의 스킨 최저점을 기준으로 두 마디씩 접도록 바꿨다. 팔에 걸리던 어깨 천도 들어 올리는 시점을 조정했다. 45도 영상과 527프레임 메시 재검사에서 바닥 아래 정점은 없고, Head 100% 고정 정점 313개(가면 포함)의 강체 대비 오차는 0.001mm 미만이었다. 천과 몸의 분리된 면을 대상으로 한 교차 검사에서 추격은 0, 공격 최대 5쌍, 사망 최대 2쌍이 왼쪽 빗장뼈 부근에 남았다. 실제 게임의 블렌딩과 압축 결과는 미검증이다.
+- 연속 두 프레임 모두 높이 12mm 이내인 발바닥 정점에 3.5m/s 전진을 적용해 수평 변위의 중앙값을 구했다. 이 값의 최댓값은 왼발 17.65→0.49mm, 오른발 6.29→1.55mm다. 추격 중 본의 최대 프레임 회전량은 33.62→14.12도다. 검증 폴더의 `logs` 아래 `fbx_validation.json`, `trial7_motion_metrics.json`, `trial7_all_contact.json`, `trial7_other_all.json`, `video_final.log`와 `play_*.json`을 참고한다.
+
+#### 직접 재생한 동작 참고 자료
+
+프레임 번호는 1부터 센다. 공개 영상은 로컬에서 정상 속도와 느린 속도로 재생해 연속 프레임을 대조했다. 원본 주소·해시는 검증 폴더의 `ref\refs.tsv`에 있다. Blender Studio의 Weight Shift와 Walking은 영상 재생을 확인하지 못해 아래 관찰에 포함하지 않았다.
+
+- [에든버러대 WeightGait 보행 표본](https://datashare.ed.ac.uk/bitstreams/063852eb-e042-4d55-83d9-fb667d95b327/download)에서 7fps 기준 1프레임에 앞발이 지지하고 뒤쪽 발끝이 남는다. 2~3에 다리가 지나고 4~5(0.43~0.57초)에 뒤꿈치로 받으며 6에 뒤쪽 발끝을 뗀다. 이 순서를 더 빠른 추격 보폭에 맞췄다.
+- [StrengthLog Ball Slams](https://www.strengthlog.com/ball-slams/)의 10fps 시범에서 9~11(0.8~1.0초)에 팔을 높이 들고 13~15에 골반·무릎·가슴이 먼저 내려온다. 16~17에 공이 닿고 18~21에 낮게 받아낸다. 준비와 회복의 무게 이동에 반영했다.
+- [Riot의 말파이트](https://www.leagueoflegends.com/en-us/champions/malphite/) 공식 30fps 영상 중 [E](https://lol.dyn.riotcdn.net/x/videos/champion-abilities/0054/ability_0054_E1.mp4)는 16~18에 들고 19~21에 낮아진 뒤 22(0.70초)에 원형 효과가 나타난다. 24~27의 반동과 32~36의 복귀가 구분된다. [W](https://lol.dyn.riotcdn.net/x/videos/champion-abilities/0054/ability_0054_W1.mp4)는 132~136에 팔을 벌려 준비하고 137~138(4.53~4.57초)에 빠르게 내린 뒤 142~146에 돌아온다. 큰 돌주먹이 쿼터뷰에서 읽히는 시점과 가속을 참고했다. 실제 피해 시점은 AbyssWalker 코드에 맞췄다.
+
+### 기존 v1 제작과 Unity 적용
 - 망각자 Unity 적용 완료. Motion_v1.blend → `Assets/Art/Models/Enemies/망각자/Enemy_Melee.fbx`(Generic, 클립 Idle·Chase·Strike·Hit·Death), M_Enemy_Melee(URP Lit, 금속·거칠기는 Mask.png로 변환), Enemy_Melee.controller(Locomotion 블렌드 Speed 0~3.5, Strike는 AttackSpeed 배속). Enemy_Melee 프리팹의 Model 자식(y -1, 180도 회전)에 EnemyAnimator. 기존 캡슐 렌더러는 끄고 판정 유지.
 - 타이밍: Strike 타격 0.6초 = windupTime, 나머지 0.8초 = recoverTime. 예고·회복 시간이 바뀌면 재생 속도가 자동으로 맞춰짐. 사망 시 콜라이더·에이전트 끄고 OnDied 즉시, 1.6초 뒤 풀 반환(EnemyAnimator의 Death Duration). 체력바는 사망 즉시 숨김. HitFlash는 텍스처 재질용 Emission Intensity 추가.
 - 플레이 모드 확인: 연속 공격 시 타격 프레임 0.59~0.60초, 이동 중 피격 모션, 사망 모션 후 풀 반환·재사용, 컴파일 에러 없음. 남은 것: 발 미끄러짐·천 관통 육안 확인, 이펙트는 미작업.
