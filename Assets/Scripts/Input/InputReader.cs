@@ -63,9 +63,17 @@ public class InputReader : MonoBehaviour
         _inputActions.Dispose();
     }
 
+    // 교체 첫발은 Update 전에 발사될 수 있다.
+    public static bool TryReadMousePosition(out Vector2 position)
+    {
+        Mouse mouse = Mouse.current;
+        position = mouse != null ? mouse.position.ReadValue() : default;
+        return mouse != null;
+    }
+
     private void Update()
     {
-        if (Mouse.current != null) MousePosition = Mouse.current.position.ReadValue();
+        if (TryReadMousePosition(out Vector2 position)) MousePosition = position;
         HandlePauseInput();
     }
 

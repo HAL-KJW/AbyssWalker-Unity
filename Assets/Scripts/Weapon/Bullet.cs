@@ -68,9 +68,10 @@ public class Bullet : MonoBehaviour
     {
         if (_isReleased) return; // 이미 풀에 반환된 총알은 무시
 
-        TryApplyDamage(other);
+        bool damageable = TryApplyDamage(other);
 
-        if(!_isPiercing)
+        // 관통탄도 벽과 기둥에서 멈춘다.
+        if (!_isPiercing || (!other.isTrigger && !damageable))
         {
             ReturnToPool();
         }
@@ -80,12 +81,13 @@ public class Bullet : MonoBehaviour
     /// 충돌한 Collider(또는 부모)에서 IDamageable을 찾아 데미지 적용
     /// 자식 Collider(AttackRange 등)에 충돌해도 부모의 Health에 데미지가 전달되도록 Parent까지 탐색
     /// </summary>
-    private void TryApplyDamage(Collider target)
+    private bool TryApplyDamage(Collider target)
     {
         IDamageable damageable = target.GetComponentInParent<IDamageable>();
-        if (damageable == null) return;
+        if (damageable == null) return false;
         
         damageable.TakeDamage(_damage, _isCritical);
+        return true;
     }
 
     /// <summary>

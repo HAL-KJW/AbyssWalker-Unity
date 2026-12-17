@@ -123,11 +123,13 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ## 진행 상황 / 다음 작업
 
 ### 사용자 결정
+- 원거리 탄은 매 발 총구에서 커서에 직접 노출된 적 표면을 향한다. 적이 없거나 가려지면 총구 높이 평면을 쓴다. 근처 적 보정·유도·히트스캔·조준 UI는 제외하고 몸 회전과 단검 범위는 유지한다.
 - 모델링은 원화의 분위기와 부위별 재질 특성을 살린다. 세부 규격은 제작자가 기존 게임에 맞춰 정한다.
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
+- `PlayerRotator`의 `IRangedAim`으로 몸 회전과 발사 방향을 분리했다. 정식 방에서 가상 입력으로 2~5m 정지 적 네 방향 첫발 명중이 1/4 → 4/4로 바뀌었다. 관통탄도 기둥에서 멈춘다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Aim_20261217_154350` 참고.
 - [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
 - SampleScene 플레이 모드에서 가상 키보드·강화 버튼 호출·테스트 무적·런타임 피해로 일반 4방부터 보스 처치까지 확인했다. 일반 출구 7개, 석함 파괴와 경로 갱신, 구르기·대시, F7 샘플과 F8 이동도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\TutorialRooms_20261217` 참고.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
@@ -140,6 +142,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 ### 알려진 문제·미검증
 - 플레이어가 보스 도약 착지점에 그대로 서면 바닥에 눌렸다 위로 튈 수 있다. `MatchedLanding.txt`의 Z -10.5m에서 원본·적용본 모두 캡슐이 약 1.33m 내려갔다가 복귀했다. 두 캡슐의 겹침을 우선 조사한다. 공격 예고·피해와 보스 사망 순서는 유지한다.
+- 이동하는 적을 상대로 직접 플레이하며 빠른 방향 전환과 근접 사격 감각을 확인한다. 근접 안전 거리는 PlayerRotator의 Min Aim Distance에서 조절한다.
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구

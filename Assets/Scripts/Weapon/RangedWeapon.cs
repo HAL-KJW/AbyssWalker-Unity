@@ -2,6 +2,11 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+public interface IRangedAim
+{
+    Quaternion GetShotRotation(Transform muzzle);
+}
+
 /// <summary>
 /// 원거리 무기 (권총, 라이플, 샷건, 스나이퍼)
 /// 탄창·장전, 다발(부채꼴) 발사
@@ -10,6 +15,7 @@ public class RangedWeapon : Weapon
 {
     [SerializeField] private Transform firePoint; // 총알이 나가는 위치
 
+    private IRangedAim _aim;
     private RangedWeaponRuntimeData _rangedStats;
     private float _reloadEndTime;
 
@@ -23,6 +29,7 @@ public class RangedWeapon : Weapon
     public override void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
     {
         base.Initialize(stats, owner, playerStats);
+        _aim = owner != null ? owner.GetComponent<IRangedAim>() : null;
         _rangedStats = (RangedWeaponRuntimeData)stats;
         _rangedStats.OnStatsChanged += NotifyAmmo; // 탄창 강화 시 UI 갱신
         Refill();
@@ -99,13 +106,13 @@ public class RangedWeapon : Weapon
     }
 
     /// <summary>
-    /// 발사 수에 맞춰 정면 기준 부채꼴로 발사
+    /// 이번 조준 방향을 중심으로 부채꼴 발사
     /// </summary>
     private void FirePattern(float damageMultiplier)
     {
         OnFired?.Invoke();
         int count = _rangedStats.BulletCount;
-        Quaternion baseRotation = firePoint.rotation;
+        Quaternion baseRotation = _aim?.GetShotRotation(firePoint) ?? firePoint.rotation;
 
         if (count <= 1)
         {
