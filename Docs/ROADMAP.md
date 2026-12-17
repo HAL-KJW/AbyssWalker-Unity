@@ -46,7 +46,8 @@
 - [x] 비교용 튜토리얼 보스 [Claude 버전 리깅·모션·영상](Models/Enemies/튜토리얼보스/Claude/README.md) 제작
 - [x] 튜토리얼 보스 Unity 적용(Claude 버전)과 패턴별 타격 시점·재조준·충돌 중단 확인
 - [x] 보스 [등 계단 돌 받침](Models/Enemies/튜토리얼보스/ArchSupport/README.md) Blender 사본과 60fps FBX 후보 제작, 포효·낙하 표본 확인
-- [ ] 보스 받침 FBX Unity 적용 후 재질·클립과 F8 포효·낙하·방 완료 확인
+- [x] 보스 받침 FBX Unity 적용과 기존 재질·클립 유지, F8 포효·계단 낙하·방 완료 확인
+- [x] 보스 등 중앙 검보라 잔불과 첫 포효 분출, 다음 공격 예고·사망·풀 재사용 확인
 - [x] 최종 보스 사망 모션과 풀 반환 뒤 클리어 화면 표시. F8 처치·일시정지·재개·재시작과 일반 방 진행 확인
 - [ ] 사수형·돌격형 직접 조작 체감 확인과 전용 이펙트
 - [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작
