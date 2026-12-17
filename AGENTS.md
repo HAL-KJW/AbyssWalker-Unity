@@ -129,7 +129,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [망각자 모션 v2](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v2.blend) 5종을 Blender에서 검증했다. Unity는 아직 v1이다. [프레임·검증 기록](Docs/WORK_HISTORY.md#망각자)과 `D:\AW_Temp\MeleeV2_20261217\fbx\Enemy_Melee.fbx` 참고.
+- [망각자 모션 v2](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v2.blend) 5종을 기존 Unity FBX에 적용했다. SampleScene 자동 검증에서 추격·피격, 예고 뒤 0.614초에 피해, 0.814초 회복, 사망 1.618초 후 풀 반환·재사용을 확인했다. 왼쪽 어깨 안쪽의 작은 천 겹침은 튜토리얼 테스트 범위에서 허용한다. [검증 기록](Docs/WORK_HISTORY.md#망각자) 참고.
 - `PlayerRotator`의 `IRangedAim`으로 몸 회전과 발사 방향을 분리했다. 정식 방에서 가상 입력으로 2~5m 정지 적 네 방향 첫발 명중이 1/4 → 4/4로 바뀌었다. 관통탄도 기둥에서 멈춘다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Aim_20261217_154350` 참고.
 - [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
 - SampleScene 플레이 모드에서 가상 키보드·강화 버튼 호출·테스트 무적·런타임 피해로 일반 4방부터 보스 처치까지 확인했다. 일반 출구 7개, 석함 파괴와 경로 갱신, 구르기·대시, F7 샘플과 F8 이동도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\TutorialRooms_20261217` 참고.
@@ -147,4 +147,4 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/ROADMAP.md, Docs/WORK_HISTORY.md의 망각자 항목을 읽고 근접형 망각자 v2만 Unity에 연결해 줘. 기존 GUID와 판정 코드를 유지하고 추격 접지, 공격 예고 0.6초와 회복 0.8초, 피격과 사망 후 1.6초 풀 반환·재사용을 확인해 줘.
+> AGENTS.md와 Docs/ROADMAP.md를 읽고 정식 튜토리얼을 직접 플레이할 때 망각자 v2의 추격과 공격 예고가 잘 읽히는지 확인해 줘. 판정이나 배치에 영향 없는 작은 천 겹침은 그대로 둬.
