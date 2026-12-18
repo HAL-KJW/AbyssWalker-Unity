@@ -28,9 +28,9 @@ $out = 'D:/AW_Temp/BossArch_20261218'
 - `qa.log`와 `fbxqa.log` 기준 뼈 41개, 원래 정점 위치·가중치·면 인덱스·노멀·UV 유지. FBX 내부 ID와 기록 순서가 달라 클립·뼈·속성·축으로 대조했다. 60fps 32개 클립의 12,096개 곡선과 키 시간·값이 같다. 원본의 2K 이미지 3개는 편집본에 내장했다.
 - Unity에 위 후보를 그대로 적용했다. FBX의 텍스처 절대 경로는 임시 폴더를 가리키므로 재적용 때도 기존 `.meta`(GUID `236861b8cceee084ea62015aedf6f548`, materialImportMode 0)와 외부 재질·텍스처를 유지한다. Unity의 41본·32클립 및 F8 검증은 [작업 이력](../../../../WORK_HISTORY.md)을 참고한다.
 
-## 잔불 위치 참고
+## 돌 틈의 기운 위치 참고
 
-아래 값은 Blender 휴식 자세에서 구한 후보 위치(m)다. Unity에서는 프리팹의 `Chest/BackEmbers`를 쓴다. 계단이 떨어질 때 함께 움직이지 않도록 Chest에 붙였다. Blender 로컬 좌표를 그대로 복사하지 말고 포효 중 등을 펼 때의 위치를 확인한다.
+아래 표는 Blender 휴식 자세에서 구한 접점 후보(m)다. Unity는 보스 프리팹 루트의 `TutorialBossEmbers`에서 뼈별 로컬 위치를 쓴다. Body는 몸 안쪽, Arch는 분노 때 벌어진 등과 계단 안쪽, Vents는 틈 위로 올라오는 기운이다. Chest와 양쪽 Stair의 위치는 포효와 휩쓸기 예고에서 함께 확인한다. Blender 좌표를 그대로 복사하지 않는다.
 
 | 정면 기준 | Blender 모델 XYZ | Blender Chest 로컬 XYZ |
 |---|---|---|
