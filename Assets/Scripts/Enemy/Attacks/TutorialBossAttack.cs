@@ -43,6 +43,8 @@ public class TutorialBossAttack : EnemyAttackBase
     [SerializeField] private float landingSearch = 2f;
 
     private NavMeshAgent _agent;
+    private Collider _body;
+    private LayerMask? _groundExclusions;
     private EnemyHealth _health;
     private Transform _target;
     private Pattern _pattern;
@@ -65,6 +67,7 @@ public class TutorialBossAttack : EnemyAttackBase
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
+        _body = GetComponent<Collider>();
         _health = GetComponent<EnemyHealth>();
     }
 
@@ -140,7 +143,13 @@ public class TutorialBossAttack : EnemyAttackBase
         if (_pattern == Pattern.Enrage) return;
         if (_pattern == Pattern.Charge || _pattern == Pattern.Leap)
         {
-            if (_pattern == Pattern.Leap) _agent.updatePosition = false;
+            if (_pattern == Pattern.Leap)
+            {
+                _agent.updatePosition = false;
+                // 하강 중 플레이어와 손에 든 무기를 함께 누르지 않게 한다.
+                _groundExclusions = _body.excludeLayers;
+                _body.excludeLayers |= targetMask;
+            }
             Raise(_pattern == Pattern.Charge ? Motion.ChargeRun : Motion.LeapAir,
                 _pattern == Pattern.Charge ? 0f : leapTime);
             _step = Step.Moving;
@@ -239,10 +248,35 @@ public class TutorialBossAttack : EnemyAttackBase
             Raise(Motion.LeapLandShock, 0f);
             shockwave.Launch(_target, shockwaveRadius, _agent.radius, Damage);
             _step = Step.Expanding;
-            return;
         }
-        Raise(Motion.LeapLand, impactTime);
-        _step = Step.Impact;
+        else
+        {
+            Raise(Motion.LeapLand, impactTime);
+            _step = Step.Impact;
+        }
+        ResolveLandingContact();
+    }
+
+    private void ResolveLandingContact()
+    {
+        // 두 캡슐의 축이 일치하면 위로 튈 수 있어 수평 분리 방향만 잡아 준다.
+        if (_target.TryGetComponent(out Rigidbody player))
+        {
+            float offset = _body.contactOffset;
+            Vector3 delta = player.position - transform.position;
+            delta.y = 0f;
+            if (delta.sqrMagnitude < offset * offset)
+                player.position += Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized * offset - delta;
+        }
+
+        RestoreBodyCollision();
+    }
+
+    private void RestoreBodyCollision()
+    {
+        if (!_groundExclusions.HasValue) return;
+        _body.excludeLayers = _groundExclusions.Value;
+        _groundExclusions = null;
     }
 
     private void StrikeBox(Vector3 origin, float length, float width)
@@ -278,8 +312,11 @@ public class TutorialBossAttack : EnemyAttackBase
     // 풀에서 다시 꺼내면 1페이즈부터
     private void OnEnable() => _enhanced = false;
 
+    private void OnDisable() => RestoreBodyCollision();
+
     public override void Cancel()
     {
+        RestoreBodyCollision();
         base.Cancel();
         shockwave.Hide();
         _agent.updatePosition = true;
