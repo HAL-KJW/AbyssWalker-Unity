@@ -2,6 +2,22 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 주인공 피격 모션
+
+2026-12-23 · Blender 제작과 인계까지 진행했다. [v2 원본](Models/Player/Player_Motion_v2.blend)과 Unity의 기존 25클립은 그대로 뒀다.
+
+- [Blender](Models/Player/Player_Hit_v1.blend)를 열고 타임라인을 재생한다. 60fps에서 일반은 20~29, 강한 피격은 76~91프레임이다. [45도 영상](Models/Player/Player_Hit_45_v1.mp4)은 0초 앞, 3.83초 뒤, 7.67초부터 전진 권총·왼쪽 이동 단검이다. 구간마다 정상 속도와 0.25배속으로 확인했다.
+- 튜토리얼의 아버지는 충격에도 총을 놓지 않고 시선을 유지한다. 피격 전에 먼저 움츠리지 않는다. 왼쪽 어깨와 가슴이 먼저 밀리고 턱을 당긴 뒤 머리·손목이 늦게 안정된다. 일반은 어깨가 2프레임 뒤 4.2cm, 강한 피격은 4프레임 뒤 8.0cm 뒤로 밀린다. 코트 자락은 기존 이동을 따른다.
+- [복싱 영상](https://mixkit.co/free-stock-video/boxers-during-an-amateur-fight-40954/)의 23.98fps 영상에서 44~46프레임에 글러브가 가드에 닿고 48~49에 어깨가 뒤로 밀린 뒤 52 부근부터 가드를 다시 편다. 촬영 배속은 알 수 없어 동작 순서만 참고했다. [철권 8 근거리 타격](https://wavu.wiki/w/images/0/01/T8-p2-steve-df%2B1.mp4)은 60fps에서 91~92 접촉, 94~99 상체 수축, 110~115 복귀다. [권총 타격](https://wavu.wiki/w/images/3/33/T8-p2-victor-2%2C2%2C2.mp4)은 118~119 피격, 122~129 젖힘, 134~143 몸을 다시 접는다. 프레임은 0부터 센다. 발이 밀리거나 오래 멈추는 부분은 제외했다. PlayerMotion 권총 피격 예시는 접속되지 않아 쓰지 않았다.
+- 첫 시안은 정지 조준에 맞춰 팔꿈치를 크게 꺾어 발사와 겹치면 오른손 기준 왼손 위치가 최대 29.7mm 달라졌다. 조준·발사·장전 자세에서 양팔 회전을 함께 보정했다. 최종 FBX의 정수·중간 프레임을 기존 조준 121개·발사 16개 자세와 합성했을 때 일반은 각각 최대 0.23·0.65mm, 강한 피격은 0.40·1.23mm 이내다. 장전 40프레임은 17.9→4.4mm, 손을 떼는 구간까지 포함한 장전 전체 최대는 16.1mm다.
+- 저장본을 다시 열어 FBX와 전 프레임을 대조했다. 70본 계층·축·단위는 기존 Player.fbx와 같고 로컬 회전 오차는 0.0001° 미만이다. Player_Rig·Root·Hips는 변화가 없다. 달리기 합성에서 발과 코트 본은 기존 이동과 같고 상체는 피격 뒤 기존 자세로 돌아왔다. 달리는 뒷모습에서는 일반 피격이 작게 보인다. 별도 사격·장전 영상과 수치는 `D:\AW_Temp\PlayerHit_20261223`의 `FireReload.mp4`, `metrics.log`, `reopened.log`에 있다.
+
+### Unity 연결 권장안
+
+- [애니메이션 전용 FBX](Models/Player/Player_Hit_v1.fbx)만 별도 에셋으로 가져온다. Generic, 기존 Player와 같은 Bake Axis Conversion, Scale 1을 사용한다. 단일 루트가 생략되지 않도록 [Preserve Hierarchy](https://docs.unity3d.com/6000.0/Documentation/Manual/FBXImporter-Model.html)를 켜고 `Player_Rig/Root/Hips/Spine` 경로가 기존 마스크와 일치하는지 확인한다.
+- `Player_Rig|Hit_Light` 0~9(0.15초), `Player_Rig|Hit_Heavy` 0~15(0.25초). Loop Time을 끄고 각 클립의 [Additive Reference Pose](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ModelImporterClipAnimation-additiveReferencePoseFrame.html)를 0프레임으로 둔다. 첫 자세는 기존 Pistol_Aim 첫 프레임이다. Override로 재생하면 단검과 장전 자세가 권총 조준으로 바뀐다.
+- `Upper` 다음, `Dodge` 앞에 `Player_Upper.mask`를 쓰는 Additive 레이어를 둔다. 실제 피해 때 첫 프레임부터 한 번 재생하고 끝에서 빈 상태로 복귀한다. `PlayerHealth.OnDamaged`에는 강도가 없고 사망 이벤트보다 먼저 호출된다. 강도 구분과 둔화 조건은 사용자와 정한 뒤 연결한다. Unity에서 압축 후 짧은 반동, 연속 피격, 조준·장전·단검 공격과 회피·사망 전환을 확인해야 한다.
+
 ## 보스 도약 직격 시 수직 튐 수정 · 2026-12-23
 
 - `D:\AW_Temp\BossLanding_20261223`의 `Before.txt`·`Probe.txt`·`Separation.txt`·`After.txt`와 재검증용 `LandingCheck.cs.txt` 참고. SampleScene에서 가상 F8로 정식 방 진입 후 비교 회차는 같은 플레이 세션에서 방을 다시 불렀다. 게임 시간 1/60초, 물리 간격 0.02초. 기존 `MatchedLanding.txt`처럼 Z -15.7m에서 돌진 시작 때 -10.5m로 이동하고 방 시작 4.15초 뒤 보스에게 480 피해를 줬다. 착지 때 플레이어 테스트 무적은 쓰지 않았다.
