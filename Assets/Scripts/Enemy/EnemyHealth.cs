@@ -38,7 +38,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDamageNotifier
         OnHealthChanged?.Invoke(CurrentHealth, _maxHealth);
     }
 
-    public void TakeDamage(int damage, bool isCritical = false)
+    public void TakeDamage(int damage, bool isCritical = false, HitStrength strength = HitStrength.Light)
     {
         if (_isDead) return;
 

@@ -25,7 +25,7 @@
 - [x] 주인공 8방향 걷기·달리기 자세 보정 및 45도 쿼터뷰 비교 후 v2 확정
 - [x] 주인공 모션 v2 Unity 적용(코트 18본·손가락 30본 Blender와 수치 일치 확인)
 - [x] 주인공 기존 리그에 [일반·강한 피격](Models/Player/Player_Hit_v1.blend) 제작, [45도 영상](Models/Player/Player_Hit_45_v1.mp4) 확인 및 [별도 FBX](Models/Player/Player_Hit_v1.fbx) 내보내기
-- [ ] 주인공 피격 강도 구분·둔화 조건 확정 후 Unity 연결, 이동·무기 동작과 회피·사망 전환 확인
+- [x] [피격 2종](../Assets/Art/Models/Player/Player_Hit_v1.fbx) Unity 연결. 공격별 강도와 강한 피격의 걷기·달리기 둔화, 이동 중 무기 동작·회피·사망·재시작과 F8 도약/충격파 확인
 - [ ] 주인공 Unity 연동 후 이동 중 상하체 혼합, 손 자세·코트 관통·발 미끄러짐 확인
 - [x] 근접형 망각자 모델링용 삼면도 초안 제작
 - [x] 망각자 Blender 모델과 재질 초안 제작 및 쿼터뷰 확인

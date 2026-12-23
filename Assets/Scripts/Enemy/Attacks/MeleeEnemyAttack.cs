@@ -9,6 +9,7 @@ public class MeleeEnemyAttack : EnemyAttackBase
     [SerializeField] private float hitLength = 2f;
     [Tooltip("타격 폭")]
     [SerializeField] private float hitWidth = 1.6f;
+    [SerializeField] private HitStrength hitStrength = HitStrength.Light;
 
     private static readonly Collider[] HitBuffer = new Collider[4];
     private readonly ObstacleHits _obstacles = new();
@@ -26,7 +27,7 @@ public class MeleeEnemyAttack : EnemyAttackBase
         int count = Physics.OverlapBoxNonAlloc(center, halfExtents, HitBuffer, transform.rotation, targetMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)
         {
-            HitBuffer[i].GetComponentInParent<IDamageable>()?.TakeDamage(Damage);
+            HitBuffer[i].GetComponentInParent<IDamageable>()?.TakeDamage(Damage, strength: hitStrength);
         }
     }
 }

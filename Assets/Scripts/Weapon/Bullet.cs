@@ -10,6 +10,7 @@ public class Bullet : MonoBehaviour
     private TrailRenderer _trail; // 없어도 동작 (선택)
     private Gradient _defaultTrail;
     private int _damage;
+    private HitStrength _hitStrength;
     private bool _isCritical;
     private float _speed;
     private bool _isPiercing; // 관통 여부
@@ -34,9 +35,11 @@ public class Bullet : MonoBehaviour
     /// <summary>
     /// 무기에서 생성 시 호출하여 스탯 설정
     /// </summary>
-    public void Initialize(int damage, float speed, float lifeTime, bool isCritical = false, Gradient trailColor = null)
+    public void Initialize(int damage, float speed, float lifeTime, bool isCritical = false,
+        Gradient trailColor = null, HitStrength strength = HitStrength.Light)
     {
         _damage = damage;
+        _hitStrength = strength;
         _isCritical = isCritical;
         _speed = speed;
         _isPiercing = false; 
@@ -102,7 +105,7 @@ public class Bullet : MonoBehaviour
         IDamageable damageable = target.GetComponentInParent<IDamageable>();
         if (damageable == null) return false;
         
-        damageable.TakeDamage(_damage, _isCritical);
+        damageable.TakeDamage(_damage, _isCritical, _hitStrength);
         return true;
     }
 

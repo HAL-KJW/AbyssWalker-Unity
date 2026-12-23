@@ -6,6 +6,7 @@ public class ExpandingShockwave : MonoBehaviour
 {
     [SerializeField, Min(0.1f)] private float speed = 8f;
     [SerializeField, Min(0.01f)] private float width = 0.32f;
+    [SerializeField] private HitStrength hitStrength = HitStrength.Light;
 
     private static readonly int RadiusId = Shader.PropertyToID("_Radius");
     private static readonly int WidthId = Shader.PropertyToID("_Width");
@@ -65,7 +66,7 @@ public class ExpandingShockwave : MonoBehaviour
             if (Mathf.Min(gap, _previousGap) <= reach && Mathf.Max(gap, _previousGap) >= -width - reach)
             {
                 _resolved = true;
-                _receiver.TakeDamage(damage);
+                _receiver.TakeDamage(damage, strength: hitStrength);
             }
             _previousGap = gap;
         }

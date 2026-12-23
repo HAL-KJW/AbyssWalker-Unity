@@ -2,6 +2,7 @@ using UnityEngine;
 
 // 물리와 전투 결과를 시각 모델에만 전달한다.
 [RequireComponent(typeof(WeaponSystem), typeof(PlayerDodge), typeof(PlayerSprint))]
+[RequireComponent(typeof(PlayerHealth), typeof(PlayerMover))]
 public sealed class PlayerCombatAnimator : MonoBehaviour
 {
     [SerializeField] private Animator animator;
@@ -12,6 +13,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
 
     private static readonly int MoveX = Animator.StringToHash("MoveX");
     private static readonly int MoveZ = Animator.StringToHash("MoveZ");
+    private static readonly int MoveRate = Animator.StringToHash("MoveRate");
     private static readonly int ActionRate = Animator.StringToHash("ActionRate");
     private static readonly int DodgeRate = Animator.StringToHash("DodgeRate");
     private static readonly int Aim = Animator.StringToHash("Upper.Pistol_Aim");
@@ -19,23 +21,31 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private static readonly int Fire = Animator.StringToHash("Upper.Pistol_Fire");
     private static readonly int Swing = Animator.StringToHash("Upper.Dagger_Attack");
     private static readonly int Reload = Animator.StringToHash("Upper.Pistol_Reload");
+    private static readonly int LightHit = Animator.StringToHash("Hit.Hit_Light");
+    private static readonly int HeavyHit = Animator.StringToHash("Hit.Hit_Heavy");
+    private static readonly int NoHit = Animator.StringToHash("Hit.Empty");
     private static readonly int Roll = Animator.StringToHash("Dodge.Pistol_Roll");
     private static readonly int Dash = Animator.StringToHash("Dodge.Dagger_Dash");
 
     private WeaponSystem _weapons;
     private PlayerDodge _dodge;
     private PlayerSprint _sprint;
+    private PlayerHealth _health;
+    private PlayerMover _mover;
     private int _lastFireFrame = -1;
     private Rigidbody _body;
-    private int _upperLayer, _dodgeLayer;
+    private int _upperLayer, _hitLayer, _dodgeLayer;
 
     private void Awake()
     {
         _weapons = GetComponent<WeaponSystem>();
         _dodge = GetComponent<PlayerDodge>();
         _sprint = GetComponent<PlayerSprint>();
+        _health = GetComponent<PlayerHealth>();
+        _mover = GetComponent<PlayerMover>();
         _body = GetComponent<Rigidbody>();
         _upperLayer = animator.GetLayerIndex("Upper");
+        _hitLayer = animator.GetLayerIndex("Hit");
         _dodgeLayer = animator.GetLayerIndex("Dodge");
     }
 
@@ -45,6 +55,8 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _weapons.Ranged.OnFired += OnFire;
         _weapons.Ranged.OnReloadStateChanged += OnReload;
         _weapons.Melee.OnSwing += OnSwing;
+        _health.OnSurvivedHit += OnHit;
+        _health.OnDeath += ClearHit;
         _dodge.OnDodgeStarted += BeginDodge;
         _dodge.OnDodgeEnded += EndDodge;
         if (_weapons.CurrentWeapon != null) Equip(_weapons.CurrentWeapon);
@@ -56,6 +68,8 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _weapons.Ranged.OnFired -= OnFire;
         _weapons.Ranged.OnReloadStateChanged -= OnReload;
         _weapons.Melee.OnSwing -= OnSwing;
+        _health.OnSurvivedHit -= OnHit;
+        _health.OnDeath -= ClearHit;
         _dodge.OnDodgeStarted -= BeginDodge;
         _dodge.OnDodgeEnded -= EndDodge;
     }
@@ -66,8 +80,10 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         Vector3 local = transform.InverseTransformDirection(_body.linearVelocity);
         local.y = 0;
         // 트리 반경 1은 걷기, 2는 달리기
-        Vector3 input = local.sqrMagnitude > movementThreshold * movementThreshold
+        bool moving = local.sqrMagnitude > movementThreshold * movementThreshold;
+        Vector3 input = moving
             ? local.normalized * (_sprint.IsSprinting ? 2f : 1f) : Vector3.zero;
+        animator.SetFloat(MoveRate, moving ? _mover.HitSpeedMultiplier : 1f);
         animator.SetFloat(MoveX, input.x, directionDamping, Time.deltaTime);
         animator.SetFloat(MoveZ, input.z, directionDamping, Time.deltaTime);
     }
@@ -101,6 +117,13 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         if (active) animator.SetFloat(ActionRate, 1f / Mathf.Max(Mathf.Epsilon, _weapons.Ranged.RangedStats.ReloadTime));
         animator.Play(active ? Reload : Aim, _upperLayer, 0f);
     }
+
+    private void OnHit(HitStrength strength)
+    {
+        animator.Play(strength == HitStrength.Heavy ? HeavyHit : LightHit, _hitLayer, 0f);
+    }
+
+    private void ClearHit() => animator.Play(NoHit, _hitLayer, 0f);
 
     private void BeginDodge(DodgeData data)
     {

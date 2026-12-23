@@ -41,6 +41,11 @@ public class TutorialBossAttack : EnemyAttackBase
     [SerializeField, Min(0.1f)] private float shockwaveRadius = 9f;
     [SerializeField] private ExpandingShockwave shockwave;
     [SerializeField] private float landingSearch = 2f;
+    [Header("피격 강도 (충격파는 ExpandingShockwave에서 설정)")]
+    [SerializeField] private HitStrength slamHit = HitStrength.Light;
+    [SerializeField] private HitStrength sweepHit = HitStrength.Light;
+    [SerializeField] private HitStrength chargeHit = HitStrength.Heavy;
+    [SerializeField] private HitStrength landingHit = HitStrength.Heavy;
 
     private NavMeshAgent _agent;
     private Collider _body;
@@ -159,12 +164,12 @@ public class TutorialBossAttack : EnemyAttackBase
         if (_pattern == Pattern.Slam)
         {
             Raise(_strike == 3 ? Motion.SlamHeavyStrike : Motion.SlamStrike, impactTime);
-            StrikeBox(_start, TelegraphLength, TelegraphWidth);
+            StrikeBox(_start, TelegraphLength, TelegraphWidth, slamHit);
         }
         else
         {
             Raise(_strike == 1 ? Motion.SweepSpin : Motion.SweepReverseSpin, impactTime);
-            StrikeCircle(sweepRadius);
+            StrikeCircle(sweepRadius, sweepHit);
         }
         _step = Step.Impact;
     }
@@ -219,7 +224,7 @@ public class TutorialBossAttack : EnemyAttackBase
         _obstacles.Box(_start + transform.forward * (_travelled + step * 0.5f),
             new Vector3(chargeWidth * 0.5f, _agent.height * 0.5f, _agent.radius + step * 0.5f),
             transform.rotation, Damage);
-        if (!_hit && step > 0f) StrikeBox(_start + transform.forward * _travelled, step, chargeWidth);
+        if (!_hit && step > 0f) StrikeBox(_start + transform.forward * _travelled, step, chargeWidth, chargeHit);
         _travelled += step;
         _agent.Move(transform.forward * step);
         if (_travelled < _distance) return;
@@ -241,7 +246,7 @@ public class TutorialBossAttack : EnemyAttackBase
         _agent.Warp(_landing);
         _agent.updatePosition = true;
         circle.Hide();
-        StrikeCircle(landingRadius);
+        StrikeCircle(landingRadius, landingHit);
         _timer = 0;
         if (_enhanced)
         {
@@ -279,30 +284,30 @@ public class TutorialBossAttack : EnemyAttackBase
         _groundExclusions = null;
     }
 
-    private void StrikeBox(Vector3 origin, float length, float width)
+    private void StrikeBox(Vector3 origin, float length, float width, HitStrength strength)
     {
         Vector3 center = origin + transform.forward * (length * 0.5f);
         Vector3 size = new Vector3(width, _agent.height, length);
         if (_pattern == Pattern.Slam) _obstacles.Box(center, size * 0.5f, transform.rotation, Damage);
         DealDamage(Physics.OverlapBoxNonAlloc(center, size * 0.5f, _hits, transform.rotation,
-            targetMask, QueryTriggerInteraction.Ignore));
+            targetMask, QueryTriggerInteraction.Ignore), strength);
     }
 
-    private void StrikeCircle(float radius)
+    private void StrikeCircle(float radius, HitStrength strength)
     {
         _obstacles.Circle(transform.position, radius, Damage);
         DealDamage(Physics.OverlapSphereNonAlloc(transform.position, radius, _hits,
-            targetMask, QueryTriggerInteraction.Ignore));
+            targetMask, QueryTriggerInteraction.Ignore), strength);
     }
 
-    private void DealDamage(int count)
+    private void DealDamage(int count, HitStrength strength)
     {
         for (int i = 0; i < count; i++)
         {
             var player = _hits[i].GetComponentInParent<IDamageable>();
             if (player == null) continue;
             _hit = true;
-            player.TakeDamage(Damage);
+            player.TakeDamage(Damage, strength: strength);
             return;
         }
     }

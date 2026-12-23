@@ -8,6 +8,7 @@ public class RangedEnemyAttack : EnemyAttackBase
     [SerializeField] private Transform firePoint;
     [SerializeField] private float bulletSpeed = 12f;
     [SerializeField] private float bulletLifetime = 3f;
+    [SerializeField] private HitStrength hitStrength = HitStrength.Light;
     [Tooltip("한 번에 쏘는 탄 수")]
     [SerializeField, Min(1)] private int bulletCount = 1;
     [Tooltip("여러 발일 때 퍼지는 각도")]
@@ -33,7 +34,7 @@ public class RangedEnemyAttack : EnemyAttackBase
         {
             Bullet bullet = pool.Get();
             bullet.transform.SetPositionAndRotation(origin.position, transform.rotation * Quaternion.Euler(0f, start + step * i, 0f));
-            bullet.Initialize(Damage, bulletSpeed, bulletLifetime);
+            bullet.Initialize(Damage, bulletSpeed, bulletLifetime, strength: hitStrength);
         }
     }
 }

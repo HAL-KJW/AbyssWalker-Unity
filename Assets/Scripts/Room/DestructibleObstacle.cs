@@ -18,7 +18,7 @@ public class DestructibleObstacle : MonoBehaviour, IDamageable, IDamageNotifier
 
     private void OnEnable() => _health = maxHealth;
 
-    public void TakeDamage(int damage, bool isCritical = false)
+    public void TakeDamage(int damage, bool isCritical = false, HitStrength strength = HitStrength.Light)
     {
         if (_health <= 0) return;
         _health -= damage;

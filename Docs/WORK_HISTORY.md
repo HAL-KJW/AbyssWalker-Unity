@@ -2,6 +2,25 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 주인공 피격 Unity 적용
+
+2026-12-24 · [피격 설정](GAME_DESIGN.md#플레이어-피격)과 [Unity용 FBX](../Assets/Art/Models/Player/Player_Hit_v1.fbx)를 적용했다. 이전 Blender 인계안의 강도·둔화 미정 사항은 아래 기준으로 확정했다.
+
+- `IDamageable.TakeDamage`에 선택 인자 `HitStrength`를 추가했다. 일반 적의 공격 컴포넌트에서 Hit Strength를 설정한다. 근접·사수는 Light, 돌격형은 Heavy다. 사수 탄환은 풀에서 꺼낼 때 강도를 새로 받는다.
+- `TutorialBossAttack`의 Slam Hit·Sweep Hit는 Light, Charge Hit·Landing Hit는 Heavy다. `ExpandingShockwave`의 Hit Strength는 Light다. 공격 범위, 피해량, 도약 시 몸 충돌 처리는 그대로다.
+- 실제 피해를 받고 살아남으면 `PlayerHealth.OnSurvivedHit`로 강도를 전달한다. `PlayerMover`의 Heavy Hit Slow Duration(0.25초), Heavy Hit Slow Ratio(0.3)로 걷기·달리기만 조절한다. 스탯 원본을 바꾸지 않는다. 무적은 기존 `PlayerHealth`의 Hit Invincible Time(0.5초)을 쓴다.
+- Generic의 Upper와 Dodge 사이에 `Player_Upper` 마스크를 쓰는 Additive Hit 레이어를 넣었다. 첫 프레임 기준, 60fps, 압축·반복 끔. 피격 뒤 Empty로 돌아온다. 하체 Move 상태에만 MoveRate를 곱해 둔화 중에도 상체와 회피의 재생 속도를 유지한다.
+
+### SampleScene 검증
+
+자료는 `D:\AW_Temp\PlayerHitUnity_20261223`에 있다. `AWPlayerHitCheck.cs`와 메타는 검증 후 프로젝트 밖으로 옮겼다. 최종 컴파일 후 콘솔 오류·경고 0건, 씬 저장 변경 없음.
+
+- `final.log` 138개 확인 통과. F8 정식 방에서 기존 전투를 정리한 뒤 가상 키보드·마우스와 테스트 피해로 진행했다. `final.tsv`와 `Player_Hit_Unity.mp4`에서 0초 이동, 4.6초 공격·장전, 9.2초 조준·회피를 정상 속도와 0.25배속으로 비교했다. 게임 카메라는 회전 X 50°, Y 45°다.
+- 피해 2의 일반 피격은 걷기 5m/s 유지, 피해 1의 강한 피격은 걷기 5→3.5→5, 달리기 8→5.6→8m/s였다. 하체만 1→0.7→1배, 복귀는 0.25초가 지난 첫 물리 갱신이다. 런타임에서 0.12초·50% 감소로 바꾼 시험도 2.5m/s였다. 정지 후 이동·일시정지·재개를 확인했다. 0.483초 뒤 피해 무시, 0.5초 뒤 다음 반응을 확인했다.
+- 이동 중 조준 전환, 권총 사격, 수동 장전 완료, 단검 공격, 구르기 11.43m/s와 대시 20m/s, 사망·재시작을 확인했다. 복제 Animator에서 같은 이동 시점에 상체 5종과 피격 2종을 조합했다. 피격 레이어에 따른 골반·발·코트 본 위치 차이는 0.0001mm 미만, 첫·끝 자세 차이는 0.001mm 미만이었다. 실제 발 미끄러짐과 조작감은 직접 플레이 확인이 남는다.
+- 일반 적은 풀에서 소환해 AI로 공격시켰다. 보스 패턴별 검증은 공격 컴포넌트를 직접 실행했다. 사수는 강도를 바꿨다가 되돌려 탄환 재사용도 확인했다. 피해 2인 보스 내려찍기·휩쓸기·충격파는 Light, 돌진·도약 직격은 Heavy였다.
+- `BossHitFinal.cs.txt`와 `BossHitFinal.txt`는 별도 F8 보스 AI 재현이다. 1·2페이즈 도약 직격은 각각 Heavy 1회, 옆으로 피해 충격파만 맞으면 Light 1회, 구르기는 0회였다. 착지 높이 변화는 0.001mm 미만이었다. 초기 재시작 검사에서 이전 GameManager를 참조해 GameOver로 끝났고, 현재 인스턴스를 조회하도록 검증 코드를 수정해 다시 확인했다.
+
 ## 주인공 피격 모션
 
 2026-12-23 · Blender 제작과 인계까지 진행했다. [v2 원본](Models/Player/Player_Motion_v2.blend)과 Unity의 기존 25클립은 그대로 뒀다.

@@ -17,6 +17,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
 
     public bool IsInvincible => Time.time < _invincibleUntil;
     public event Action OnDamaged; // 피격 이펙트용
+    public event Action<HitStrength> OnSurvivedHit; // 살아남은 피격의 모션과 둔화
 
     public event Action OnDeath; // 플레이어 사망 이벤트
     public event Action<int, int> OnHealthChanged; //  (현재HP, 최대HP) - UI용
@@ -33,9 +34,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
         OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // UI 초기값
     }
 
-    public void TakeDamage(int damage, bool isCritical = false)
+    public void TakeDamage(int damage, bool isCritical = false, HitStrength strength = HitStrength.Light)
     {
-        if (_isDead || IsInvincible) return;
+        if (_isDead || IsInvincible || damage <= 0) return;
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(_currentHealth, 0); // 체력이 0 아래로 내려가지 않도록
 
@@ -44,7 +45,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
         OnDamaged?.Invoke();
         GrantInvincibility(hitInvincibleTime);
 
-        if(_currentHealth <= 0)
+        if (_currentHealth > 0)
+        {
+            OnSurvivedHit?.Invoke(strength);
+        }
+        else
         {
             _isDead = true;
             OnDeath?.Invoke(); // 사망 이벤트 호출

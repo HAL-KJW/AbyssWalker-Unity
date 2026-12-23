@@ -12,6 +12,7 @@ public class ChargeEnemyAttack : EnemyAttackBase
     [SerializeField] private float chargeSpeed = 16f;
     [Tooltip("돌진 판정 반경")]
     [SerializeField] private float hitRadius = 0.8f;
+    [SerializeField] private HitStrength hitStrength = HitStrength.Heavy;
 
     private static readonly Collider[] HitBuffer = new Collider[4];
     private readonly ObstacleHits _obstacles = new();
@@ -57,7 +58,7 @@ public class ChargeEnemyAttack : EnemyAttackBase
         {
             IDamageable damageable = HitBuffer[i].GetComponentInParent<IDamageable>();
             if (damageable == null) continue;
-            damageable.TakeDamage(Damage);
+            damageable.TakeDamage(Damage, strength: hitStrength);
             _hasHit = true;
             return;
         }

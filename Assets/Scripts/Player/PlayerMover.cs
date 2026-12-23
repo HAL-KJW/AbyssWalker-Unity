@@ -8,16 +8,43 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(PlayerStats))]
+[RequireComponent(typeof(PlayerHealth))]
 public class PlayerMover : MonoBehaviour
 {
+    [Header("강한 피격 시 걷기·달리기 둔화")]
+    [SerializeField, Min(0f)] private float heavyHitSlowDuration = 0.25f;
+    [SerializeField, Range(0f, 1f), Tooltip("이동속도 감소 비율 (0.3 = 30% 감소)")]
+    private float heavyHitSlowRatio = 0.3f;
+
     private Rigidbody _rigidbody;
     private PlayerStats _stats;
+    private PlayerHealth _health;
+    private float _slowUntil;
+
+    // 물리 이동과 하체 모션에 같은 배율을 쓴다.
+    public float HitSpeedMultiplier { get; private set; } = 1f;
 
     private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody>();
         _stats = GetComponent<PlayerStats>();
+        _health = GetComponent<PlayerHealth>();
         InitializeRigidbody();
+    }
+
+    private void OnEnable() => _health.OnSurvivedHit += OnHit;
+
+    private void OnDisable()
+    {
+        _health.OnSurvivedHit -= OnHit;
+        _slowUntil = 0f;
+        HitSpeedMultiplier = 1f;
+    }
+
+    private void OnHit(HitStrength strength)
+    {
+        if (strength == HitStrength.Heavy)
+            _slowUntil = Time.time + heavyHitSlowDuration;
     }
 
     /// <summary>
@@ -45,7 +72,8 @@ public class PlayerMover : MonoBehaviour
     /// </summary>
     private void ApplyMovement(Vector3 direction, float speedMultiplier)
     {
-        float speed = _stats.RuntimeData.MoveSpeed * speedMultiplier;
+        HitSpeedMultiplier = Time.time < _slowUntil ? 1f - heavyHitSlowRatio : 1f;
+        float speed = _stats.RuntimeData.MoveSpeed * speedMultiplier * HitSpeedMultiplier;
         Vector3 velocity = direction * speed;
         _rigidbody.linearVelocity = new Vector3(velocity.x, _rigidbody.linearVelocity.y, velocity.z);
     }
