@@ -5,7 +5,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 ## 프로젝트
 - 3D 쿼터뷰(45도) 로그라이트 슈터. 방 단위 던전(하데스식).
 - Unity 6000.7.0f1(6.7), URP 17.7, New Input System, AI Navigation(NavMesh), C#.
-- 씬: `Assets/Scenes/SampleScene.unity` 하나. 사용자 IDE: Visual Studio 2022.
+- 씬: 튜토리얼 `SampleScene`, 허브 배치 검토 `HubPreview` (Assets/Scenes). 사용자 IDE: Visual Studio 2022.
 - 에디터 조작은 Unity MCP(`com.coplaydev.unity-mcp`) 패키지로 가능.
 - [게임 기획서](Docs/GAME_DESIGN.md) · [개발 로드맵](Docs/ROADMAP.md) (프로토타입 → 알파 → 베타).
 
@@ -133,7 +133,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 탁자 양옆 통로는 각각 2.8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. 배치 검토용으로 튜토리얼과 연결하지 않았다.
+- [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. 배치 검토용으로 튜토리얼과 연결하지 않았다.
 - [피격 모션](Assets/Art/Models/Player/Player_Hit_v1.fbx)을 기존 Generic의 Upper와 Dodge 사이 Hit 레이어에 적용했다. 적 공격 컴포넌트에서 강도, PlayerMover에서 둔화 시간·비율을 조절한다. SampleScene 가상 입력과 F8 보스전에서 걷기 5→3.5, 달리기 8→5.6, 사격·장전·단검·회피 유지, 도약 직격과 충격파 구분, 사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md#주인공-피격-unity-적용)과 `D:\AW_Temp\PlayerHitUnity_20261223` 참고.
 - 보스 도약 직격 때 플레이어가 눌렸다 튀는 문제를 수정했다. `TutorialBossAttack`에서 공중에 있는 동안 플레이어와 총의 몸 충돌을 제외하고 착지 판정 후 수평으로 분리한다. SampleScene F8과 원본 방 비교에서 높이 변화 0.002mm 미만, 2페이즈 충격파와 구르기 무적, 풀 반환·클리어를 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossLanding_20261223` 참고.
 - [보스 돌 받침](Docs/Models/Enemies/튜토리얼보스/ArchSupport/README.md)과 틈새 기운을 Unity에 적용했다. 보스 프리팹 루트의 `TutorialBossEmbers`에서 위치·분노 곡선·소멸 시간을, `M_TutorialBoss_Rift`에서 색과 흐름을 조절한다. F8 게임 영상에서 아치 사이 분출·지속, 예고, 1.55초 소멸, 계단 낙하·클리어·같은 보스 재사용을 확인했다. 사망 초반 돌과 계단의 일부 겹침은 남는다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossRift_20261218` 참고.
@@ -156,7 +156,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> HubPreview에서 임시 대홀을 확인한 뒤 내 피드백에 맞춰 Hub_Hall의 배치를 조정해 줘. 정식 기능과 튜토리얼 연결은 보류해 줘.
+> HubPreview에서 36×28m로 넓힌 대홀의 이동 거리를 확인한 뒤 내 피드백에 맞춰 Hub_Hall의 배치를 조정해 줘. 정식 기능과 튜토리얼 연결은 보류해 줘.
 
 피격 별도 확인
 > AGENTS.md와 Docs/WORK_HISTORY.md의 주인공 피격 Unity 적용 항목을 읽고 정식 튜토리얼과 F8에서 일반·강한 피격의 구분, 이동 중 사격·장전과 둔화 직후 회피 감각을 확인해 줘. 기존 공격 판정과 피격 무적은 유지해 줘.
