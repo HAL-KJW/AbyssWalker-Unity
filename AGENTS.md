@@ -17,7 +17,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: QuickDraw, ShadowStab)
   - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정 즉시 해제, 모션 뒤 풀 반환, 최종 보스만 반환 후 방 완료), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
   - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
-  - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), DungeonData SO
+  - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), HubPortal(클리어 후 E 입장), HubHall(허브 시작 위치), DungeonData SO
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
   - `Upgrade/` UpgradeData SO(슬롯·희귀도), StatUpgrade/PiercingUpgrade, UpgradePool, PlayerUpgrades
   - `UI/` HUD, 무기 HUD, 교체 쿨타임, 데미지 숫자, 보상 3택(RewardSelectionUI), 결과 화면
@@ -43,7 +43,7 @@ WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기
 - 던전: 방이 일렬로 이어짐. 클리어 → 보상 → 출구 문 1~3개(문 위에 다음 방 보상 아이콘) 선택. 마지막에 보스.
 - 파괴 가능한 상자는 기본 체력 1. 플레이어·일반 적·보스 공격에 부서지며 벽과 기둥은 유지.
 - 강화: 하데스 축복식 슬롯(총 공격/근접 공격/회피/교체 스킬/패시브), 행동 슬롯은 1개씩. 공통 강화와 계열 강화를 섞어서 등장. 튜토리얼 구간은 공통 강화만.
-- 진행: 튜토리얼 맵(튜토리얼 보스) → 허브 휴식처 → 포탈 던전 순차 해금(던전마다 컨셉·보스).
+- 진행: 튜토리얼 보스 사망 연출 완료 → 보스방 포탈까지 이동 후 E → 허브 휴식처 → 포탈 던전 순차 해금(던전마다 컨셉·보스).
 - 사망: 허브 귀환, 런 강화 초기화, 해금·영구 재화 유지. 영구 성장은 허브 강화가 1차, 무기 숙련도 2차.
 - 스토리 핵심(스포일러): 아버지는 현실에서 이미 복수를 끝냈다. 기억 없이 이면세계에서 깨어나 포탈을 깰 때마다 과거를 떠올린다. 딸의 사건과 복수 동기, 얼굴을 가린 로브 차림의 허브 NPC가 딸이라는 사실은 후반에 공개한다.
 - 포탈 디자인: 범인의 생전 삶으로 공간을 정하고 아버지의 복수 방식으로 환경을 뒤튼다. 일반 적과 보스에는 범인의 내면을 담는다. 배경은 기억 회복 후 의미가 달라지는 복선으로 쓴다.
@@ -133,7 +133,8 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. 배치 검토용으로 튜토리얼과 연결하지 않았다.
+- SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 대홀에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
+- [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. HubPreview는 독립 검토용이며 SampleScene도 같은 대홀 프리팹을 쓴다.
 - [피격 모션](Assets/Art/Models/Player/Player_Hit_v1.fbx)을 기존 Generic의 Upper와 Dodge 사이 Hit 레이어에 적용했다. 적 공격 컴포넌트에서 강도, PlayerMover에서 둔화 시간·비율을 조절한다. SampleScene 가상 입력과 F8 보스전에서 걷기 5→3.5, 달리기 8→5.6, 사격·장전·단검·회피 유지, 도약 직격과 충격파 구분, 사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md#주인공-피격-unity-적용)과 `D:\AW_Temp\PlayerHitUnity_20261223` 참고.
 - 보스 도약 직격 때 플레이어가 눌렸다 튀는 문제를 수정했다. `TutorialBossAttack`에서 공중에 있는 동안 플레이어와 총의 몸 충돌을 제외하고 착지 판정 후 수평으로 분리한다. SampleScene F8과 원본 방 비교에서 높이 변화 0.002mm 미만, 2페이즈 충격파와 구르기 무적, 풀 반환·클리어를 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossLanding_20261223` 참고.
 - [보스 돌 받침](Docs/Models/Enemies/튜토리얼보스/ArchSupport/README.md)과 틈새 기운을 Unity에 적용했다. 보스 프리팹 루트의 `TutorialBossEmbers`에서 위치·분노 곡선·소멸 시간을, `M_TutorialBoss_Rift`에서 색과 흐름을 조절한다. F8 게임 영상에서 아치 사이 분출·지속, 예고, 1.55초 소멸, 계단 낙하·클리어·같은 보스 재사용을 확인했다. 사망 초반 돌과 계단의 일부 겹침은 남는다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossRift_20261218` 참고.
@@ -143,7 +144,6 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
 - SampleScene 플레이 모드에서 가상 키보드·강화 버튼 호출·테스트 무적·런타임 피해로 일반 4방부터 보스 처치까지 확인했다. 일반 출구 7개, 석함 파괴와 경로 갱신, 구르기·대시, F7 샘플과 F8 이동도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\TutorialRooms_20261217` 참고.
 - [Codex 기둥](Docs/Models/Environment/TutorialPillar/Codex/TutorialPillar_Codex_v1.blend)과 [Claude 기둥](Docs/Models/Environment/TutorialPillar/Claude/TutorialPillar_Claude_v1.blend) 정면·45도 렌더 제작 완료. Codex 모델은 7,868삼각형이며 천은 고정 상태다. [제작·연동 세부 기록](Docs/WORK_HISTORY.md) 참고.
-- 최종 방은 보스 사망 모션과 풀 반환 뒤에 클리어된다. SampleScene F8에서 처치 1011프레임 → Death 완료 1192프레임 → 풀 반환·클리어 1204프레임을 확인했다. 일시정지·재개, 일반 방 3웨이브·보상·출구, 클리어·사망 후 재시작도 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossDeath_20261217_1422` 참고.
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
 ### 미정·제안·가설
@@ -156,7 +156,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> HubPreview에서 36×28m로 넓힌 대홀의 이동 거리를 확인한 뒤 내 피드백에 맞춰 Hub_Hall의 배치를 조정해 줘. 정식 기능과 튜토리얼 연결은 보류해 줘.
+> SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.
 
 피격 별도 확인
 > AGENTS.md와 Docs/WORK_HISTORY.md의 주인공 피격 Unity 적용 항목을 읽고 정식 튜토리얼과 F8에서 일반·강한 피격의 구분, 이동 중 사격·장전과 둔화 직후 회피 감각을 확인해 줘. 기존 공격 판정과 피격 무적은 유지해 줘.

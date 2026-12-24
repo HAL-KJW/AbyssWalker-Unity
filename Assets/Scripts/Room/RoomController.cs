@@ -109,7 +109,7 @@ public class RoomController : MonoBehaviour
         _markerPool.Release(marker);
 
         EnemyController enemy = EnemyPool.Instance.Spawn(prefab, position);
-        // 최종 방은 보스가 풀로 돌아온 뒤에 시간을 멈춘다.
+        // 최종 방은 보스가 풀로 돌아온 뒤에 클리어한다.
         if (_isFinal && enemy.Data.isBoss) enemy.OnDeathFinished += HandleEnemyDied;
         else enemy.OnDied += HandleEnemyDied;
     }
@@ -126,8 +126,8 @@ public class RoomController : MonoBehaviour
         if (_alive <= threshold) StartNextWave();
     }
 
-    // 강제 이동 시 처치 보상이나 다음 웨이브를 발생시키지 않는다.
-    internal void CancelCombatForTest()
+    // 방을 떠날 때 남은 적과 탄환을 보상 없이 정리한다.
+    internal void EndCombat()
     {
         StopAllCoroutines();
         var pool = EnemyPool.Instance;

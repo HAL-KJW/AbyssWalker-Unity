@@ -50,23 +50,23 @@ public class DungeonManager : MonoBehaviour
         if (testRoom && RoomIndex == 0 && sampleRoom != null && _lastPrefab != sampleRoom
             && _room.CurrentState != RoomController.State.Cleared)
         {
-            _room.CancelCombatForTest();
+            _room.EndCombat();
             LoadRoom(sampleRoom, data.firstReward, false);
             OnRoomEntered?.Invoke(RoomIndex);
             return;
         }
 
         if (!testBoss || data.finalRoom == null) return;
-        _room.CancelCombatForTest();
+        _room.EndCombat();
         EnterRoom(TotalRooms - 1, null);
         _room.Begin();
     }
 
-    private IEnumerator EnterNextRoom(RewardData reward)
+    private IEnumerator Transition(Action changeRoom)
     {
         _transitioning = true;
         if (fader != null) yield return fader.FadeOut();
-        EnterRoom(RoomIndex + 1, reward);
+        changeRoom();
         if (fader != null) yield return fader.FadeIn();
         _transitioning = false;
     }
@@ -81,11 +81,7 @@ public class DungeonManager : MonoBehaviour
 
     private void LoadRoom(RoomController prefab, RewardData reward, bool isFinal)
     {
-        if (_room != null)
-        {
-            _room.gameObject.SetActive(false); // Destroy는 프레임 끝이라 먼저 꺼서 NavMesh 굽기에서 제외
-            Destroy(_room.gameObject);
-        }
+        UnloadRoom();
         _lastPrefab = prefab;
         _room = Instantiate(prefab, roomRoot.position, roomRoot.rotation, roomRoot);
         _room.Setup(reward, isFinal);
@@ -117,7 +113,40 @@ public class DungeonManager : MonoBehaviour
         _room.OnRoomCleared -= CompleteDungeon;
         IsCleared = true;
         OnDungeonCleared?.Invoke();
-        GameManager.Instance.SetState(GameState.Cleared);
+        if (data.hubPortal == null)
+        {
+            GameManager.Instance.SetState(GameState.Cleared);
+            return;
+        }
+
+        var portal = Instantiate(data.hubPortal, _room.transform, false);
+        portal.Entered += HandlePortalEntered;
+        portal.Open(player.GetComponent<InputReader>(), Camera.main.transform);
+    }
+
+    private void HandlePortalEntered(HubHall destination)
+    {
+        if (_transitioning) return;
+        StartCoroutine(Transition(() => EnterHub(destination)));
+    }
+
+    private void EnterHub(HubHall destination)
+    {
+        _room.EndCombat();
+        UnloadRoom();
+        navMeshSurface.gameObject.SetActive(false);
+        var hall = Instantiate(destination, roomRoot.position, roomRoot.rotation * destination.Rotation, roomRoot);
+        MovePlayer(hall.PlayerSpawn);
+        if (Camera.main.TryGetComponent(out CameraFollower follower)) follower.SetPositionImmediate();
+    }
+
+    private void UnloadRoom()
+    {
+        if (_room == null) return;
+        // 프레임 끝에 파괴되므로 다음 방의 충돌과 경로 계산에서 먼저 뺀다.
+        _room.gameObject.SetActive(false);
+        Destroy(_room.gameObject);
+        _room = null;
     }
 
     private void HandleExitEntered(RoomExit exit)
@@ -125,7 +154,7 @@ public class DungeonManager : MonoBehaviour
         if (_transitioning) return;
         foreach (RoomExit e in _room.Exits) e.Entered -= HandleExitEntered;
 
-        StartCoroutine(EnterNextRoom(exit.NextReward));
+        StartCoroutine(Transition(() => EnterRoom(RoomIndex + 1, exit.NextReward)));
     }
 
     private RoomController PickRoom()

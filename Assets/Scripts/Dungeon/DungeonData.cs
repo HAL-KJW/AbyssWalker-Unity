@@ -15,6 +15,8 @@ public class DungeonData : ScriptableObject
     public RoomController[] roomPool;
     [Tooltip("마지막 방 (나중에 보스 방). 비우면 전투 방 중 하나")]
     public RoomController finalRoom;
+    [Tooltip("최종 방 클리어 후 생성할 포탈. 비우면 결과 화면을 표시한다.")]
+    public HubPortal hubPortal;
 
     [Header("보상")]
     [Tooltip("첫 방 보상")]
