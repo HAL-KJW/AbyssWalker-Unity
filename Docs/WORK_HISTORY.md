@@ -2,6 +2,12 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 임시 허브 배치
+
+- HubPreview는 SampleScene의 플레이어와 카메라를 복사한 독립 씬이다. 던전·적·HUD는 제외했다. 시작 장비는 기존 권총과 단검이다. 라이플과 카타나 첫 지급은 기획에만 반영했다.
+- Hub_Hall은 카메라에 맞춰 Y축 45도로 배치했다. 로컬 좌표에서 Spawn 아래에 씬의 Player가 있다. Records는 중앙, Weapons는 왼쪽 파랑, Permanent Upgrades는 오른쪽 초록, Portals는 안쪽 보라 4곳, Guide NPC는 입구 금색이다. 안내자와 각 시설은 자리 표시용이다.
+- Play에서 InputReader에 이동값을 넣어 PlayerController와 Rigidbody로 이동했다. 입구 Z -6에서 탁자 앞 Z -1.60, 무기대 앞 Z -1.30, 강화대 왼쪽 X 4.20, 포탈 앞 Z 6.20에서 멈췄다. 양쪽 통로와 탁자 뒤를 지나며 높이 Y 1 유지, 카메라에서 몸 중심까지 가로막은 충돌체 0건. 컴파일 실패와 콘솔 오류 없음. 대표 화면은 D:\AW_Temp\Hub_20261224\Hall.png에 있다.
+
 ## 주인공 피격 Unity 적용
 
 2026-12-24 · [피격 설정](GAME_DESIGN.md#플레이어-피격)과 [Unity용 FBX](../Assets/Art/Models/Player/Player_Hit_v1.fbx)를 적용했다. 이전 Blender 인계안의 강도·둔화 미정 사항은 아래 기준으로 확정했다.
