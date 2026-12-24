@@ -30,6 +30,7 @@ public sealed class KatanaSwapMotionEditor : Editor
         serializedObject.Update();
         var dash = serializedObject.FindProperty("dashSlash");
         EditorGUILayout.PropertyField(serializedObject.FindProperty("finishHoldSeconds"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("sheatheSpeed"));
         showClips = EditorGUILayout.Foldout(showClips, "클립과 미리보기 이동", true);
         if (showClips)
         {
@@ -68,6 +69,7 @@ public sealed class KatanaSwapMotionEditor : Editor
         }
 
         EditorGUILayout.Space();
+        EditorGUILayout.LabelField("납도 소요 시간", $"{motion.SheatheDuration:0.00}초");
         EditorGUILayout.LabelField($"발도 종료 {motion.DashEnd:0.00}초    납도 시작 {motion.SheatheStart:0.00}초");
         var rect = GUILayoutUtility.GetAspectRect(1.9f);
         if (Event.current.type == EventType.Repaint)

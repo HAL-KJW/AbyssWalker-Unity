@@ -23,7 +23,7 @@ F6은 에디터와 개발 빌드 전용이다. [튜토리얼 던전](../../../As
 | [RifleTrial](../../../Assets/Data/Weapons/RifleTrial.asset) | 발당 피해 4, 간격 0.13초, 탄창 24발, 장전 0.8초 |
 | [KatanaTrial](../../../Assets/Data/Weapons/KatanaTrial.asset) | 1타 기준 피해 13, 범위 1.85m, 120도, 3타 한 묶음에 스태미나 20, 정지 기준 1.4초 |
 | [KatanaDraw](../../../Assets/Data/SwapSkills/KatanaDraw.asset) | 순보 거리 3m, 순보 시간 0.16초, 경로 좌우 판정 폭 각 0.65m. 거리와 시간은 별개다. |
-| [KatanaSwapMotion](../../../Assets/Data/SwapSkills/KatanaSwapMotion.asset) | 마무리 유지 시간 기본 0.4초와 전진 곡선. Inspector 미리보기는 원본 0.45초 속도이며 F6에서만 순보 시간에 맞춰 앞부분을 빠르게 재생한다. |
+| [KatanaSwapMotion](../../../Assets/Data/SwapSkills/KatanaSwapMotion.asset) | 마무리 유지 시간(기본 0.4초)과 납도 재생 속도(기본 1배)를 따로 조절한다. 교체 후 칼을 넣는 데 1배는 약 0.83초, 2배는 약 0.42초가 걸린다. 일반 3연격은 그대로다. 미리보기의 발도 구간은 원본 0.45초이며 F6에서는 순보 시간에 맞춰 재생한다. |
 | [WeaponTrial 프리팹](../../../Assets/Preferbs/WeaponTrial.prefab) | Weapon Trial의 Test Key, 조준 유지, 소품과 이동 기준 속도. Katana Combo의 Cuts와 Draw에서 궤적 시작·접촉·끝 프레임, 색·너비·잔상 시간, 피해 배율과 불꽃 크기를 조절한다. |
 | [잔상 재질](../../../Assets/Art/Models/Player/Trial/M_BladeTrail.mat) | 빛 세기와 밝은 날의 두께, 안쪽 농도. 프리팹의 Blade Trail에서 검 안쪽·바깥쪽 길이와 불꽃 수, 총구 섬광을 바꾼다. |
 

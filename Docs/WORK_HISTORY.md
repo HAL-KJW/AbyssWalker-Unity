@@ -2,6 +2,12 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 카타나 교체 납도 속도
+
+- [KatanaSwapMotion](../Assets/Data/SwapSkills/KatanaSwapMotion.asset)의 납도 재생 속도에 맞춰 미리보기, 실제 동작 종료, 납도 중 회피 전환 프레임을 맞췄다. 기본 1배다.
+- SampleScene F6 가상 입력 60fps에서 순보 0.16초와 유지 0.4초 뒤 약 0.57초에 납도를 시작했다. Q부터 종료까지 0.5·1·2배에서 각각 2.23·1.40·0.98초였다. 칼집 정렬과 기본 3연격·일반 대시를 확인했다.
+- 첫 미리보기 비교는 원본 FBX에만 붙은 `Player_Rig|` 접두사로 실패했다. 접두사를 제외하고 이름과 프레임률, 각 배속의 0~50프레임 재생 위치를 다시 대조해 통과했다. `D:\AW_Temp\KatanaSheathe_20261224`에 측정 기록과 영상을 뒀다.
+
 ## 카타나 교체 순보
 
 2026-12-24 · [플레이 영상](Models/Player/Player_KatanaStep.mp4) · [설정과 실행법](Models/Player/Player_WeaponTrial.md)

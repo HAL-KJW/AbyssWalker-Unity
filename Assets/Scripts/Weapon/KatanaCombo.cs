@@ -57,7 +57,8 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
             if (!IsActive) return false;
             Cut first = _swap ? draw : cuts[0];
             float frame = (MotionTime - _lead) * first.clip.frameRate;
-            return frame >= first.frames.x && _recovery * sheathe.frameRate < (_swap ? swapSheathedFrame : sheathedFrame);
+            float recoveryFrame = _swap ? _swap.SheatheTime(MotionTime) * drawSheathe.frameRate : _recovery * sheathe.frameRate;
+            return frame >= first.frames.x && recoveryFrame < (_swap ? swapSheathedFrame : sheathedFrame);
         }
     }
 
@@ -159,9 +160,9 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         _animator.SetLayerWeight(_layer, weight);
         if (_swap)
         {
-            _recovery = time - _swap.SheatheStart;
-            if (_recovery < 0f) Pose(_draw, time, draw.clip.length);
-            else Pose(_drawSheathe, _recovery, drawSheathe.length);
+            float seconds = _swap.SheatheTime(time);
+            if (seconds < 0f) Pose(_draw, time, draw.clip.length);
+            else Pose(_drawSheathe, seconds, drawSheathe.length);
             return;
         }
 
