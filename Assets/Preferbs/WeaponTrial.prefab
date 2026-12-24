@@ -144,7 +144,7 @@ MonoBehaviour:
     damage: 1
     trailSeconds: 0.13
     edgeWidth: 0.065
-    impactScale: 0.90
+    impactScale: 0.9
   - clip: {fileID: 322070242972817647, guid: 799d1483e6926f94d8c52e86c3f3a8f4, type: 3}
     frames: {x: 1, y: 6.15, z: 11}
     tint: {r: 0.38, g: 0.54, b: 1, a: 1}
@@ -198,6 +198,7 @@ MonoBehaviour:
   rifleData: {fileID: 11400000, guid: a55d0f1c9f4b52849a9ec8017bfc99c4, type: 2}
   katanaData: {fileID: 11400000, guid: a41f3844555077d41953b0f2ddf8c39c, type: 2}
   controller: {fileID: 9100000, guid: a805ee07646015d4d8b75802d3736076, type: 2}
+  motions: {fileID: 11400000, guid: cc82b0407fd03ec47b1466487fc69cfe, type: 2}
   rifle: {fileID: 3621744560862331389}
   muzzle: {fileID: 7679936667786494633}
   katana: {fileID: 5819987341611997569}

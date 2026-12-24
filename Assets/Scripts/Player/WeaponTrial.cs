@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,7 @@ public sealed class WeaponTrial : MonoBehaviour
     [SerializeField] private RangedWeaponData rifleData;
     [SerializeField] private MeleeWeaponData katanaData;
     [SerializeField] private RuntimeAnimatorController controller;
+    [SerializeField, Tooltip("라이플·카타나의 Codex/Claude 모션 선택")] private WeaponMotionSet motions;
     [SerializeField] private Transform rifle, muzzle, katana, tip, sheath;
     [SerializeField] private KatanaCombo combo;
     [SerializeField] private BladeTrail trail;
@@ -29,13 +31,17 @@ public sealed class WeaponTrial : MonoBehaviour
     private int _upper, _recoil, _dodge;
     private float _aimUntil;
     private bool _ranged;
+    private AnimatorOverrideController _clips;
+    private WeaponMotionSet.Version _rifleMotion, _katanaMotion;
 
     public Key TestKey => testKey;
 
     public void Equip(WeaponSystem weapons)
     {
         _weapons = weapons;
-        weapons.GetComponent<PlayerCombatAnimator>().Bind(this, controller);
+        _clips = new AnimatorOverrideController(controller);
+        ApplyMotions();
+        weapons.GetComponent<PlayerCombatAnimator>().Bind(this, _clips);
         weapons.Ranged.AnimatedMuzzle = muzzle;
         weapons.Ranged.OnLaunched += Flash;
         weapons.Melee.Sequence = combo;
@@ -45,6 +51,19 @@ public sealed class WeaponTrial : MonoBehaviour
     private void OnDestroy()
     {
         if (_weapons && _weapons.Ranged) _weapons.Ranged.OnLaunched -= Flash;
+        if (_clips) Destroy(_clips);
+    }
+
+    // 상태와 재생 위치는 그대로 두고 클립만 바꾼다.
+    private void ApplyMotions()
+    {
+        if (!motions) return;
+        _rifleMotion = motions.Rifle;
+        _katanaMotion = motions.Katana;
+        var clips = new List<KeyValuePair<AnimationClip, AnimationClip>>(_clips.overridesCount);
+        _clips.GetOverrides(clips);
+        motions.Fill(clips);
+        _clips.ApplyOverrides(clips);
     }
 
     public void Bind(Animator animator, Transform rightHand)
@@ -81,6 +100,7 @@ public sealed class WeaponTrial : MonoBehaviour
 
     private void Update()
     {
+        if (motions && (motions.Rifle != _rifleMotion || motions.Katana != _katanaMotion)) ApplyMotions();
         if (!_ranged || Time.time <= _aimUntil) return;
         _weapons.Ranged.TrackMuzzle = false;
         float weight = _animator.GetFloat(AimWeight);

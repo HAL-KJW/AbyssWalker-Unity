@@ -2,9 +2,19 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## Claude 모션 Unity 적용과 버전 전환
+
+2026-12-25. FBX 2개를 `Assets/Art/Models/Player/Trial`에 v1·v4와 같은 가져오기 설정으로 추가했다. `Rifle_Claude`·`Katana_Claude` 교체표(AnimatorOverrideController)가 기존 컨트롤러의 라이플 37개, 카타나 27개 클립을 바꾼다. 선택은 `WeaponMotions` SO에 저장하고 `WeaponTrial`이 읽는다. 컨트롤러와 기존 FBX, 판정·밸런스 수치는 그대로다.
+
+- SampleScene 플레이 모드에서 가상 입력으로 Codex·Claude를 각각 실행해 66개 항목을 모두 통과했다. 이동 사격, 네 방향 조준, 장전, 대시, 순보 6m와 1회 타격, 3연격 피해 13·13·20, 벽 차단, 취소, F8 보스전, 사망이다.
+- 이동 중 라이플, 1타 중 카타나 버전을 바꿔도 재생 위치와 속도가 유지된다. 콘솔 오류는 없다.
+- 이동 사격 중 왼손 그립 오차 최대는 Codex 2.0mm, Claude 7.7mm다.
+- 처음 실행의 실패 3건은 순보가 휘두르기 이벤트를 낸다고 본 이전 검사 코드의 기대 횟수 때문이었다. 현재 코드에 맞춰 고친 뒤 다시 통과했다.
+- 자료: `D:\AW_Temp\MotionSwitch_20261225`.
+
 ## 라이플·카타나 모션 Claude 개선판
 
-2026-12-24. [라이플 v2](Models/Player/Player_Rifle_Claude_v2.md) 66클립, [카타나 v5](Models/Player/Player_Katana_Claude_v5.md) 43클립. Unity 미적용. 작업 스크립트는 `D:\AW_Temp\WeaponV5_20261224`.
+2026-12-24. [라이플 v2](Models/Player/Player_Rifle_Claude_v2.md) 66클립, [카타나 v5](Models/Player/Player_Katana_Claude_v5.md) 43클립. 제작 당시 Unity 미적용. 작업 스크립트는 `D:\AW_Temp\WeaponV5_20261224`.
 
 - 진단: v1·v4는 속도와 관계없이 상체가 수직이고 보폭이 좁았다. 라이플 반동이 거의 안 보이고 3연격은 발과 골반이 고정돼 있었다.
 - 방법: 발 궤적과 접지 시점은 유지하고 골반·척추·어깨·무기를 다시 풀었다. 3연격과 순보는 발 디딤부터 새로 만들었다. 비교는 Unity의 블렌드 트리와 층 전환을 흉내 낸 60fps 영상으로 했다.

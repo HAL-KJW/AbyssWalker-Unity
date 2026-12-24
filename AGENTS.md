@@ -135,7 +135,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- 라이플·카타나 모션의 Claude 개선판([라이플 v2](Docs/Models/Player/Player_Rifle_Claude_v2.md), [카타나 v5](Docs/Models/Player/Player_Katana_Claude_v5.md))을 Blender·FBX·비교 영상까지 만들었다. **Unity에는 적용 전이며** F6은 계속 라이플 v1·카타나 v4를 쓴다. 기존 104클립의 이름·길이·본 경로는 같고, 칼끝이 정면을 지나는 시각 차이는 0.04프레임 이내다. [제작·검증 기록](Docs/WORK_HISTORY.md#라이플카타나-모션-claude-개선판) 참고.
+- F6 라이플·카타나에 Claude 개선 모션([라이플 v2](Docs/Models/Player/Player_Rifle_Claude_v2.md), [카타나 v5](Docs/Models/Player/Player_Katana_Claude_v5.md))을 적용했다. [WeaponMotions](Assets/Data/Weapons/WeaponMotions.asset)에서 무기별로 Codex·Claude를 고르며 플레이 중에도 바로 바뀐다. 기본은 둘 다 Claude다. 두 버전 모두 가상 입력으로 사격·장전·대시·순보·3연격·보스전·사망을 확인했고 피해와 이동 거리는 같다. 제자리 회전 4개와 꺼내기 1개는 연결 전이다. [검증 기록](Docs/WORK_HISTORY.md#claude-모션-unity-적용과-버전-전환) 참고.
 - F6 카타나 Q [순보 영상](Docs/Models/Player/Player_KatanaStep.mp4). [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab) → Blade Trail → 순보 몸 잔상에서 유지 시간 0.14초·농도 0.74·소멸 간격 0.07초를 조절한다. 6m와 3m에서 4개 유지 후 [순차 소멸](Docs/WORK_HISTORY.md#순보-몸-잔상)을 확인했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에 저장된 값은 3m·0.16초·판정 반폭 0.65m다. 적·파괴물 통과와 개별 1회 타격, 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구는 [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
 - [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 F6으로 연결했다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(기본 0.4초)과 납도 재생 속도(기본 1배)를 조절한다. [교체 납도 0.5·1·2배](Docs/WORK_HISTORY.md#카타나-교체-납도-속도)와 [총구·사격·장전·피격·3연격·대시](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트)를 확인했다.
 - SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 대홀에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
@@ -163,7 +163,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/Models/Player/Player_Rifle_Claude_v2.md, Player_Katana_Claude_v5.md를 읽고 두 FBX를 SampleScene F6에 적용해 줘. 기존 v1·v4 FBX는 남겨 두고 클립 연결만 바꿔 줘. 판정과 밸런스 수치는 유지하고 3연격·순보·이동 사격·재장전을 플레이 모드에서 확인해 줘.
+> F6에서 WeaponMotions의 Codex·Claude 모션을 번갈아 써 본 내 피드백을 반영해 줘. 기존 FBX와 판정·밸런스 수치는 유지해 줘.
 
 순보 잔상 별도 확인
 > AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 카타나 Q 순보 후 잔상이 적과 공격 예고를 가리는지 확인한 내 피드백을 반영해 줘. 순보 속도와 판정은 유지해 줘.

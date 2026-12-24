@@ -2,7 +2,7 @@
 
 [Blender 원본](Player_Rifle_Claude_v2.blend) · [66클립 FBX](Player_Rifle_Claude_v2.fbx) · [기존 v1과 비교 영상](Player_Rifle_Claude_v2_Compare.mp4)
 
-[라이플 v1](Player_WeaponMotion_v1.md)을 따로 복사해 고친 버전이다. 기존 파일은 그대로 두었고 **Unity에는 아직 적용하지 않았다.** 외형, 총, 장착값, 70본 계층은 v1과 같다.
+[라이플 v1](Player_WeaponMotion_v1.md)을 따로 복사해 고친 버전이다. 기존 파일은 그대로 두었고 F6에 적용했으며 [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset)에서 이전 버전으로 바꿀 수 있다. 외형, 총, 장착값, 70본 계층은 v1과 같다.
 
 ## 보는 법
 
