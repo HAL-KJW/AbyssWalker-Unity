@@ -133,7 +133,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [라이플·카타나 임시 모델](Docs/Models/Weapons/Prototype/README.md)의 Blender 원본·FBX 재열기와 45도 렌더를 확인했다. Unity 미적용. 다음 단계에서 RightHand 장착 회전·손 자세와 끝점 방향을 확인한다.
+- [라이플·카타나 모션 v1](Docs/Models/Player/Player_WeaponMotion_v1.md)을 [임시 소품](Docs/Models/Weapons/Prototype/README.md)으로 제작했다. 8방향 이동을 포함한 FBX 61·43클립을 검증하고 45도·측면 영상으로 이동 사격·베기 3연격·대시 전환을 확인했다. Unity 미적용. 교체 공격과 후딜 대시 취소는 연출 후보다. [검증 기록](Docs/WORK_HISTORY.md) 참고.
 - SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 대홀에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
 - [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. HubPreview는 독립 검토용이며 SampleScene도 같은 대홀 프리팹을 쓴다.
 - [피격 모션](Assets/Art/Models/Player/Player_Hit_v1.fbx)을 기존 Generic의 Upper와 Dodge 사이 Hit 레이어에 적용했다. 적 공격 컴포넌트에서 강도, PlayerMover에서 둔화 시간·비율을 조절한다. SampleScene 가상 입력과 F8 보스전에서 걷기 5→3.5, 달리기 8→5.6, 사격·장전·단검·회피 유지, 도약 직격과 충격파 구분, 사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md#주인공-피격-unity-적용)과 `D:\AW_Temp\PlayerHitUnity_20261223` 참고.
@@ -152,11 +152,15 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
+- 라이플·카타나의 손 위치와 소품 끝점, 임의 보폭에서의 전환·피격 혼합·판정은 Unity에서 확인한다. 일부 큰 동작에 코트 앞 안쪽과 허벅지가 겹친다. 현재 이동 5m/s에는 Jog, 달리기 8m/s에는 Run을 맞췄다.
 - 달리는 뒷모습에서는 일반 피격이 작게 보인다. 직접 플레이로 피격 구분과 둔화 후 회피 감각을 확인한다.
 - 이동하는 적을 상대로 직접 플레이하며 빠른 방향 전환과 근접 사격 감각을 확인한다. 근접 안전 거리는 PlayerRotator의 Min Aim Distance에서 조절한다.
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
+> AGENTS.md와 Docs/Models/Player/Player_WeaponMotion_v1.md를 읽고 Unity에서 라이플·카타나의 양손 장착과 이동·공격 전환을 확인해 줘. 기존 권총·단검과 피격·회피를 유지하고 교체 공격·취소 시점은 후보로 남겨 둬.
+
+허브 별도 확인
 > SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.
 
 피격 별도 확인
