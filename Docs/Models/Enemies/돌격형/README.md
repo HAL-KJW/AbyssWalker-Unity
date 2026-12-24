@@ -1,6 +1,6 @@
 # 돌격형 모션 v3
 
-Blender 제작본이다. Unity에는 아직 v2가 적용돼 있다. 외형·가중치·37본은 [리깅본](Enemy_Charger_Rig_v1.blend)과 같다.
+Unity에 적용된 버전이다. 외형·가중치·37본은 [리깅본](Enemy_Charger_Rig_v1.blend)과 같다.
 
 - [모션 파일](Enemy_Charger_Motion_v3.blend): AW_Charger_Motion 씬에서 스페이스바로 Preview_Charger 재생. 60fps 제자리 동작이며 타임라인 마커로 구간을 구분한다.
 - [Unity용 FBX](Enemy_Charger_v3.fbx): 리그·스킨과 7개 클립만 포함. 확인용 Strike·Preview_Charger는 제외했다.
@@ -22,7 +22,7 @@ Blender 제작본이다. Unity에는 아직 v2가 적용돼 있다. 외형·가�
 
 Windup·Charge·Recover·Hit·Death·Idle 길이와 공격 접점(이어 붙였을 때 48·74·80프레임, v2 표기로 49·75·81)은 v2와 같다. Chase만 26 → 24프레임이다.
 
-## Unity에 적용할 때
+## Unity 적용 설정 (적용 완료)
 
 AI·판정·밸런스 수치는 바꾸지 않는다.
 
