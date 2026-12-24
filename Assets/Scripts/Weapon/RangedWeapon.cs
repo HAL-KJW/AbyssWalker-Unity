@@ -4,6 +4,8 @@ using UnityEngine;
 public interface IRangedAim
 {
     Quaternion GetShotRotation(Transform muzzle);
+    void AlignMuzzle(Transform muzzle);
+    Collider GetMuzzleBlocker(Transform muzzle);
 }
 
 /// <summary>
@@ -13,6 +15,10 @@ public interface IRangedAim
 public class RangedWeapon : Weapon
 {
     [SerializeField] private Transform firePoint; // 총알이 나가는 위치
+
+    public Transform AnimatedMuzzle { get; set; }
+    public bool TrackMuzzle { get; set; }
+    private bool _shotPending;
 
     private IRangedAim _aim;
     private RangedWeaponRuntimeData _rangedStats;
@@ -32,6 +38,7 @@ public class RangedWeapon : Weapon
 
     public event Action<int, int> OnAmmoChanged; // (현재 탄약, 탄창 크기) - UI용
     public event Action OnFired;
+    public event Action<Bullet> OnLaunched;
     public event Action<bool> OnReloadStateChanged; // 장전 시작(true)/종료(false) - UI용
 
     public override void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
@@ -94,6 +101,8 @@ public class RangedWeapon : Weapon
 
     private void ClearTransientState()
     {
+        _shotPending = false;
+        TrackMuzzle = false;
         _boostEndTime = 0f;
         SetReloading(false);
     }
@@ -121,7 +130,27 @@ public class RangedWeapon : Weapon
 
     protected override void PerformAttack()
     {
+        if (AnimatedMuzzle != null)
+        {
+            _shotPending = true;
+            OnFired?.Invoke();
+            return;
+        }
         FirePattern(1f, _rangedStats.BulletCount);
+        if (CurrentAmmo <= 0) StartReload();
+    }
+
+    // Animator가 손과 총구를 갱신한 뒤 같은 프레임에 발사한다.
+    private void LateUpdate()
+    {
+        if (!_shotPending)
+        {
+            if (TrackMuzzle && !IsReloading && Time.deltaTime > 0f) _aim?.AlignMuzzle(AnimatedMuzzle);
+            return;
+        }
+        _shotPending = false;
+        _aim?.AlignMuzzle(AnimatedMuzzle);
+        Launch(AnimatedMuzzle, 1f, _rangedStats.BulletCount, null);
         if (CurrentAmmo <= 0) StartReload();
     }
 
@@ -131,11 +160,16 @@ public class RangedWeapon : Weapon
     private void FirePattern(float damageMultiplier, int count, Gradient trailColor = null)
     {
         OnFired?.Invoke();
-        Quaternion baseRotation = _aim?.GetShotRotation(firePoint) ?? firePoint.rotation;
+        Launch(firePoint, damageMultiplier, count, trailColor);
+    }
+
+    private void Launch(Transform muzzle, float damageMultiplier, int count, Gradient trailColor)
+    {
+        Quaternion baseRotation = _aim?.GetShotRotation(muzzle) ?? muzzle.rotation;
 
         if (count <= 1)
         {
-            SpawnBullet(baseRotation, damageMultiplier, trailColor);
+            SpawnBullet(muzzle.position, baseRotation, damageMultiplier, trailColor);
             return;
         }
 
@@ -145,17 +179,20 @@ public class RangedWeapon : Weapon
 
         for (int i = 0; i < count; i++)
         {
-            SpawnBullet(baseRotation * Quaternion.Euler(0f, startAngle + step * i, 0f), damageMultiplier);
+            SpawnBullet(muzzle.position, baseRotation * Quaternion.Euler(0f, startAngle + step * i, 0f), damageMultiplier);
         }
     }
 
-    private void SpawnBullet(Quaternion rotation, float damageMultiplier, Gradient trailColor = null)
+    private void SpawnBullet(Vector3 position, Quaternion rotation, float damageMultiplier, Gradient trailColor = null)
     {
         int damage = RollDamage(damageMultiplier, out bool isCritical); // 총알마다 치명타 판정
         Bullet bullet = BulletPool.For(BulletOwner.Player).Get();
-        bullet.transform.SetPositionAndRotation(firePoint.position, rotation);
+        bullet.transform.SetPositionAndRotation(position, rotation);
         bullet.Initialize(damage, _rangedStats.BulletSpeed, _rangedStats.BulletLifetime, isCritical, trailColor);
         bullet.SetPiercing(_rangedStats.IsPiercing);
+        OnLaunched?.Invoke(bullet);
+        if (AnimatedMuzzle != null && _aim?.GetMuzzleBlocker(AnimatedMuzzle) is Collider blocker)
+            bullet.ResolveContact(blocker);
     }
 
     private void SetReloading(bool value)

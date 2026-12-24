@@ -11,14 +11,18 @@ public sealed class KatanaSwapMotion : ScriptableObject
     [SerializeField, InspectorName("대시 발도")] private AnimationClip dashSlash;
     [SerializeField, InspectorName("납도")] private AnimationClip sheathe;
 
-#if UNITY_EDITOR
-    [SerializeField, InspectorName("미리보기 전진 거리 (m)")]
-    [Tooltip("대시 진행률에 따른 표시용 이동 거리다. 게임 이동에는 쓰지 않는다.")]
+    [SerializeField, InspectorName("기준 전진 거리 (m)")]
+    [Tooltip("교체 대시와 미리보기에 공통으로 쓰는 이동 곡선")]
     private AnimationCurve previewTravel;
 
     public float PreviewDistance(float elapsed) =>
         DashEnd > 0f && previewTravel != null ? previewTravel.Evaluate(Mathf.Clamp01(elapsed / DashEnd)) : 0f;
-#endif
+
+    public float TravelProgress(float elapsed)
+    {
+        float end = PreviewDistance(DashEnd);
+        return end > 0f ? Mathf.Clamp01(PreviewDistance(elapsed) / end) : 0f;
+    }
 
     public bool IsReady => dashSlash && sheathe && dashSlash.length > 0f && sheathe.length > 0f;
     public float FinishHoldSeconds => Mathf.Max(0f, finishHoldSeconds);

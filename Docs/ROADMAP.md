@@ -77,12 +77,13 @@
 - [x] 착지 즉시 충격파 시작, 반경 9m로 조정. 상자 체력 1 및 일반 적·보스 공격으로 파괴 확인
 - [x] 에디터·개발 빌드에서 F8로 보스전 바로 시작
 - [ ] 튜토리얼 보스 실전 조정: 일반 방부터 플레이해 전투 시간, 회피 난이도와 반격 시간 확인
-- [x] [라이플·카타나 전투 테스트용 임시 모델](Models/Weapons/Prototype/README.md) 제작 및 FBX 확인 (Unity 미적용)
+- [x] [라이플·카타나 전투 테스트용 임시 모델](Models/Weapons/Prototype/README.md) 제작 및 FBX 확인
 - [x] [라이플·카타나 Blender 모션 v1](Models/Player/Player_WeaponMotion_v1.md) 제작, 45도·측면 영상과 104클립 FBX 재수입 검증
 - [x] [카타나 발도 모션 v2](Models/Player/Player_Katana_v2.md)와 칼집 제작, 납도 이동·3연격·일반 대시와 교체 발도 검증 (Blender)
 - [x] [카타나 v3](Models/Player/Player_Katana_v3.md) 날 방향 수정, 대시 중 교체 발도와 Unity [마무리 유지 시간](../Assets/Data/SwapSkills/KatanaSwapMotion.asset) 미리보기 검증
 - [x] [카타나 v4](Models/Player/Player_Katana_v4.md) 검과 손 장착, 발도·3연격·착지 자세 보정 및 여러 각도와 Unity 교체 미리보기 확인
-- [ ] Unity 플레이어에 라이플 v1·카타나 v4 장착, 이동·공격·일반 대시·교체 발도와 납도 전환, 기존 피격 혼합 검증
+- [x] [SampleScene F6](Models/Player/Player_WeaponTrial.md)에서 라이플 v1·카타나 v4 장착, 총구·이동 사격·장전, 3연격 궤적·판정, 일반 대시·교체 발도·납도와 피격 혼합 검증
+- [ ] F6 직접 플레이 의견 반영과 라이플·카타나 테스트 수치 조정
 - [ ] 계열 1개씩: 예: 샷건과 카타나, 계열 업그레이드 처리
 
 ## 허브 준비

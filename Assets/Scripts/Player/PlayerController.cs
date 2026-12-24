@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
     {
         if (IsPaused || _dodge.IsDodging) return; // 회피 중에는 조준·공격 불가
 
+        if (_weaponSystem.Melee?.Sequence is { IsActive: true }) return;
         _playerRotator.RotateTowardsMouse(_inputReader.MousePosition);
         _weaponSystem.TryAttack(_inputReader.IsAttackPressed);
     }
@@ -61,6 +62,12 @@ public class PlayerController : MonoBehaviour
         if (_dodge.IsDodging) return; // 회피 중 이동은 PlayerDodge가 담당
 
         Vector3 direction = GetMoveDirection();
+        if (_weaponSystem.Melee?.Sequence is { IsActive: true } action)
+        {
+            _sprint.Tick(false, false, Time.fixedDeltaTime);
+            action.Move(direction);
+            return;
+        }
         float speedMultiplier = _sprint.Tick(_inputReader.IsSprintPressed, direction.sqrMagnitude > 0.01f, Time.fixedDeltaTime);
         _playerMover.Move(direction, speedMultiplier);
     }

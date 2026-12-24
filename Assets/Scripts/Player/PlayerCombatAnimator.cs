@@ -35,6 +35,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private int _lastFireFrame = -1;
     private Rigidbody _body;
     private int _upperLayer, _hitLayer, _dodgeLayer;
+    private WeaponTrial _trial;
 
     private void Awake()
     {
@@ -44,6 +45,21 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _health = GetComponent<PlayerHealth>();
         _mover = GetComponent<PlayerMover>();
         _body = GetComponent<Rigidbody>();
+        CacheLayers();
+    }
+
+    public void Bind(WeaponTrial trial, RuntimeAnimatorController controller)
+    {
+        _trial = trial;
+        rangedVisual.SetActive(false);
+        meleeVisual.SetActive(false);
+        animator.runtimeAnimatorController = controller;
+        CacheLayers();
+        _trial.Bind(animator, rangedVisual.transform.parent);
+    }
+
+    private void CacheLayers()
+    {
         _upperLayer = animator.GetLayerIndex("Upper");
         _hitLayer = animator.GetLayerIndex("Hit");
         _dodgeLayer = animator.GetLayerIndex("Dodge");
@@ -83,7 +99,9 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         bool moving = local.sqrMagnitude > movementThreshold * movementThreshold;
         Vector3 input = moving
             ? local.normalized * (_sprint.IsSprinting ? 2f : 1f) : Vector3.zero;
-        animator.SetFloat(MoveRate, moving ? _mover.HitSpeedMultiplier : 1f);
+        float rate = moving ? _mover.HitSpeedMultiplier : 1f;
+        if (_trial && moving) rate = _trial.MoveRate(local.magnitude, _sprint.IsSprinting);
+        animator.SetFloat(MoveRate, rate);
         animator.SetFloat(MoveX, input.x, directionDamping, Time.deltaTime);
         animator.SetFloat(MoveZ, input.z, directionDamping, Time.deltaTime);
     }
@@ -91,6 +109,11 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private void Equip(Weapon weapon)
     {
         bool ranged = weapon == _weapons.Ranged;
+        if (_trial)
+        {
+            _trial.Show(ranged);
+            return;
+        }
         rangedVisual.SetActive(ranged);
         meleeVisual.SetActive(!ranged);
         // 교체 직전에 발사한 모션을 조준 자세로 덮지 않는다.
@@ -100,10 +123,18 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
 
     private void OnFire()
     {
+        if (_trial)
+        {
+            _trial.Fire();
+            return;
+        }
         _lastFireFrame = Time.frameCount;
         Attack(Fire, _weapons.Ranged);
     }
-    private void OnSwing(float range, float angle) => Attack(Swing, _weapons.Melee);
+    private void OnSwing(float range, float angle)
+    {
+        if (!_trial) Attack(Swing, _weapons.Melee);
+    }
 
     private void Attack(int state, Weapon weapon)
     {
@@ -115,6 +146,11 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     {
         if (_weapons.CurrentWeapon != _weapons.Ranged) return;
         if (active) animator.SetFloat(ActionRate, 1f / Mathf.Max(Mathf.Epsilon, _weapons.Ranged.RangedStats.ReloadTime));
+        if (_trial)
+        {
+            _trial.Reload(active);
+            return;
+        }
         animator.Play(active ? Reload : Aim, _upperLayer, 0f);
     }
 
@@ -129,6 +165,11 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     {
         animator.SetLayerWeight(_dodgeLayer, 1f);
         animator.SetFloat(DodgeRate, 1f / Mathf.Max(Mathf.Epsilon, data.duration));
+        if (_trial)
+        {
+            _trial.Dodge();
+            return;
+        }
         animator.Play(data.dodgeType == DodgeType.Dash ? Dash : Roll, _dodgeLayer, 0f);
     }
 

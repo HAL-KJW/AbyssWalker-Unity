@@ -1,0 +1,120 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// 개발용 장비 묶음. 기존 플레이어와 무기 슬롯을 그대로 쓴다.
+public sealed class WeaponTrial : MonoBehaviour
+{
+    [SerializeField] private Key testKey = Key.F6;
+    [SerializeField] private RangedWeaponData rifleData;
+    [SerializeField] private MeleeWeaponData katanaData;
+    [SerializeField] private RuntimeAnimatorController controller;
+    [SerializeField] private Transform rifle, muzzle, katana, tip, sheath;
+    [SerializeField] private KatanaCombo combo;
+    [SerializeField] private BladeTrail trail;
+    [SerializeField, Min(0.01f)] private float jogSpeed = 5f, runSpeed = 8f;
+    [SerializeField, Min(0f)] private float aimHold = 0.45f;
+    [SerializeField, Min(0.01f)] private float lowerTime = 0.23f;
+
+    private static readonly int RifleMove = Animator.StringToHash("Base Layer.Rifle");
+    private static readonly int KatanaMove = Animator.StringToHash("Base Layer.Katana");
+    private static readonly int AimWeight = Animator.StringToHash("AimWeight");
+    private static readonly int Recoil = Animator.StringToHash("Recoil.Rifle_FireUpper");
+    private static readonly int ReloadState = Animator.StringToHash("Upper.Rifle_Reload");
+    private static readonly int RifleDash = Animator.StringToHash("Dodge.Rifle_Dash");
+    private static readonly int KatanaDash = Animator.StringToHash("Dodge.Katana_Dash");
+    private static readonly int SheatheDash = Animator.StringToHash("Dodge.Katana_SheatheDash");
+
+    private Animator _animator;
+    private WeaponSystem _weapons;
+    private int _upper, _recoil, _dodge;
+    private float _aimUntil;
+    private bool _ranged;
+
+    public Key TestKey => testKey;
+
+    public void Equip(WeaponSystem weapons)
+    {
+        _weapons = weapons;
+        weapons.GetComponent<PlayerCombatAnimator>().Bind(this, controller);
+        weapons.Ranged.AnimatedMuzzle = muzzle;
+        weapons.Ranged.OnLaunched += Flash;
+        weapons.Melee.Sequence = combo;
+        weapons.EquipPair(rifleData, katanaData);
+    }
+
+    private void OnDestroy()
+    {
+        if (_weapons && _weapons.Ranged) _weapons.Ranged.OnLaunched -= Flash;
+    }
+
+    public void Bind(Animator animator, Transform rightHand)
+    {
+        _animator = animator;
+        _upper = animator.GetLayerIndex("Upper");
+        _recoil = animator.GetLayerIndex("Recoil");
+        _dodge = animator.GetLayerIndex("Dodge");
+        rifle.SetParent(rightHand, false);
+        katana.SetParent(rightHand, false);
+        foreach (Transform bone in animator.GetComponentsInChildren<Transform>(true))
+        {
+            if (bone.name != "LeftHand") continue;
+            sheath.SetParent(bone, false);
+            break;
+        }
+        trail.Bind(katana, tip);
+        combo.Bind(_weapons, animator, trail);
+    }
+
+    public void Show(bool ranged)
+    {
+        _ranged = ranged;
+        rifle.gameObject.SetActive(ranged);
+        katana.gameObject.SetActive(!ranged);
+        sheath.gameObject.SetActive(!ranged);
+        _animator.SetLayerWeight(_upper, 0f);
+        _animator.SetLayerWeight(_recoil, 0f);
+        _aimUntil = 0f;
+        _weapons.Ranged.TrackMuzzle = false;
+        _animator.SetFloat(AimWeight, 0f);
+        _animator.Play(ranged ? RifleMove : KatanaMove, 0, 0f);
+    }
+
+    private void Update()
+    {
+        if (!_ranged || Time.time <= _aimUntil) return;
+        _weapons.Ranged.TrackMuzzle = false;
+        float weight = _animator.GetFloat(AimWeight);
+        if (weight > 0f) _animator.SetFloat(AimWeight, Mathf.MoveTowards(weight, 0f, Time.deltaTime / lowerTime));
+    }
+
+    public float MoveRate(float speed, bool running) => speed / (running ? runSpeed : jogSpeed);
+
+    public void Fire()
+    {
+        _aimUntil = Time.time + aimHold;
+        _weapons.Ranged.TrackMuzzle = true;
+        _animator.SetFloat(AimWeight, 1f);
+        _animator.SetLayerWeight(_recoil, 1f);
+        _animator.Play(Recoil, _recoil, 0f);
+    }
+
+    private void Flash(Bullet bullet) => trail.Flash(bullet.transform.position, bullet.transform.forward);
+
+    public void Reload(bool active)
+    {
+        _animator.SetLayerWeight(_upper, active ? 1f : 0f);
+        if (!active) return;
+        _animator.SetLayerWeight(_recoil, 0f);
+        _animator.Play(ReloadState, _upper, 0f);
+    }
+
+    public void Dodge()
+    {
+        _weapons.Ranged.TrackMuzzle = false;
+        int state = _ranged ? RifleDash : combo.CanSheatheDash ? SheatheDash : KatanaDash;
+        CancelAction();
+        _animator.Play(state, _dodge, 0f);
+    }
+
+    public void CancelAction() => combo.Cancel();
+}

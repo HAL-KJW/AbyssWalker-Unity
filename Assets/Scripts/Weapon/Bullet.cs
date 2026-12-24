@@ -83,7 +83,9 @@ public class Bullet : MonoBehaviour
         _rigidbody.linearVelocity = transform.forward * _speed;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) => ResolveContact(other);
+
+    internal void ResolveContact(Collider other)
     {
         if (_isReleased) return; // 이미 풀에 반환된 총알은 무시
 

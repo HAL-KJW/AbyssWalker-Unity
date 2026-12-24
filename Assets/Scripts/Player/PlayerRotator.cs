@@ -26,16 +26,8 @@ public class PlayerRotator : MonoBehaviour, IRangedAim
     // 몸 회전과 별개로 매 발의 총구와 커서를 사용한다.
     public Quaternion GetShotRotation(Transform muzzle)
     {
-        if (_mainCamera == null || !InputReader.TryReadMousePosition(out Vector2 cursor)
-            || !_mainCamera.pixelRect.Contains(cursor)) return muzzle.rotation;
-
-        Ray ray = _mainCamera.ScreenPointToRay(cursor);
+        if (!TryGetTarget(muzzle, out Vector3 point)) return muzzle.rotation;
         Vector3 origin = muzzle.position;
-        Plane plane = new Plane(Vector3.up, origin);
-        if (!plane.Raycast(ray, out float distance)) return muzzle.rotation;
-
-        if (!TryGetExposedEnemyPoint(ray, origin, out Vector3 point))
-            point = ray.GetPoint(distance);
 
         Vector3 direction = point - origin;
         Vector3 fromPlayer = CalculateLookDirection(point);
@@ -46,6 +38,50 @@ public class PlayerRotator : MonoBehaviour, IRangedAim
             || Vector3.Dot(fromPlayer, horizontal) <= 0f) return muzzle.rotation;
 
         return Quaternion.LookRotation(direction);
+    }
+
+    private bool TryGetTarget(Transform muzzle, out Vector3 point)
+    {
+        point = default;
+        if (_mainCamera == null || !InputReader.TryReadMousePosition(out Vector2 cursor)
+            || !_mainCamera.pixelRect.Contains(cursor)) return false;
+        Ray ray = _mainCamera.ScreenPointToRay(cursor);
+        if (TryGetExposedEnemyPoint(ray, muzzle.position, out point)) return true;
+        Plane plane = new Plane(Vector3.up, muzzle.position);
+        if (!plane.Raycast(ray, out float distance)) return false;
+        point = ray.GetPoint(distance);
+        return true;
+    }
+
+    // 총구가 몸 중심에서 옆으로 떨어진 만큼 조준 각도를 보정한다.
+    public void AlignMuzzle(Transform muzzle)
+    {
+        if (!TryGetTarget(muzzle, out Vector3 point)) return;
+        Vector3 to = CalculateLookDirection(point);
+        if (to.sqrMagnitude <= minAimDistance * minAimDistance) return;
+        Vector3 axis = Vector3.ProjectOnPlane(muzzle.forward, Vector3.up).normalized;
+        float offset = Vector3.Dot(muzzle.position - transform.position, Vector3.Cross(Vector3.up, axis));
+        float correction = Mathf.Asin(Mathf.Clamp(offset / to.magnitude, -1f, 1f)) * Mathf.Rad2Deg;
+        float yaw = Vector3.SignedAngle(axis, to, Vector3.up) - correction;
+        transform.rotation = Quaternion.AngleAxis(yaw, Vector3.up) * transform.rotation;
+    }
+
+    public void FaceCursor()
+    {
+        if (!TryGetTarget(transform, out Vector3 point)) return;
+        Vector3 direction = CalculateLookDirection(point);
+        if (direction.sqrMagnitude > minAimDistance * minAimDistance)
+            transform.rotation = Quaternion.LookRotation(direction);
+    }
+
+    // 긴 총구가 벽을 넘었을 때도 벽 뒤로 탄환이 새지 않게 한다.
+    public Collider GetMuzzleBlocker(Transform muzzle)
+    {
+        Vector3 origin = transform.position;
+        origin.y = muzzle.position.y;
+        if (!Physics.Linecast(origin, muzzle.position, out RaycastHit hit, aimBlockers, QueryTriggerInteraction.Ignore))
+            return null;
+        return hit.transform.IsChildOf(transform) ? null : hit.collider;
     }
 
     private bool TryGetExposedEnemyPoint(Ray ray, Vector3 origin, out Vector3 point)

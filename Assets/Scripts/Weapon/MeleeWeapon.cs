@@ -1,5 +1,14 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+
+public interface IMeleeSequence
+{
+    bool IsActive { get; }
+    void BeginAttack();
+    void Move(Vector3 direction);
+    void Cancel();
+}
 
 /// <summary>
 /// 근접 무기 (단검, 카타나, 둔기, 너클)
@@ -15,6 +24,10 @@ public class MeleeWeapon : Weapon
     private MeleeWeaponRuntimeData _meleeStats;
     private PlayerStamina _stamina;
     private float _nextHitMultiplier = 1f; // 다음 1타 추가 배율 (교체 스킬 등)
+    private readonly HashSet<IDamageable> _struck = new(MaxHits);
+
+    public IMeleeSequence Sequence { get; set; }
+    public event Action<Vector3> OnContact;
 
     public event Action<float, float> OnSwing; // (범위, 각도) - 휘두르기 이펙트용
 
@@ -25,23 +38,36 @@ public class MeleeWeapon : Weapon
     {
         base.Initialize(stats, owner, playerStats);
         _meleeStats = (MeleeWeaponRuntimeData)stats;
+        _nextHitMultiplier = 1f;
         _stamina = owner.GetComponent<PlayerStamina>();
     }
 
     /// <summary>
     /// 비용 없이 즉시 타격 (교체 스킬용)
     /// </summary>
-    public void StrikeFree(float damageMultiplier = 1f) => HitArc(damageMultiplier);
+    public void StrikeFree(float damageMultiplier = 1f, int blockers = 0) => HitArc(damageMultiplier, blockers);
 
     public void SetNextHitMultiplier(float multiplier) => _nextHitMultiplier = multiplier;
 
     protected override bool TryPayCost()
     {
+        if (Sequence is { IsActive: true }) return false;
         return _stamina == null || _stamina.TryConsume(_meleeStats.StaminaCost);
+    }
+
+    public override void OnUnequip()
+    {
+        Sequence?.Cancel();
+        base.OnUnequip();
     }
 
     protected override void PerformAttack()
     {
+        if (Sequence != null)
+        {
+            Sequence.BeginAttack();
+            return;
+        }
         HitArc(_nextHitMultiplier);
         _nextHitMultiplier = 1f;
     }
@@ -49,13 +75,14 @@ public class MeleeWeapon : Weapon
     /// <summary>
     /// 플레이어 정면 부채꼴 안의 적에게 데미지
     /// </summary>
-    private void HitArc(float damageMultiplier)
+    private void HitArc(float damageMultiplier, int blockers = 0)
     {
         Vector3 origin = Owner.position;
         Vector3 forward = Owner.forward;
         float halfAngle = _meleeStats.AttackAngle * 0.5f;
         OnSwing?.Invoke(_meleeStats.AttackRange, _meleeStats.AttackAngle);
 
+        _struck.Clear();
         int count = Physics.OverlapSphereNonAlloc(origin, _meleeStats.AttackRange, HitBuffer, hitMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < count; i++)
         {
@@ -67,6 +94,11 @@ public class MeleeWeapon : Weapon
 
             IDamageable damageable = target.GetComponentInParent<IDamageable>();
             if (damageable == null) continue;
+            Vector3 contact = target.ClosestPoint(origin);
+            if (blockers != 0 && Physics.Linecast(origin, contact, out RaycastHit hit, blockers,
+                    QueryTriggerInteraction.Ignore) && hit.collider != target) continue;
+            if (!_struck.Add(damageable)) continue;
+            OnContact?.Invoke(contact);
             int damage = RollDamage(damageMultiplier, out bool isCritical); // 대상마다 치명타 판정
             damageable.TakeDamage(damage, isCritical);
         }

@@ -40,6 +40,7 @@ public class MeleeSwingVisual : MonoBehaviour
 
     private void Show(float range, float angle)
     {
+        if (_weapon.Sequence != null) return;
         if (!Mathf.Approximately(range, _builtRange) || !Mathf.Approximately(angle, _builtAngle))
             BuildMesh(range, angle); // 범위가 바뀔 때만 메시 재생성
 

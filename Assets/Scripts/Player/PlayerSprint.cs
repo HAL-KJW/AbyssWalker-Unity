@@ -15,6 +15,7 @@ public class PlayerSprint : MonoBehaviour
     private bool _exhausted;
 
     public bool IsSprinting { get; private set; }
+    public float CurrentMultiplier => IsSprinting ? speedMultiplier : 1f;
 
     private void Awake() => _stamina = GetComponent<PlayerStamina>();
 

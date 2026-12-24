@@ -45,6 +45,16 @@ public class WeaponSystem : MonoBehaviour
 
     private void Start()
     {
+        EquipPair(rangedWeaponData, meleeWeaponData);
+    }
+
+    // 같은 슬롯을 다시 써서 HUD와 강화 구독을 유지한다.
+    public void EquipPair(RangedWeaponData gun, MeleeWeaponData blade)
+    {
+        if (CurrentWeapon != null) CurrentWeapon.OnUnequip();
+        rangedWeaponData = gun;
+        meleeWeaponData = blade;
+        _nextSwapTime = 0f;
         SetupWeapon(rangedWeapon, rangedWeaponData);
         SetupWeapon(meleeWeapon, meleeWeaponData);
 

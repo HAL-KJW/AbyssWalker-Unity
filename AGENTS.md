@@ -29,6 +29,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 
 ## 조작
 WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기, Space 회피, E 상호작용
+- F6은 에디터·개발 빌드에서 첫 방 클리어 전에 [라이플·카타나](Docs/Models/Player/Player_WeaponTrial.md)를 장착하고 F7 샘플 방에 들어간다. W+A로 다리를 건넌다. F8로 장비를 유지해 보스전도 확인할 수 있다. 다시 시작하면 기본 권총·단검이다.
 - 에디터·개발 빌드에서 첫 방 클리어 전에 F7을 누르면 망각의 심연 샘플로 바뀐다. 다리에서 W+A로 진입한다. DungeonManager의 Sample Room과 Sample Room Test Key에서 변경한다.
 - 테스트 전용 F8: 에디터·개발 빌드에서 현재 체력과 강화를 유지해 보스전으로 바로 이동. DungeonManager의 Boss Test Key에서 변경 가능.
 
@@ -134,7 +135,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [카타나 v4](Docs/Models/Player/Player_Katana_v4.md)에서 발도 시 검 끝과 손목 방향, 3연격 전환과 착지 자세를 보정했다. [여러 각도 영상](Docs/Models/Player/Player_Katana_Review_v4.mp4)과 43클립·70본, 전환 57곳을 확인했다. Unity [교체 미리보기](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(기본 0.4초)을 조절한다. 실제 플레이어 미연결. [검증 기록](Docs/WORK_HISTORY.md#카타나-발도와-팔다리-보정-v4) 참고.
+- [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 F6으로 연결했다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(기본 0.4초)을 조절한다. 가상 입력으로 총구 생성 위치, 네 방향 명중, 이동 사격·장전·피격, 검 3타와 교체 1타, 납도·대시·취소를 확인했다. [검증 기록](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트) 참고.
 - SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 대홀에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
 - [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. HubPreview는 독립 검토용이며 SampleScene도 같은 대홀 프리팹을 쓴다.
 - [피격 모션](Assets/Art/Models/Player/Player_Hit_v1.fbx)을 기존 Generic의 Upper와 Dodge 사이 Hit 레이어에 적용했다. 적 공격 컴포넌트에서 강도, PlayerMover에서 둔화 시간·비율을 조절한다. SampleScene 가상 입력과 F8 보스전에서 걷기 5→3.5, 달리기 8→5.6, 사격·장전·단검·회피 유지, 도약 직격과 충격파 구분, 사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md#주인공-피격-unity-적용)과 `D:\AW_Temp\PlayerHitUnity_20261223` 참고.
@@ -153,13 +154,13 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
-- 실제 캐릭터에는 [라이플 v1](Docs/Models/Player/Player_WeaponMotion_v1.md)과 카타나 v4의 새 장착값을 쓴다. 임의 보폭 전환, 교체 전진과 베기 동기화, 피격 혼합은 미검증이다. 기본 이동은 Jog, 달리기는 Run이다. 코트와 허벅지 일부 겹침, 착지 보간 중 밑창 약 1.8mm 침하가 남는다. 교체 거리·판정, 후딜 대시 취소와 추가 베기 강화는 미정이다.
+- F6을 직접 플레이해 라이플 급회전·연사, 카타나 진입 감속과 3타 구분, 교체 정지·취소 감각을 확인한다. 속도·피해·거리·회피 취소는 테스트값이다. 코트와 허벅지 일부 겹침, 착지 보간 중 밑창 약 1.8mm 침하는 원본에 남는다. 허브 지급·해금, 계열 강화와 추가 베기는 별도다.
 - 달리는 뒷모습에서는 일반 피격이 작게 보인다. 직접 플레이로 피격 구분과 둔화 후 회피 감각을 확인한다.
 - 이동하는 적을 상대로 직접 플레이하며 빠른 방향 전환과 근접 사격 감각을 확인한다. 근접 안전 거리는 PlayerRotator의 Min Aim Distance에서 조절한다.
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/Models/Player/Player_WeaponMotion_v1.md, Docs/Models/Player/Player_Katana_v4.md를 읽고 Unity 플레이어에 라이플 v1과 카타나 v4를 장착해 이동·공격 전환을 확인해 줘. 교체는 대시 중 베고 KatanaSwapMotion의 유지 시간 뒤 납도해 줘. 일반 대시는 납도 상태로 하고 권총·단검·피격은 유지해 줘.
+> AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 직접 플레이한 내 피드백을 반영해 줘. 라이플 총구와 커서 조준, 카타나 3연격과 교체 발도, 피격·회피를 확인하고 기본 권총·단검은 유지해 줘. 허브 지급과 강화는 별도 작업으로 남겨 둬.
 
 허브 별도 확인
 > SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.

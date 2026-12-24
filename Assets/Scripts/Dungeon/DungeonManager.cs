@@ -22,6 +22,7 @@ public class DungeonManager : MonoBehaviour
     [SerializeField] private RoomController sampleRoom;
     [SerializeField] private Key sampleRoomTestKey = Key.F7;
     [SerializeField] private Key bossTestKey = Key.F8;
+    private WeaponTrial _trial;
 
     private RoomController _room;
     private RoomController _lastPrefab;
@@ -44,11 +45,22 @@ public class DungeonManager : MonoBehaviour
         if (keyboard == null || _transitioning || _room == null || RoomIndex >= TotalRooms - 1) return;
         bool testRoom = sampleRoomTestKey != Key.None && keyboard[sampleRoomTestKey].wasPressedThisFrame;
         bool testBoss = bossTestKey != Key.None && keyboard[bossTestKey].wasPressedThisFrame;
-        if (!testRoom && !testBoss) return;
+        var weaponTrial = data.weaponTrial;
+        bool testWeapons = weaponTrial && !_trial && weaponTrial.TestKey != Key.None
+            && keyboard[weaponTrial.TestKey].wasPressedThisFrame;
+        if (!testRoom && !testBoss && !testWeapons) return;
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
 
-        if (testRoom && RoomIndex == 0 && sampleRoom != null && _lastPrefab != sampleRoom
-            && _room.CurrentState != RoomController.State.Cleared)
+        bool canSample = RoomIndex == 0 && sampleRoom && _room.CurrentState != RoomController.State.Cleared;
+        if (testWeapons && canSample)
+        {
+            var weapons = player.GetComponent<WeaponSystem>();
+            if (weapons.IsSwapLocked) return;
+            _trial = Instantiate(weaponTrial, player.transform, false);
+            _trial.Equip(weapons);
+            testRoom = true;
+        }
+        if (testRoom && canSample && _lastPrefab != sampleRoom)
         {
             _room.EndCombat();
             LoadRoom(sampleRoom, data.firstReward, false);
@@ -179,6 +191,7 @@ public class DungeonManager : MonoBehaviour
 
     private void MovePlayer(Transform spawn)
     {
+        if (_trial) _trial.CancelAction();
         player.linearVelocity = Vector3.zero;
         player.position = spawn.position;
         player.rotation = spawn.rotation;

@@ -24,3 +24,4 @@ MonoBehaviour:
   rewardPool:
   - {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}
   - {fileID: 11400000, guid: fabd333124098e24ebb3ee41754dfaac, type: 2}
+  weaponTrial: {fileID: 7705166266398924691, guid: 3389c6ebfb813ce4bbe2a5f66ae11f66, type: 3}

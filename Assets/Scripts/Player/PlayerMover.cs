@@ -74,7 +74,11 @@ public class PlayerMover : MonoBehaviour
     {
         HitSpeedMultiplier = Time.time < _slowUntil ? 1f - heavyHitSlowRatio : 1f;
         float speed = _stats.RuntimeData.MoveSpeed * speedMultiplier * HitSpeedMultiplier;
-        Vector3 velocity = direction * speed;
+        SetPlanarVelocity(direction * speed);
+    }
+
+    public void SetPlanarVelocity(Vector3 velocity)
+    {
         _rigidbody.linearVelocity = new Vector3(velocity.x, _rigidbody.linearVelocity.y, velocity.z);
     }
 }

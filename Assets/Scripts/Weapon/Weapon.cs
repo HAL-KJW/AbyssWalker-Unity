@@ -21,6 +21,7 @@ public abstract class Weapon : MonoBehaviour
     public virtual void Initialize(WeaponRuntimeData stats, Transform owner, PlayerRuntimeData playerStats)
     {
         Stats = stats;
+        _nextAttackTime = 0f;
         Owner = owner;
         PlayerStats = playerStats;
     }
