@@ -51,6 +51,8 @@
 - [x] 보스 받침 FBX Unity 적용과 기존 재질·클립 유지, F8 포효·계단 낙하·방 완료 확인
 - [x] 보스 돌 틈의 입체 기운과 분노 시 아치 분출·지속, F8 공격 예고·사망 소멸·풀 재사용 확인
 - [x] 최종 보스 사망 모션과 풀 반환 뒤 클리어 처리. F8 처치·일시정지·재개·재시작과 일반 방 진행 확인
+- [x] 돌격형 [모션 v3](Models/Enemies/돌격형/README.md) 7종 Blender 제작. 8m/s 갤럽, 도약·착지 무게감, v2 비교 영상과 Unity용 FBX
+- [ ] 돌격형 v3 Unity 적용(Chase 24프레임, 블렌드 기준 8m/s)과 실제 접지·전환 확인
 - [ ] 사수형·돌격형 직접 조작 체감 확인과 전용 이펙트
 - [x] 망각의 심연 [일반 전투방 컨셉아트 v1](ConceptArt/TutorialMap-v1.png)과 [어두운 조명 시안 v2](ConceptArt/TutorialMap-v2.png) 제작
 - [x] Blender 비교용 [석조 기둥 정면·쿼터뷰 원화](ConceptArt/TutorialPillar-v1.png) 제작

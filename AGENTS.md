@@ -143,6 +143,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 보스 도약 직격 때 플레이어가 눌렸다 튀는 문제를 수정했다. `TutorialBossAttack`에서 공중에 있는 동안 플레이어와 총의 몸 충돌을 제외하고 착지 판정 후 수평으로 분리한다. SampleScene F8과 원본 방 비교에서 높이 변화 0.002mm 미만, 2페이즈 충격파와 구르기 무적, 풀 반환·클리어를 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossLanding_20261223` 참고.
 - [보스 돌 받침](Docs/Models/Enemies/튜토리얼보스/ArchSupport/README.md)과 틈새 기운을 Unity에 적용했다. 보스 프리팹 루트의 `TutorialBossEmbers`에서 위치·분노 곡선·소멸 시간을, `M_TutorialBoss_Rift`에서 색과 흐름을 조절한다. F8 게임 영상에서 아치 사이 분출·지속, 예고, 1.55초 소멸, 계단 낙하·클리어·같은 보스 재사용을 확인했다. 사망 초반 돌과 계단의 일부 겹침은 남는다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\BossRift_20261218` 참고.
 - 권총 교체는 `QuickDraw` SO에서 피해·연사 배율과 지속시간을 조절한다. 교체탄 1발의 청록색 궤적은 Trail Color에서 바꾼다. 풀 재사용 시 일반탄은 노랑·주황으로 복원된다. 게이지는 SampleScene의 `HUD/ReloadGauge`에서 높이·크기·두께·색을 조절한다. 정식 방 B·C 가상 입력에서 교체 직후 탄창 6/6, 이동 0m, 발사 간격 0.5 → 0.4167 → 0.5초와 장전·취소·사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Pistol_20261218_0003` 참고.
+- [돌격형 모션 v3](Docs/Models/Enemies/돌격형/README.md) 7종과 Unity용 FBX를 Blender에서 만들었다. Unity에는 아직 v2가 적용돼 있다. 적용할 때 Chase 끝 프레임을 24, 블렌드 기준을 8로 바꿔야 한다. 공격 분할 길이와 타이밍은 v2와 같다. [검증 기록](Docs/WORK_HISTORY.md#돌격형-모션-v3) 참고.
 - [망각자 모션 v2](Docs/Models/Enemies/망각자/Enemy_Melee_Motion_v2.blend) 5종을 기존 Unity FBX에 적용했다. SampleScene 자동 검증에서 추격·피격, 예고 뒤 0.614초에 피해, 0.814초 회복, 사망 1.618초 후 풀 반환·재사용을 확인했다. 왼쪽 어깨 안쪽의 작은 천 겹침은 튜토리얼 테스트 범위에서 허용한다. [검증 기록](Docs/WORK_HISTORY.md#망각자) 참고.
 - `PlayerRotator`의 `IRangedAim`으로 몸 회전과 발사 방향을 분리했다. 정식 방에서 가상 입력으로 2~5m 정지 적 네 방향 첫발 명중이 1/4 → 4/4로 바뀌었다. 관통탄도 기둥에서 멈춘다. [검증 기록](Docs/WORK_HISTORY.md)과 `D:\AW_Temp\Aim_20261217_154350` 참고.
 - [정식 튜토리얼](Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C와 보스방을 연결했다. 일반 방 4개를 무작위로 고른다. A·B·C의 출구는 각각 2·3·2개다. 원본 충돌체 120개와 소환점 32곳을 대조했다. 방별 바닥, 절벽·안개, 문과 기둥은 프리팹에서 조절한다.
@@ -165,6 +166,9 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 허브 별도 확인
 > SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.
+
+돌격형 v3 적용
+> AGENTS.md와 Docs/Models/Enemies/돌격형/README.md를 읽고 돌격형 v3 FBX를 Unity에 적용해 줘. AI·판정·밸런스 수치는 유지하고 8m/s 추격 접지와 Windup → Charge → Recover, 벽 충돌, 피격·사망 전환을 플레이 모드에서 확인해 줘.
 
 피격 별도 확인
 > AGENTS.md와 Docs/WORK_HISTORY.md의 주인공 피격 Unity 적용 항목을 읽고 정식 튜토리얼과 F8에서 일반·강한 피격의 구분, 이동 중 사격·장전과 둔화 직후 회피 감각을 확인해 줘. 기존 공격 판정과 피격 무적은 유지해 줘.
