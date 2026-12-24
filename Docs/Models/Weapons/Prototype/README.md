@@ -15,4 +15,4 @@
 
 - [칼집 Blender 원본](Katana_Sheath_v1.blend)과 [FBX](Katana_Sheath_v1.fbx)는 기존 Katana_Test_v1과 함께 쓴다. 8개 메시, 840삼각형, 5개 재질이다.
 - 원점 `Katana_Sheath`는 입구 중앙, 길이 방향은 Blender -Y다. 왼손 지점 `Katana_SheathHand`는 로컬 (0, -0.105, 0.001)m다. 수납한 `Katana_Grip`은 칼집 로컬 (0, 0.124, 0)m에 같은 회전으로 놓인다.
-- [카타나 모션 v2의 장착값](../../Player/Player_Katana_v2.md#이동과-장착)을 쓴다. 검은 오른손, 칼집은 왼손에 독립적으로 붙인다. 두 소품 모두 배율 1이다. Unity 미적용.
+- [카타나 v3](../../Player/Player_Katana_v3.md)도 [v2의 장착값](../../Player/Player_Katana_v2.md#이동과-장착)을 쓴다. 검은 오른손, 칼집은 왼손에 배율 1로 붙인다. Unity 교체 미리보기에서 확인했고 실제 플레이어에는 미적용이다.
