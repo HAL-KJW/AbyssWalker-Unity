@@ -125,7 +125,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ## 진행 상황 / 다음 작업
 
 ### 사용자 결정
-- 카타나는 허리에 납도한 채 칼집과 손잡이를 잡고 달릴 때 상체를 살짝 숙인다. 한 번 뽑아 빠르게 세 번 벤 뒤 납도한다. 일반 대시는 납도한 채 이동하거나 이동하며 넣는다. 교체는 짧은 몸 잔상을 남기며 목표 방향으로 순보해 발도한다. 지나간 적과 파괴물은 모두 통과하며 각각 한 번 벤다. 벽과 기둥은 넘지 않는다. 도착한 자세를 유지한 뒤 납도한다. 순보 거리와 마무리 유지 시간, 교체 후 납도 재생 속도는 Unity에서 따로 조절한다.
+- 카타나는 허리에 납도한 채 칼집과 손잡이를 잡고 달릴 때 상체를 살짝 숙인다. 한 번 뽑아 빠르게 세 번 벤 뒤 납도한다. 일반 대시는 납도한 채 이동하거나 이동하며 넣는다. 교체는 목표 방향으로 순보해 발도한다. 몸 잔상은 도착 후 잠시 선명하게 유지하고 출발점부터 차례로 지운다. 잔상 유지 시간과 농도는 순보 속도와 따로 조절한다. 지나간 적과 파괴물은 모두 통과하며 각각 한 번 벤다. 벽과 기둥은 넘지 않는다. 도착한 자세를 유지한 뒤 납도한다. 순보 거리와 마무리 유지 시간, 교체 후 납도 재생 속도는 Unity에서 따로 조절한다.
 - 일반 근접 공격·사수 탄환·보스 내려찍기·휩쓸기·착지 충격파는 일반 피격이다. 보스 돌진은 강한 피격에 포함한다. 피해량·치명타와 강도는 독립이다.
 - 튜토리얼 보스는 양쪽 돌 받침과 등 계단 아치, 작은 균열, 2페이즈 벌어짐을 유지한다. 팔·다리·몸통·등의 틈 안에서 검보라 기운이 불처럼 일렁이게 한다. 2페이즈는 포효 때 강하게 번지고 다음 공격에도 열린 계단 사이에서 계속 샌다. 전체 밝기는 절제하고 사망 때 천천히 식힌다.
 - 권총 Q 교체 시 탄창을 채우고 커서 방향으로 탄약 소모 없이 일반 피해의 1.5배인 강화탄 1발을 쏜다. 이후 2초간 연사 속도 +20%. 시간 걸리는 수동·자동 장전에만 머리 위에 원형 게이지를 표시한다.
@@ -135,7 +135,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- F6 카타나 Q에 [순보](Docs/Models/Player/Player_KatanaStep.mp4)를 적용했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에서 거리 3m·시간 0.16초·판정 반폭 0.65m, WeaponTrial의 Blade Trail에서 잔상 수·시간·농도를 바꾼다. 6m 검사에서 적 2명과 파괴물 2개를 통과하며 각각 한 번 맞혔다. 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구를 확인했다. [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
+- F6 카타나 Q [순보 영상](Docs/Models/Player/Player_KatanaStep.mp4). [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab) → Blade Trail → 순보 몸 잔상에서 유지 시간 0.14초·농도 0.74·소멸 간격 0.07초를 조절한다. 6m와 3m에서 4개 유지 후 [순차 소멸](Docs/WORK_HISTORY.md#순보-몸-잔상)을 확인했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에 저장된 값은 3m·0.16초·판정 반폭 0.65m다. 적·파괴물 통과와 개별 1회 타격, 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구는 [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
 - [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 F6으로 연결했다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(기본 0.4초)과 납도 재생 속도(기본 1배)를 조절한다. [교체 납도 0.5·1·2배](Docs/WORK_HISTORY.md#카타나-교체-납도-속도)와 [총구·사격·장전·피격·3연격·대시](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트)를 확인했다.
 - SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 대홀에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
 - [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. HubPreview는 독립 검토용이며 SampleScene도 같은 대홀 프리팹을 쓴다.
@@ -161,7 +161,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-> AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 직접 확인한 카타나 Q 순보의 속도·거리·몸 잔상과 납도 속도 피드백을 반영해 줘. 적·파괴물 통과와 1회 타격, 벽·기둥 차단은 유지해 줘.
+> AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 카타나 Q 순보 후 잔상이 적과 공격 예고를 가리는지 확인한 내 피드백을 반영해 줘. 순보 속도와 판정은 유지해 줘.
 
 허브 별도 확인
 > SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.

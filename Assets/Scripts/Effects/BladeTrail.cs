@@ -20,17 +20,22 @@ public sealed class BladeTrail : MonoBehaviour
     [SerializeField, Min(0f)] private float shardScale = 0.86f;
     [SerializeField] private Color flashTint = new(1f, 0.55f, 0.14f);
 
-    [Header("교체 발도 잔상")]
-    [SerializeField, Range(1, 6)] private int echoCount = 4;
-    [SerializeField, Min(0.01f)] private float echoLife = 0.2f;
-    [SerializeField, Range(0f, 1f)] private float echoOpacity = 0.48f;
+    [Header("순보 몸 잔상")]
+    [SerializeField, Range(1, 6), InspectorName("잔상 수")] private int echoCount = 4;
+    [Tooltip("순보가 끝난 뒤 첫 잔상이 흐려지기 전까지의 시간")]
+    [SerializeField, Min(0f), InspectorName("잔상 유지 시간 (초)")] private float echoHold = 0.14f;
+    [Tooltip("0이면 몸 잔상만 끈다. 검기와 타격은 그대로 유지한다.")]
+    [SerializeField, Range(0f, 1f), InspectorName("잔상 농도")] private float echoOpacity = 0.74f;
+    [Tooltip("출발점부터 다음 잔상이 흐려지기 시작할 때까지의 간격")]
+    [SerializeField, Min(0f), InspectorName("소멸 간격 (초)")] private float echoInterval = 0.07f;
+    [SerializeField, Min(0.01f), InspectorName("각 잔상이 흐려지는 시간 (초)")] private float echoFade = 0.14f;
     private KatanaEcho _echo;
 
     internal void BindEcho(SkinnedMeshRenderer skin) =>
         _echo = new KatanaEcho(skin, _renderer.sharedMaterial, echoCount);
 
     internal void StartEcho(Color color, float duration, float distance) =>
-        _echo.Begin(color, duration, distance, echoLife, echoOpacity);
+        _echo.Begin(color, duration, distance, echoHold, echoOpacity, echoInterval, echoFade);
 
     private struct Edge
     {

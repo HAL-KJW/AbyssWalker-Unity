@@ -8,11 +8,10 @@ internal sealed class KatanaEcho
     private readonly SkinnedMeshRenderer _skin;
     private readonly Mesh[] _poses;
     private readonly Matrix4x4[] _matrices;
-    private readonly float[] _times;
     private RenderParams _render;
     private Color _color;
     private int _count;
-    private float _until, _spacing, _life;
+    private float _until, _spacing, _fadeStart, _interval, _fade;
     private Vector3 _origin;
 
     public KatanaEcho(SkinnedMeshRenderer skin, Material material, int count)
@@ -20,7 +19,6 @@ internal sealed class KatanaEcho
         _skin = skin;
         _poses = new Mesh[count];
         _matrices = new Matrix4x4[count];
-        _times = new float[count];
         for (int i = 0; i < count; i++)
         {
             _poses[i] = new Mesh { name = "KatanaEcho" };
@@ -34,16 +32,18 @@ internal sealed class KatanaEcho
         };
     }
 
-    public void Begin(Color color, float duration, float distance, float life, float opacity)
+    public void Begin(Color color, float duration, float distance, float hold, float opacity, float interval, float fade)
     {
+        Clear();
         if (!_skin || opacity <= 0f || distance <= 0f) return;
         _color = color;
         _color.a = opacity;
-        _count = 0;
         _origin = _skin.transform.position;
         _until = Time.time + duration;
         _spacing = distance / _poses.Length;
-        _life = life;
+        _fadeStart = _until + hold;
+        _interval = interval;
+        _fade = fade;
     }
 
     public void Draw()
@@ -59,24 +59,25 @@ internal sealed class KatanaEcho
                 (_count == 0 || position != _matrices[_count - 1].GetPosition()))
             {
                 _skin.BakeMesh(_poses[_count]);
-                _matrices[_count] = matrix;
-                _times[_count++] = now;
+                _matrices[_count++] = matrix;
             }
         }
         if (_count == 0) return;
-        if (now >= _times[_count - 1] + _life && now >= _until)
+        // 순보가 끝날 때까지 모두 유지하고 출발점부터 차례로 지운다.
+        float elapsed = now - _fadeStart;
+        if (elapsed >= (_count - 1) * _interval + _fade)
         {
             Clear();
             return;
         }
         for (int i = 0; i < _count; i++)
         {
-            float t = (now - _times[i]) / _life;
+            float t = (elapsed - i * _interval) / _fade;
             if (t >= 1f) continue;
             float separation = Vector3.Distance(position, _matrices[i].GetPosition());
             if (separation < Mathf.Epsilon) continue;
             Color c = _color;
-            c.a *= (1f - t) * Mathf.Clamp01(separation / _spacing);
+            c.a *= Mathf.SmoothStep(1f, 0f, t) * Mathf.Clamp01(separation / _spacing);
             if (c.a <= 0f) continue;
             _render.matProps.SetColor(Tint, c);
             for (int part = 0; part < _poses[i].subMeshCount; part++)

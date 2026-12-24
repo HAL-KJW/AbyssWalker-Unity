@@ -49,7 +49,9 @@ Shader "AbyssWalker/BladeTrail"
                 {
                     float rim = i.rim * i.rim;
                     float alpha = _EchoTint.a * (0.32 + 0.68 * rim);
-                    return half4(_EchoTint.rgb * alpha * (0.68 + 1.3 * rim), alpha);
+                    // 겹친 자세도 구분되도록 가장자리만 밝게 띄운다.
+                    half3 echo = lerp(_EchoTint.rgb, 1.0h, rim * rim);
+                    return half4(echo * alpha * (0.68 + 1.3 * rim), alpha);
                 }
                 float age = saturate(i.uv.x);
                 float across = i.uv.y;
