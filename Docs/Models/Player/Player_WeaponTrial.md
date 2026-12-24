@@ -20,7 +20,7 @@ F6은 에디터와 개발 빌드 전용이다. [튜토리얼 던전](../../../As
 
 | 위치 | 항목 |
 |---|---|
-| [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset) | 라이플·카타나 모션을 각각 Codex(기존)와 Claude(개선) 중에서 고른다. 플레이 중에도 바로 바뀌고 Play를 멈춰도 유지된다. |
+| [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset) | 권총·단검·라이플·카타나 모션을 각각 Codex(기존)와 Claude([하체 개선판](Player_LegMotion_Claude.md)) 중에서 고른다. 플레이 중에도 바로 바뀌고 Play를 멈춰도 유지된다. |
 | [RifleTrial](../../../Assets/Data/Weapons/RifleTrial.asset) | 발당 피해 4, 간격 0.13초, 탄창 24발, 장전 0.8초 |
 | [KatanaTrial](../../../Assets/Data/Weapons/KatanaTrial.asset) | 1타 기준 피해 13, 범위 1.85m, 120도, 3타 한 묶음에 스태미나 20, 정지 기준 1.4초 |
 | [KatanaDraw](../../../Assets/Data/SwapSkills/KatanaDraw.asset) | 순보 거리 3m, 순보 시간 0.16초, 경로 좌우 판정 폭 각 0.65m. 거리와 시간은 별개다. |

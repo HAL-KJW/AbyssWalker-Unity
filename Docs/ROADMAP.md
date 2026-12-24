@@ -90,6 +90,8 @@
 - [x] 카타나 교체 후 마무리 유지 시간과 납도 속도 분리, 미리보기와 F6에서 0.5·1·2배 검증
 - [x] 라이플·카타나 모션 Claude 개선판([라이플 v2](Models/Player/Player_Rifle_Claude_v2.md), [카타나 v5](Models/Player/Player_Katana_Claude_v5.md)) 제작, FBX 재수입과 기존 버전 비교 영상 확인 (Blender)
 - [x] 라이플 v2·카타나 v5를 F6에 적용하고 Inspector에서 Codex·Claude 전환 (Unity)
+- [x] [하체 모션 개선](Models/Player/Player_LegMotion_Claude.md): 라이플 v3·카타나 v6, 권총·단검 Claude v1 제작과 Unity 적용, 무기 4종 Codex·Claude 선택
+- [ ] 직접 플레이로 무기 4종의 하체와 권총·단검 새 모션 체감 확인
 - [ ] 라이플 제자리 회전·꺼내기 클립 연결
 - [ ] F6 직접 플레이로 순보 거리·시간과 잔상, 납도 속도 확인, 라이플·카타나 테스트 수치 조정
 - [ ] 계열 1개씩: 예: 샷건과 카타나, 계열 업그레이드 처리

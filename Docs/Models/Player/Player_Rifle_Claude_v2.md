@@ -1,5 +1,7 @@
 # 라이플 모션 · Claude 개선 v2
 
+> 하체를 고친 [라이플 v3](Player_LegMotion_Claude.md)가 현재 Unity에 적용된 버전이다. 이 문서는 상체와 타격 설명의 기준으로 남긴다.
+
 [Blender 원본](Player_Rifle_Claude_v2.blend) · [66클립 FBX](Player_Rifle_Claude_v2.fbx) · [기존 v1과 비교 영상](Player_Rifle_Claude_v2_Compare.mp4)
 
 [라이플 v1](Player_WeaponMotion_v1.md)을 따로 복사해 고친 버전이다. 기존 파일은 그대로 두었고 F6에 적용했으며 [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset)에서 이전 버전으로 바꿀 수 있다. 외형, 총, 장착값, 70본 계층은 v1과 같다.

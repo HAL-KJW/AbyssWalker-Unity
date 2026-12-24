@@ -1,5 +1,7 @@
 # 카타나 모션 · Claude 개선 v5
 
+> 하체를 고친 [카타나 v6](Player_LegMotion_Claude.md)가 현재 Unity에 적용된 버전이다. 이 문서는 상체와 타격 설명의 기준으로 남긴다.
+
 [Blender 원본](Player_Katana_Claude_v5.blend) · [43클립 FBX](Player_Katana_Claude_v5.fbx) · [기존 v4와 비교 영상](Player_Katana_Claude_v5_Compare.mp4)
 
 [카타나 v4](Player_Katana_v4.md)를 따로 복사해 고친 버전이다. 기존 파일은 그대로 두었고 F6에 적용했으며 [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset)에서 이전 버전으로 바꿀 수 있다. 외형, 검과 칼집, 장착값, 70본 계층은 v4와 같다.

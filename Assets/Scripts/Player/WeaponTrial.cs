@@ -28,13 +28,19 @@ public sealed class WeaponTrial : MonoBehaviour
 
     private Animator _animator;
     private WeaponSystem _weapons;
-    private int _upper, _recoil, _dodge;
+    private int _upper, _recoil, _dodge, _slash;
     private float _aimUntil;
     private bool _ranged;
     private AnimatorOverrideController _clips;
     private WeaponMotionSet.Version _rifleMotion, _katanaMotion;
 
     public Key TestKey => testKey;
+    // Claude 재장전은 옆으로 달려도 상체를 정면에 둔다.
+    public float TorsoWeight => _ranged && _rifleMotion == WeaponMotionSet.Version.Claude ? _animator.GetLayerWeight(_upper) : 0f;
+
+    public bool UsesClaude => (_ranged ? _rifleMotion : _katanaMotion) == WeaponMotionSet.Version.Claude;
+    // 온몸을 쓰는 베기 중에는 하체 방향을 따로 돌리지 않는다.
+    public float LegWeight => _ranged ? 1f : 1f - _animator.GetLayerWeight(_slash);
 
     public void Equip(WeaponSystem weapons)
     {
@@ -71,6 +77,7 @@ public sealed class WeaponTrial : MonoBehaviour
         _animator = animator;
         _upper = animator.GetLayerIndex("Upper");
         _recoil = animator.GetLayerIndex("Recoil");
+        _slash = animator.GetLayerIndex("Slash");
         _dodge = animator.GetLayerIndex("Dodge");
         rifle.SetParent(rightHand, false);
         katana.SetParent(rightHand, false);

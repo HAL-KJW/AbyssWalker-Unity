@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>라이플과 카타나에 쓸 모션 버전을 고른다. 플레이 중에 바꿔도 바로 적용된다.</summary>
+/// <summary>무기별로 쓸 모션 버전을 고른다. 플레이 중에 바꿔도 바로 적용된다.</summary>
 [CreateAssetMenu(fileName = "WeaponMotions", menuName = "Weapon/Motion Set")]
 public sealed class WeaponMotionSet : ScriptableObject
 {
@@ -12,6 +12,8 @@ public sealed class WeaponMotionSet : ScriptableObject
     }
 
     [Header("모션 버전 선택")]
+    [SerializeField, InspectorName("권총")] private Version pistol = Version.Claude;
+    [SerializeField, InspectorName("단검")] private Version dagger = Version.Claude;
     [SerializeField, InspectorName("라이플")] private Version rifle = Version.Claude;
     [SerializeField, InspectorName("카타나")] private Version katana = Version.Claude;
 
@@ -19,6 +21,8 @@ public sealed class WeaponMotionSet : ScriptableObject
     [SerializeField, InspectorName("라이플 교체표")] private AnimatorOverrideController rifleClaude;
     [SerializeField, InspectorName("카타나 교체표")] private AnimatorOverrideController katanaClaude;
 
+    public Version Pistol => pistol;
+    public Version Dagger => dagger;
     public Version Rifle => rifle;
     public Version Katana => katana;
 

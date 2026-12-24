@@ -5888,6 +5888,11 @@ MonoBehaviour:
   meleeVisual: {fileID: 351124935}
   directionDamping: 0.06
   movementThreshold: 0.1
+  motions: {fileID: 11400000, guid: cc82b0407fd03ec47b1466487fc69cfe, type: 2}
+  aimHold: 0.45
+  raiseTime: 0.03
+  lowerTime: 0.2
+  baseFade: 0.08
 --- !u!1 &1867990106
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f1986777dc2dd440821fbc428f2c660, type: 3}
   m_Name: WeaponMotions
   m_EditorClassIdentifier: Assembly-CSharp::WeaponMotionSet
+  pistol: 1
+  dagger: 1
   rifle: 1
   katana: 1
   rifleClaude: {fileID: 22100000, guid: d2f79e582802be54c8e359220f0211ba, type: 2}
