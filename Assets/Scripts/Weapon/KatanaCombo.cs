@@ -40,20 +40,23 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
     private int _layer, _jog, _run, _sheathe, _draw, _drawSheathe;
     private int[] _states;
     private KatanaSwapMotion _swap;
-    private float _start, _rate, _comboSeconds, _lead, _distance, _advanced;
+    private KatanaDrawSkill _drawSkill;
+    private KatanaStep _step;
+    private float _start, _rate, _comboSeconds, _lead;
     private int _entry, _nextHit;
     private float _recovery, _entrySpeed;
     private Vector3 _direction;
     private Cut _contact;
 
     public bool IsActive { get; private set; }
+    private float MotionTime => _swap ? _drawSkill.ClipTime(Time.time - _start) : (Time.time - _start) * _rate;
     public bool CanSheatheDash
     {
         get
         {
             if (!IsActive) return false;
             Cut first = _swap ? draw : cuts[0];
-            float frame = ((Time.time - _start) * _rate - _lead) * first.clip.frameRate;
+            float frame = (MotionTime - _lead) * first.clip.frameRate;
             return frame >= first.frames.x && _recovery * sheathe.frameRate < (_swap ? swapSheathedFrame : sheathedFrame);
         }
     }
@@ -66,6 +69,8 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         _sprint = weapons.GetComponent<PlayerSprint>();
         _health = weapons.GetComponent<PlayerHealth>();
         _body = weapons.GetComponent<Rigidbody>();
+        _step = new KatanaStep(_body, _weapon, blockers);
+        trail.BindEcho(animator.GetComponentInChildren<SkinnedMeshRenderer>());
         _animator = animator;
         _trail = trail;
         _layer = animator.GetLayerIndex("Slash");
@@ -106,11 +111,13 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         _rate = _comboSeconds / Mathf.Max(Mathf.Epsilon, _weapon.AttackInterval);
     }
 
-    public void BeginDraw(KatanaSwapMotion motion, float distance)
+    public void BeginDraw(KatanaDrawSkill skill)
     {
-        StartAction(motion);
-        _distance = distance;
-        _advanced = 0f;
+        _drawSkill = skill;
+        StartAction(skill.Motion);
+        _contact = draw;
+        _step.Begin(skill, _direction, draw.damage);
+        _trail.StartEcho(draw.tint, skill.Duration, skill.Distance);
     }
 
     private void StartAction(KatanaSwapMotion motion)
@@ -132,10 +139,8 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         float elapsed = Mathf.Max(0f, Time.fixedTime - _start) * _rate;
         if (_swap)
         {
-            // 차이만 속도로 전달해 벽에서 막힌 거리를 다시 더하지 않는다.
-            float travel = _distance * _swap.TravelProgress(elapsed + Time.fixedDeltaTime * 0.5f);
-            _mover.SetPlanarVelocity(_direction * ((travel - _advanced) / Time.fixedDeltaTime));
-            _advanced = travel;
+            _mover.SetPlanarVelocity(Vector3.zero);
+            _step.Advance(elapsed + Time.fixedDeltaTime * 0.5f);
             return;
         }
         float brake = brakeSeconds > 0f ? elapsed / brakeSeconds : 1f;
@@ -148,7 +153,7 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
     private void Update()
     {
         if (!IsActive || Time.deltaTime <= 0f) return;
-        float time = (Time.time - _start) * _rate;
+        float time = MotionTime;
         float length = _swap ? _swap.Duration : _comboSeconds + _lead;
         float weight = blendSeconds > 0f ? Mathf.Clamp01(Mathf.Min(time, length - time) / blendSeconds) : 1f;
         _animator.SetLayerWeight(_layer, weight);
@@ -185,7 +190,7 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
     private void LateUpdate()
     {
         if (!IsActive || Time.deltaTime <= 0f) return;
-        float time = (Time.time - _start) * _rate;
+        float time = MotionTime;
         float local = time - _lead;
         int count = _swap ? 1 : cuts.Length;
         for (int i = 0; i < count; i++)
@@ -195,7 +200,7 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
             if (frame >= cut.frames.x && frame <= cut.frames.z)
                 _trail.Sample(i, cut.tint, cut.trailSeconds / _rate, cut.edgeWidth);
             // 프레임을 건너뛰어도 같은 베기가 두 번 맞지 않는다.
-            if (_nextHit == i && frame >= cut.frames.y - 0.5f)
+            if (!_swap && _nextHit == i && frame >= cut.frames.y - 0.5f)
             {
                 _nextHit++;
                 _contact = cut;
@@ -205,6 +210,7 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         }
         if (time >= (_swap ? _swap.Duration : _comboSeconds + _lead))
         {
+            _step.End();
             IsActive = false;
             _animator.SetLayerWeight(_layer, 0f);
         }
@@ -215,10 +221,16 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         if (IsActive) _trail.Impact(point, _contact.tint, _contact.impactScale);
     }
 
+    private void OnDisable()
+    {
+        if (_step != null) Cancel();
+    }
+
     public void Cancel()
     {
         IsActive = false;
-        _animator.SetLayerWeight(_layer, 0f);
-        _trail.Clear();
+        _step?.End();
+        if (_animator) _animator.SetLayerWeight(_layer, 0f);
+        if (_trail) _trail.Clear();
     }
 }

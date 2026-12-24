@@ -120,6 +120,9 @@ MonoBehaviour:
   flashSize: 0.41
   shardScale: 0.86
   flashTint: {r: 1, g: 0.55, b: 0.14, a: 1}
+  echoCount: 4
+  echoLife: 0.2
+  echoOpacity: 0.48
 --- !u!114 &207784023656686222
 MonoBehaviour:
   m_ObjectHideFlags: 0

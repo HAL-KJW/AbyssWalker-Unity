@@ -21,3 +21,11 @@ MonoBehaviour:
   blinkSkin: 0.1
   motion: {fileID: 11400000, guid: 0e2e6cb17c274ac4db36d619d0070f98, type: 2}
   distance: 3
+  duration: 0.16
+  hitRadius: 0.65
+  ground:
+    serializedVersion: 2
+    m_Bits: 512
+  groundTolerance: 0.18
+  probeSpacing: 0.15
+  clearance: 0.03

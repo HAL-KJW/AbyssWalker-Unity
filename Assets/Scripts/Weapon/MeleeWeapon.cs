@@ -27,6 +27,7 @@ public class MeleeWeapon : Weapon
     private readonly HashSet<IDamageable> _struck = new(MaxHits);
 
     public IMeleeSequence Sequence { get; set; }
+    public int HitMask => hitMask;
     public event Action<Vector3> OnContact;
 
     public event Action<float, float> OnSwing; // (범위, 각도) - 휘두르기 이펙트용
@@ -97,11 +98,18 @@ public class MeleeWeapon : Weapon
             Vector3 contact = target.ClosestPoint(origin);
             if (blockers != 0 && Physics.Linecast(origin, contact, out RaycastHit hit, blockers,
                     QueryTriggerInteraction.Ignore) && hit.collider != target) continue;
-            if (!_struck.Add(damageable)) continue;
-            OnContact?.Invoke(contact);
-            int damage = RollDamage(damageMultiplier, out bool isCritical); // 대상마다 치명타 판정
-            damageable.TakeDamage(damage, isCritical);
+            ApplyHit(damageable, contact, damageMultiplier);
         }
+    }
+
+    internal void BeginSweep() => _struck.Clear();
+
+    internal void ApplyHit(IDamageable target, Vector3 contact, float multiplier)
+    {
+        if (!_struck.Add(target)) return;
+        OnContact?.Invoke(contact);
+        int damage = RollDamage(multiplier, out bool critical);
+        target.TakeDamage(damage, critical);
     }
 
 #if UNITY_EDITOR

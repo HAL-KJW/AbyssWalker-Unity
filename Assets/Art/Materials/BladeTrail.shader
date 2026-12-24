@@ -5,6 +5,7 @@ Shader "AbyssWalker/BladeTrail"
         _Glow ("빛 세기", Range(0, 5)) = 1.6
         _Core ("날 두께", Range(0.01, 0.25)) = 0.095
         _Veil ("안쪽 농도", Range(0, 1)) = 0.42
+        [HideInInspector] _EchoTint ("잔상", Color) = (0,0,0,0)
     }
 
     SubShader
@@ -22,21 +23,34 @@ Shader "AbyssWalker/BladeTrail"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Glow, _Core, _Veil;
+                float4 _EchoTint;
             CBUFFER_END
 
-            struct Input { float4 position : POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; };
-            struct Varyings { float4 position : SV_POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; };
+            struct Input { float4 position : POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; float3 normal : NORMAL; };
+            struct Varyings { float4 position : SV_POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; float rim : TEXCOORD1; };
             Varyings Vert(Input input)
             {
                 Varyings o;
                 o.position = TransformObjectToHClip(input.position.xyz);
                 o.uv = input.uv;
                 o.color = input.color;
+                o.rim = 0;
+                if (_EchoTint.a > 0)
+                {
+                    float3 view = GetWorldSpaceNormalizeViewDir(TransformObjectToWorld(input.position.xyz));
+                    o.rim = 1 - saturate(abs(dot(view, TransformObjectToWorldNormal(input.normal))));
+                }
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
+                if (_EchoTint.a > 0)
+                {
+                    float rim = i.rim * i.rim;
+                    float alpha = _EchoTint.a * (0.32 + 0.68 * rim);
+                    return half4(_EchoTint.rgb * alpha * (0.68 + 1.3 * rim), alpha);
+                }
                 float age = saturate(i.uv.x);
                 float across = i.uv.y;
                 half3 tint = i.color.rgb;

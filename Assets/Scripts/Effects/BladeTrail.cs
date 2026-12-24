@@ -20,6 +20,18 @@ public sealed class BladeTrail : MonoBehaviour
     [SerializeField, Min(0f)] private float shardScale = 0.86f;
     [SerializeField] private Color flashTint = new(1f, 0.55f, 0.14f);
 
+    [Header("교체 발도 잔상")]
+    [SerializeField, Range(1, 6)] private int echoCount = 4;
+    [SerializeField, Min(0.01f)] private float echoLife = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float echoOpacity = 0.48f;
+    private KatanaEcho _echo;
+
+    internal void BindEcho(SkinnedMeshRenderer skin) =>
+        _echo = new KatanaEcho(skin, _renderer.sharedMaterial, echoCount);
+
+    internal void StartEcho(Color color, float duration, float distance) =>
+        _echo.Begin(color, duration, distance, echoLife, echoOpacity);
+
     private struct Edge
     {
         public Vector3 root, tip, side;
@@ -68,11 +80,13 @@ public sealed class BladeTrail : MonoBehaviour
 
     private void OnDestroy()
     {
+        _echo?.Dispose();
         if (_mesh) Destroy(_mesh);
     }
 
     public void Clear()
     {
+        _echo?.Clear();
         _used = 0;
         System.Array.Clear(_bursts, 0, _bursts.Length);
         _renderer.enabled = false;
@@ -118,6 +132,7 @@ public sealed class BladeTrail : MonoBehaviour
 
     private void LateUpdate()
     {
+        _echo?.Draw();
         if (!_active) return;
         float now = Time.time;
         _vertices.Clear();

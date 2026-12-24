@@ -83,7 +83,8 @@
 - [x] [카타나 v3](Models/Player/Player_Katana_v3.md) 날 방향 수정, 대시 중 교체 발도와 Unity [마무리 유지 시간](../Assets/Data/SwapSkills/KatanaSwapMotion.asset) 미리보기 검증
 - [x] [카타나 v4](Models/Player/Player_Katana_v4.md) 검과 손 장착, 발도·3연격·착지 자세 보정 및 여러 각도와 Unity 교체 미리보기 확인
 - [x] [SampleScene F6](Models/Player/Player_WeaponTrial.md)에서 라이플 v1·카타나 v4 장착, 총구·이동 사격·장전, 3연격 궤적·판정, 일반 대시·교체 발도·납도와 피격 혼합 검증
-- [ ] F6 직접 플레이 의견 반영과 라이플·카타나 테스트 수치 조정
+- [x] 카타나 Q 순보와 캐릭터 잔상, 경로의 적·파괴물 통과와 개별 1회 피해, 벽·기둥·바닥 끝 차단
+- [ ] F6 직접 플레이로 순보 거리·시간과 잔상 확인, 라이플·카타나 테스트 수치 조정
 - [ ] 계열 1개씩: 예: 샷건과 카타나, 계열 업그레이드 처리
 
 ## 허브 준비
