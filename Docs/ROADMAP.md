@@ -81,7 +81,8 @@
 - [x] [라이플·카타나 Blender 모션 v1](Models/Player/Player_WeaponMotion_v1.md) 제작, 45도·측면 영상과 104클립 FBX 재수입 검증
 - [x] [카타나 발도 모션 v2](Models/Player/Player_Katana_v2.md)와 칼집 제작, 납도 이동·3연격·일반 대시와 교체 발도 검증 (Blender)
 - [x] [카타나 v3](Models/Player/Player_Katana_v3.md) 날 방향 수정, 대시 중 교체 발도와 Unity [마무리 유지 시간](../Assets/Data/SwapSkills/KatanaSwapMotion.asset) 미리보기 검증
-- [ ] Unity 플레이어에 라이플 v1·카타나 v3 장착, 이동·공격·일반 대시·교체 발도와 납도 전환, 기존 피격 혼합 검증
+- [x] [카타나 v4](Models/Player/Player_Katana_v4.md) 검과 손 장착, 발도·3연격·착지 자세 보정 및 여러 각도와 Unity 교체 미리보기 확인
+- [ ] Unity 플레이어에 라이플 v1·카타나 v4 장착, 이동·공격·일반 대시·교체 발도와 납도 전환, 기존 피격 혼합 검증
 - [ ] 계열 1개씩: 예: 샷건과 카타나, 계열 업그레이드 처리
 
 ## 허브 준비
