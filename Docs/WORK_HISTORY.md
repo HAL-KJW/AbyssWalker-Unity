@@ -2,6 +2,10 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 라이플·카타나 임시 소품
+- [Blender 원본과 FBX](Models/Weapons/Prototype/README.md)를 모션 v2의 RightHand 장비 원점 기준으로 제작했다. 재열기에서 각 18개 메시와 2개 마커의 계층, 전체 크기와 끝점 좌표가 일치했다.
+- FBX가 회색으로 보여 표시 색을 Principled BSDF 기본색에도 저장했다. 재수입한 기본색으로 45도 렌더에서 청록·붉은색을 확인했다. 검증본은 D:\AW_Temp\WeaponProps_20261224\Preview.png. Unity 적용과 장착 자세는 미검증이다.
+
 ## 튜토리얼 클리어 후 허브 입장
 
 2026-12-24 · SampleScene 플레이 모드에서 가상 키보드와 테스트 무적, 런타임 피해로 확인했다. 기록은 `D:\AW_Temp\HubPortal_20261224`의 play.log, Portal.png, Hub.png에 있다.
