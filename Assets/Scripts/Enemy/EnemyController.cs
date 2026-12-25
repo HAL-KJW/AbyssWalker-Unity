@@ -10,7 +10,7 @@ using UnityEngine.AI;
 /// </summary>
 [RequireComponent(typeof(EnemyHealth))]
 [RequireComponent(typeof(NavMeshAgent))]
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, IConveyable
 {
     public enum State { Idle, Chase, Windup, Attack, Recover, Dead }
 
@@ -73,6 +73,12 @@ public class EnemyController : MonoBehaviour
         _attack.SetDamage(_enemyData.attackDamage);
         ChangeState(State.Idle);
         if (_enemyData.isBoss) OnBossSpawned?.Invoke(_health, _enemyData.enemyName);
+    }
+
+    // 벽 밖으로 밀리지 않게 NavMesh 안에서만 움직인다.
+    public void Carry(Vector3 velocity)
+    {
+        if (_agent.enabled && _agent.isOnNavMesh) _agent.Move(velocity * Time.fixedDeltaTime);
     }
 
     private void Update()

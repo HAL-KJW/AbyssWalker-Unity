@@ -102,7 +102,7 @@ public sealed class KatanaCombo : MonoBehaviour, IMeleeSequence
         StartAction(null);
         _entrySpeed = _sprint.CurrentMultiplier;
         // 전진 연결 클립에는 준비와 첫 베기가 함께 들어 있다.
-        Vector3 planar = Vector3.ProjectOnPlane(_body.linearVelocity, Vector3.up);
+        Vector3 planar = Vector3.ProjectOnPlane(_mover.SelfVelocity, Vector3.up);
         if (planar.magnitude > movingThreshold && Vector3.Dot(planar.normalized, _direction) >= forwardThreshold)
         {
             bool running = _sprint.IsSprinting;

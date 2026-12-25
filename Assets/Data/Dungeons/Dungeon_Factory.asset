@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "\uC601\uC6D0\uD55C \uAC00\uB3D9"
   combatRoomCount: 0
   roomPool: []
-  finalRoom: {fileID: 1040131956420090315, guid: ff3ed59b649b2884ca9661135be91e44, type: 3}
+  finalRoom: {fileID: 5566974823120617881, guid: 197e78a168ea3c54f8af64cc111b543c, type: 3}
   hubPortal: {fileID: 5015603085804594613, guid: f7d3be2568ced6c4695b3bb121af7971, type: 3}
   firstReward: {fileID: 0}
   rewardPool: []

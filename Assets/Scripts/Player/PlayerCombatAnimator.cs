@@ -52,7 +52,6 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private PlayerHealth _health;
     private PlayerMover _mover;
     private int _lastFireFrame = -1, _lastSwingFrame = -1;
-    private Rigidbody _body;
     private int _upperLayer, _hitLayer, _dodgeLayer;
     private WeaponTrial _trial;
     private RuntimeAnimatorController _defaultController;
@@ -72,7 +71,6 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _sprint = GetComponent<PlayerSprint>();
         _health = GetComponent<PlayerHealth>();
         _mover = GetComponent<PlayerMover>();
-        _body = GetComponent<Rigidbody>();
         _defaultController = animator.runtimeAnimatorController;
         CacheLayers();
         _torso = new TorsoStabilizer(animator);
@@ -134,7 +132,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private void Update()
     {
         if (_dodge.IsDodging) return;
-        Vector3 local = transform.InverseTransformDirection(_body.linearVelocity);
+        Vector3 local = transform.InverseTransformDirection(_mover.SelfVelocity);
         local.y = 0;
         // 트리 반경 1은 걷기, 2는 달리기
         bool moving = _moving = local.sqrMagnitude > movementThreshold * movementThreshold;

@@ -6,10 +6,11 @@ using UnityEngine;
 /// 월드 좌표 기준 이동
 /// </summary>
 
+[DefaultExecutionOrder(100)] // 이동·회피가 속도를 정한 뒤 바닥의 힘을 더한다
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(PlayerStats))]
 [RequireComponent(typeof(PlayerHealth))]
-public class PlayerMover : MonoBehaviour
+public class PlayerMover : MonoBehaviour, IConveyable
 {
     [Header("강한 피격 시 걷기·달리기 둔화")]
     [SerializeField, Min(0f)] private float heavyHitSlowDuration = 0.25f;
@@ -20,9 +21,15 @@ public class PlayerMover : MonoBehaviour
     private PlayerStats _stats;
     private PlayerHealth _health;
     private float _slowUntil;
+    private Vector3 _pendingCarry, _carry;
 
     // 물리 이동과 하체 모션에 같은 배율을 쓴다.
     public float HitSpeedMultiplier { get; private set; } = 1f;
+
+    /// <summary>컨베이어가 미는 속도를 뺀, 스스로 움직이는 속도 (모션용)</summary>
+    public Vector3 SelfVelocity => _rigidbody.linearVelocity - _carry;
+
+    public void Carry(Vector3 velocity) => _pendingCarry += velocity;
 
     private void Awake()
     {
@@ -39,6 +46,14 @@ public class PlayerMover : MonoBehaviour
         _health.OnSurvivedHit -= OnHit;
         _slowUntil = 0f;
         HitSpeedMultiplier = 1f;
+    }
+
+    // 걷기·회피·베기가 매번 속도를 새로 정하므로 더해도 쌓이지 않는다.
+    private void FixedUpdate()
+    {
+        _carry = _pendingCarry;
+        _pendingCarry = Vector3.zero;
+        if (_carry != Vector3.zero) _rigidbody.linearVelocity += _carry;
     }
 
     private void OnHit(HitStrength strength)

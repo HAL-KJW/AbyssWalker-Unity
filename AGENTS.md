@@ -16,7 +16,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
   - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), WeaponLoadout SO(지급 장비 묶음), BulletPool, `SwapSkills/`(SwapSkill SO: QuickDraw, ShadowStab)
   - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정 즉시 해제, 모션 뒤 풀 반환, 최종 보스만 반환 후 방 완료), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
-  - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
+  - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle, `Gimmicks/`(ConveyorBelt, IConveyable)
   - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), HubPortal(클리어 후 E로 StageData 이동), DungeonData SO
   - `Stage/` GameCore(씬을 옮겨도 남는 공용 묶음·씬 이동), StageEntry(씬 시작점), StageData SO(씬 규칙), PlayerProfile(해금·장비·영구 성장), PlayerRun(런 데이터 초기화)
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
@@ -137,6 +137,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
+- 허브 1번 포탈로 들어가는 `Factory`는 임시 전투방 1개짜리 던전이다. [Room_Factory](Assets/Preferbs/Rooms/Room_Factory.prefab)의 Belts에서 벨트별 Direction·Speed를 바꾼다. 벨트 속도 2m/s와 적 구성(Room_A 복사)은 임시값이다. 사망하거나 클리어하면 허브로 돌아온다. [검증 기록](Docs/WORK_HISTORY.md#첫-던전-임시-전투방과-컨베이어) 참고.
 - 튜토리얼·허브·첫 던전은 독립 씬이다. 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore](Assets/Preferbs/Core/GameCore.prefab)에만 있으니 씬에 따로 두지 않는다. 플레이어 수치도 이 프리팹에서 바꾼다. 씬별 런 초기화·기본 무기·사망 시 이동은 [StageData](Assets/Data/Stages)에서 바꾼다. 해금·장비·영구 성장은 실행 중에만 유지되고 파일 저장은 없다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼허브던전-씬-분리) 참고.
 - 허브 무기대에서 E로 [라이플·카타나](Assets/Data/Loadouts/Loadout_RifleKatana.asset)를 받아 장착한다. 튜토리얼은 권총·단검이고 F6도 같은 묶음을 쓴다. F6 키는 DungeonManager의 Loadout Test Key에서 바꾼다. [검증 기록](Docs/WORK_HISTORY.md#허브-무기대와-장비-지급) 참고.
 - 무기 4종에 Claude 모션을 적용했다. 라이플 v3·카타나 v6는 v2·v5의 상체를 유지하고 다리를 다시 만들었고, 권총·단검은 v1을 새로 제작했다([하체 규칙과 연결](Docs/Models/Player/Player_LegMotion_Claude.md)). [WeaponMotions](Assets/Data/Weapons/WeaponMotions.asset)에서 무기별로 Codex·Claude를 고르며 플레이 중에도 바뀐다. 기본은 모두 Claude다. 권총·단검은 Player.controller의 `Claude_` 상태를 쓰고, 세부 시간과 걸음 전환 각도는 GameCore 프리팹 플레이어의 PlayerCombatAnimator에서 조절한다. 두 버전 모두 가상 입력으로 확인했고 피해와 이동 거리는 같다. 라이플 제자리 회전 4개와 꺼내기 1개는 연결 전이다. [검증 기록](Docs/WORK_HISTORY.md#하체-모션과-권총단검-claude-버전) 참고.
@@ -161,6 +162,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
+- 폐공장 방은 자동 입력으로만 클리어했다. 벨트 위 조작감, 속도 2m/s의 세기, 적 수를 직접 플레이로 확인한다. Factory 바로 Play에서 시작 장비 검사가 6번 중 1번 실패한 원인은 찾지 못했고 다시 나오지 않았다.
 - F6을 직접 플레이해 순보 거리·속도와 잔상 농도, 적 무리에서의 도착 위치를 확인한다. 라이플 급회전·연사, 카타나 진입 감속과 3타 구분, 교체 정지·취소도 직접 확인이 남았다. 속도·피해·거리·회피 취소는 테스트값이다. 코트와 허벅지 일부 겹침, 착지 보간 중 밑창 약 1.8mm 침하는 원본에 남는다. 허브 지급·해금, 계열 강화와 추가 베기는 별도다.
 - Claude 하체: 옆걸음이 뒷걸음으로 바뀌는 약 0.1초 동안 발이 최대 약 8cm 바닥에 잠길 수 있다. 플레이어 Rigidbody에 보간이 없어 이동이 끊겨 보일 수 있다. 직접 플레이로 확인한다.
 - 달리는 뒷모습에서는 일반 피격이 작게 보인다. 직접 플레이로 피격 구분과 둔화 후 회피 감각을 확인한다.
@@ -168,13 +170,16 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
+> AGENTS.md와 Docs/WORK_HISTORY.md의 첫 던전 임시 전투방 항목을 읽고, 튜토리얼 클리어 → 허브 무기대 → 1번 포탈 → 폐공장을 직접 플레이한 내 피드백을 반영해 줘. 정식 모델링·신규 적·방 추가는 내가 정하기 전까지 제외해 줘.
+
+무기 모션 별도 확인
 > AGENTS.md와 Docs/Models/Player/Player_LegMotion_Claude.md를 읽고, 튜토리얼 권총·단검과 F6 라이플·카타나를 WeaponMotions에서 Codex·Claude로 번갈아 써 본 내 피드백을 반영해 줘. 기존 FBX와 판정·밸런스 수치는 유지해 줘.
 
 순보 잔상 별도 확인
 > AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 카타나 Q 순보 후 잔상이 적과 공격 예고를 가리는지 확인한 내 피드백을 반영해 줘. 순보 속도와 판정은 유지해 줘.
 
 허브 별도 확인
-> SampleScene의 보스방 포탈과 허브 입장 동선에 대한 내 피드백을 반영해 줘. 허브 시설 기능과 다음 런 시작은 별도 기획으로 남겨 둬.
+> 보스방 포탈과 Hub 씬 입장 동선에 대한 내 피드백을 반영해 줘. 허브 강화 시설 기능은 별도 기획으로 남겨 둬.
 
 돌격형 v3 확인
 > 정식 튜토리얼에서 돌격형 v3의 추격·돌진 체감과 예고 시작 때 미끄러짐, 벽 충돌 시 가면 겹침에 대한 내 피드백을 반영해 줘. AI·판정·밸런스 수치는 내가 정하기 전까지 유지해 줘.

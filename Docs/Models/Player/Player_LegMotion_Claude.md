@@ -32,7 +32,7 @@
 
 - [WeaponMotions](../../../Assets/Data/Weapons/WeaponMotions.asset)에서 권총·단검·라이플·카타나를 각각 Codex(기존)와 Claude(개선) 중에서 고른다. 플레이 중에도 바뀐다.
 - 라이플·카타나는 교체표(AnimatorOverrideController)로 클립만 바꾼다. 권총·단검은 [Player.controller](../../../Assets/Art/Models/Player/Player.controller)의 `Claude_` 상태를 쓴다. 기존 상태는 그대로다.
-- SampleScene 플레이어의 `PlayerCombatAnimator` → Claude 모션에서 조준 유지 시간, 상체 자세를 올리고 푸는 시간, 하체 연결 시간, 옆걸음이 뒷걸음으로 바뀌는 각도(112.5도)와 여유(6도)를 조절한다.
+- [GameCore 프리팹](../../../Assets/Preferbs/Core/GameCore.prefab) 플레이어의 `PlayerCombatAnimator` → Claude 모션에서 조준 유지 시간, 상체 자세를 올리고 푸는 시간, 하체 연결 시간, 옆걸음이 뒷걸음으로 바뀌는 각도(112.5도)와 여유(6도)를 조절한다.
 - 옆걸음(90도)과 뒷걸음(135도)은 골반 방향이 반대라 그대로 섞으면 발이 바닥 아래로 9cm 내려가고 초속 2.3~3.7m로 밀렸다. 가까운 쪽 걸음만 쓰고 남는 각도는 [TorsoStabilizer](../../../Assets/Scripts/Player/TorsoStabilizer.cs)가 하체만 돌려 맞춘다. 이동하며 쏘거나 장전할 때 상체가 정면을 보게 하는 것도 이 스크립트다.
 
 ## 검사 결과
