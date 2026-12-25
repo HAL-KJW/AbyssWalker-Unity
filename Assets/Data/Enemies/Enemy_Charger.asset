@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Enemy_Charger
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: "\uB3CC\uACA9\uBCD1"
+  isBoss: 0
   maxHealth: 50
-  moveSpeed: 2.5
+  moveSpeed: 8
   attackDamage: 2
   detectRange: 30
   attackRange: 6

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82cd4ace63cdcdf46943577855735007, type: 3}
   m_Name: KatanaSwapMotion
   m_EditorClassIdentifier: Assembly-CSharp::KatanaSwapMotion
-  finishHoldSeconds: 0.4
-  sheatheSpeed: 1
+  finishHoldSeconds: 0.2
+  sheatheSpeed: 2
   dashSlash: {fileID: -7955832087615186743, guid: e8a561a0cd4eb5e46b7b31a4041e2ecb, type: 3}
   sheathe: {fileID: -3052788852651338816, guid: e8a561a0cd4eb5e46b7b31a4041e2ecb, type: 3}
   previewTravel:
