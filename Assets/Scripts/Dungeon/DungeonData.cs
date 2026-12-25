@@ -10,7 +10,7 @@ public class DungeonData : ScriptableObject
 
     [Header("방")]
     [Tooltip("일반 전투 방 수 (마지막 방 제외)")]
-    [Min(1)] public int combatRoomCount = 4;
+    [Min(0)] public int combatRoomCount = 4;
     [Tooltip("무작위로 나오는 전투 방 프리팹")]
     public RoomController[] roomPool;
     [Tooltip("마지막 방 (나중에 보스 방). 비우면 전투 방 중 하나")]

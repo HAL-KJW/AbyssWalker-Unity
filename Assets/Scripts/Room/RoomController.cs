@@ -137,8 +137,7 @@ public class RoomController : MonoBehaviour
             enemy.OnDeathFinished -= HandleEnemyDied;
             pool.Release(enemy);
         }
-        foreach (var bullet in FindObjectsByType<Bullet>())
-            bullet.ReturnToPool();
+        BulletPool.ReturnAll();
     }
 
     private void Clear()

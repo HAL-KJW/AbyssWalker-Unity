@@ -30,6 +30,7 @@ public class PlayerRuntimeData
         StaminaRegen = baseData.staminaRegen;
         FireRateMultiplier = baseData.fireRateMultiplier;
         DamageMultiplier = baseData.damageMultiplier;
+        OnStatsChanged?.Invoke();
     }
 
     public void AddMaxHealth(int amount)

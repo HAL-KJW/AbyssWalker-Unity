@@ -16,4 +16,7 @@ public class PlayerStats : MonoBehaviour
         _runtimeData = new PlayerRuntimeData();
         _runtimeData.Initialize(_baseData);
     }
+
+    // 참조하는 쪽이 많아 새로 만들지 않고 값만 되돌린다.
+    public void ResetRun() => _runtimeData.Initialize(_baseData);
 }

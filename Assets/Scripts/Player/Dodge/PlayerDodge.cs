@@ -71,6 +71,11 @@ public class PlayerDodge : MonoBehaviour
         _rigidbody.linearVelocity = velocity;
     }
 
+    public void Cancel()
+    {
+        if (IsDodging) EndDodge();
+    }
+
     private void EndDodge()
     {
         _nextDodgeTime = Time.time + _current.cooldown;

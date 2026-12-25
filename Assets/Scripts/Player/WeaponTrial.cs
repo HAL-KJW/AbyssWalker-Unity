@@ -37,7 +37,8 @@ public sealed class WeaponTrial : MonoBehaviour
     // 온몸을 쓰는 베기 중에는 하체 방향을 따로 돌리지 않는다.
     public float LegWeight => _ranged ? 1f : 1f - _animator.GetLayerWeight(_slash);
 
-    public void Equip(WeaponSystem weapons, WeaponLoadout loadout)
+    // 스탯은 이어서 PlayerLoadout이 장착한다.
+    public void Bind(WeaponSystem weapons)
     {
         _weapons = weapons;
         _clips = new AnimatorOverrideController(controller);
@@ -46,7 +47,6 @@ public sealed class WeaponTrial : MonoBehaviour
         weapons.Ranged.AnimatedMuzzle = muzzle;
         weapons.Ranged.OnLaunched += Flash;
         weapons.Melee.Sequence = combo;
-        weapons.EquipPair(loadout.ranged, loadout.melee);
     }
 
     // 손에 붙인 소품까지 치우고 기본 모션으로 되돌린다.

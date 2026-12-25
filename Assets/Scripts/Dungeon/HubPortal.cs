@@ -1,21 +1,19 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Collider))]
 public class HubPortal : MonoBehaviour
 {
-    [SerializeField] private HubHall destination;
+    [SerializeField] private StageData destination;
     [SerializeField] private Text notice;
     [SerializeField] private RectTransform pointer;
-    [SerializeField] private string clearText = "튜토리얼 클리어  ·  중앙 포탈로 이동";
+    [Tooltip("{0} 현재 스테이지 이름")]
+    [SerializeField] private string clearFormat = "{0} 클리어  ·  중앙 포탈로 이동";
     [SerializeField] private string enterText = "[E] 허브 입장";
 
     private InputReader _input;
     private Transform _view;
     private bool _near;
-
-    public event Action<HubHall> Entered;
 
     public void Open(InputReader input, Transform view)
     {
@@ -52,7 +50,7 @@ public class HubPortal : MonoBehaviour
     private void SetNear(bool near)
     {
         _near = near;
-        notice.text = near ? enterText : clearText;
+        notice.text = near ? enterText : string.Format(clearFormat, GameCore.Instance.Stage.displayName);
         pointer.gameObject.SetActive(!near);
     }
 
@@ -61,6 +59,6 @@ public class HubPortal : MonoBehaviour
         if (!_near || GameManager.Instance.CurrentState != GameState.Playing) return;
 
         gameObject.SetActive(false);
-        Entered?.Invoke(destination);
+        GameCore.Instance.Travel(destination);
     }
 }

@@ -27,10 +27,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
         _playerStats = GetComponent<PlayerStats>();
     }
 
-    private void Start()
+    private void Start() => ResetRun();
+
+    public void ResetRun()
     {
         _currentHealth = _playerStats.RuntimeData.MaxHealth;
         _isDead = false;
+        _invincibleUntil = 0f;
         OnHealthChanged?.Invoke(_currentHealth, _playerStats.RuntimeData.MaxHealth); // UI 초기값
     }
 

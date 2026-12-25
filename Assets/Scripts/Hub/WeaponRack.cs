@@ -1,21 +1,32 @@
 using UnityEngine;
 
 /// <summary>
-/// 허브 무기대. E를 누르면 무기 묶음을 지급하고 바로 장착한다.
+/// 허브 무기대. E를 누르면 무기 묶음을 해금하고 바로 장착한다.
 /// </summary>
 public sealed class WeaponRack : Interactable
 {
     [SerializeField] private WeaponLoadout loadout;
-    [Tooltip("지급하면 사라지는 진열 모델")]
+    [Tooltip("장착 중에는 숨기는 진열 모델")]
     [SerializeField] private GameObject display;
+    [SerializeField] private string firstTimeFormat = "{0} 획득";
+    [SerializeField] private string equipFormat = "{0} 장착";
 
-    protected override string Label => loadout.displayName;
+    protected override string Label => string.Format(
+        GameCore.Instance.Profile.IsUnlocked(loadout) ? equipFormat : firstTimeFormat, loadout.displayName);
 
-    protected override bool CanInteract(GameObject player) =>
-        player.TryGetComponent(out PlayerLoadout equipment) && equipment.Current != loadout;
+    // HubPreview처럼 공용 묶음이 없는 씬에서는 진열만 한다.
+    private bool IsEquipped =>
+        GameCore.Instance != null && GameCore.Instance.Player.Loadout.Current == loadout;
+
+    private void Start() => RefreshDisplay();
+
+    protected override bool CanInteract(GameObject player) => GameCore.Instance != null && !IsEquipped;
 
     protected override void Interact(GameObject player)
     {
-        if (player.GetComponent<PlayerLoadout>().TryEquip(loadout)) display.SetActive(false);
+        GameCore.Instance.GrantLoadout(loadout);
+        RefreshDisplay();
     }
+
+    private void RefreshDisplay() => display.SetActive(!IsEquipped);
 }

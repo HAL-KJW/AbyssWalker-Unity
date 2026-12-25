@@ -48,6 +48,9 @@ public class WeaponSystem : MonoBehaviour
         if (CurrentWeapon == null) EquipDefault(); // 이미 다른 장비를 받았으면 그대로 둔다
     }
 
+    // 강화로 바뀐 무기 수치를 버린다. 다음 장착 때 원본 데이터로 다시 만든다.
+    public void ResetRun() => _runtimeByType.Clear();
+
     public void EquipDefault() => EquipPair(rangedWeaponData, meleeWeaponData);
 
     // 같은 슬롯을 다시 써서 HUD와 강화 구독을 유지한다.

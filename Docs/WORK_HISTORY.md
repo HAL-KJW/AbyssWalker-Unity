@@ -2,6 +2,21 @@
 
 현재 상태와 다음 작업은 [인수인계](../AGENTS.md) 기준이다. 아래 기록은 작업 당시의 내용이다.
 
+## 튜토리얼·허브·던전 씬 분리
+
+2026-12-25. 튜토리얼 `SampleScene`, 허브 `Hub`, 첫 던전 `Factory`를 독립 씬으로 나눴다. 던전 안의 방은 기존처럼 프리팹으로 생성한다.
+
+- 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore 프리팹](../Assets/Preferbs/Core/GameCore.prefab) 하나로 묶었다. 씬마다 있는 `Stage`(StageEntry)가 처음 한 번만 만들고 씬을 옮겨도 유지한다. 그래서 어느 씬이든 바로 Play할 수 있다. SampleScene에 있던 오브젝트를 옮긴 것이라 수치는 그대로다.
+- 씬 규칙은 [StageData](../Assets/Data/Stages) SO에 있다. 불러올 씬, 입장 시 런 초기화, 기본 무기 사용, 사망 시 이동할 곳과 버튼 문구를 바꿀 수 있다.
+- 남는 데이터(해금, 장착 장비, 영구 성장)는 PlayerProfile, 런 데이터(체력, 스태미나, 강화, 무기 수치)는 PlayerRun이 맡는다. 새 런을 시작하면 런 데이터를 처음 값으로 되돌린 뒤 영구 성장을 다시 적용한다. PlayerProfile은 실행 중에만 유지하며 파일 저장은 없다.
+- 던전 클리어 포탈과 허브 포탈은 StageData로 이동한다. HubHall과 GameManager의 씬 다시 불러오기는 쓰지 않아 지웠다. 허브 1번 포탈에 `Factory Portal`을 추가했다.
+- SampleScene 가상 입력: 보스 처치 → 포탈 → Hub → 무기대 → 1번 포탈 → Factory → 사망 → Hub → Factory. 씬마다 플레이어·카메라·AudioListener·EventSystem·GameManager·HUD가 각각 1개다. 허브에서 HP 10/10·총 피해 7로 초기화, 던전에서 라이플·카타나와 시험용 영구 강화 2개 유지, 귀환 때 런 강화만 제거, 남은 탄환 0개를 확인했다.
+- 튜토리얼 회귀: 첫 방 클리어·보상·다음 방 이동 중 강화 유지, 사망 재시작, F6·F7·F8, 순보·3연격·장전·대시·구르기, Codex·Claude 전환까지 실패 0건이다. Hub와 Factory를 바로 Play해도 동작한다. HubPreview도 오류 없이 열린다.
+- 허브에서 사망하면 결과 화면이 예외를 냄 → 허브에는 던전 정보가 없음 → 던전이 없으면 도달한 방 문구를 비움 → 허브 사망·재시작 재확인.
+- Factory 이동 때 NavMesh 경고 → 경로 계산이 플레이어가 든 라이플·카타나 메시까지 읽음 → Factory는 충돌체 기준으로 굽도록 변경.
+- 원인 미확인: Factory 바로 Play에서 시작 장비 검사가 6번 중 1번 실패했다. 자세한 값을 남기지 않은 첫 실행이었고 이후 5번은 모두 통과했다. 다시 나오면 시작 직후 장비와 탄약 표시를 확인한다.
+- 자료: `D:\AW_Temp\HubScenes_20261225`의 Stage2Flow·Stage2Tutorial·DirectHub·DirectFactory 로그.
+
 ## 허브 무기대와 장비 지급
 
 2026-12-25. 허브 [무기대](../Assets/Preferbs/Hub/Hub_Hall.prefab)에서 E를 누르면 [라이플·카타나 묶음](../Assets/Data/Loadouts/Loadout_RifleKatana.asset)을 받아 바로 장착한다. 튜토리얼은 권총·단검을 유지한다.

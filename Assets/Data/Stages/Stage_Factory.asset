@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b662dc5ee23a464880a952e47aecbed, type: 3}
+  m_Name: Stage_Factory
+  m_EditorClassIdentifier: Assembly-CSharp::StageData
+  displayName: "\uC601\uC6D0\uD55C \uAC00\uB3D9"
+  scene: {fileID: 102900000, guid: f31d9ee3ae65033418a6ecdf87258858, type: 3}
+  sceneName: Factory
+  startsNewRun: 1
+  usesDefaultWeapons: 0
+  deathDestination: {fileID: 11400000, guid: 6e3267cf8c73f144db5740f7949b0cf6, type: 2}
+  deathButtonText: "\uD5C8\uBE0C\uB85C \uB3CC\uC544\uAC00\uAE30"

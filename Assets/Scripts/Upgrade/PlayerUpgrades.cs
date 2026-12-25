@@ -36,9 +36,26 @@ public class PlayerUpgrades : MonoBehaviour
         return true;
     }
 
+    /// <summary>런 강화 목록을 비운다. 바뀐 수치는 PlayerRun이 함께 초기화한다.</summary>
+    public void ResetRun()
+    {
+        _stacks.Clear();
+        _slots.Clear();
+        _acquired.Clear();
+    }
+
+    /// <summary>영구 성장은 수치만 바꾸고 런 강화 목록과 슬롯에는 넣지 않는다.</summary>
+    public void ApplyPermanent(IReadOnlyList<UpgradeData> upgrades)
+    {
+        foreach (UpgradeData upgrade in upgrades) Apply(upgrade);
+    }
+
+    private void Apply(UpgradeData upgrade) =>
+        upgrade.Apply(new UpgradeContext(_stats.RuntimeData, _health, _weapons));
+
     public void Acquire(UpgradeData upgrade)
     {
-        upgrade.Apply(new UpgradeContext(_stats.RuntimeData, _health, _weapons));
+        Apply(upgrade);
 
         _stacks[upgrade] = GetStack(upgrade) + 1;
         if (upgrade.slot != UpgradeSlot.Passive) _slots[upgrade.slot] = upgrade;

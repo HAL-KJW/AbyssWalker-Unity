@@ -37,6 +37,18 @@ public class BulletPool : MonoBehaviour
     }
 
     /// <summary>
+    /// 날아가는 탄환을 모두 정리 (방·씬 이동)
+    /// </summary>
+    public static void ReturnAll()
+    {
+        foreach (BulletPool pool in Pools)
+        {
+            if (pool == null) continue;
+            foreach (Bullet bullet in pool.GetComponentsInChildren<Bullet>()) bullet.ReturnToPool();
+        }
+    }
+
+    /// <summary>
     /// 풀에서 총알을 꺼냄
     /// </summary>
     public Bullet Get()
@@ -57,7 +69,7 @@ public class BulletPool : MonoBehaviour
     /// </summary>
     private Bullet CreateBullet()
     {
-        Bullet bullet = Instantiate(_bulletPrefab);
+        Bullet bullet = Instantiate(_bulletPrefab, transform); // 씬을 옮겨도 풀과 함께 남는다
         bullet.SetPool(this);
         return bullet;
     }

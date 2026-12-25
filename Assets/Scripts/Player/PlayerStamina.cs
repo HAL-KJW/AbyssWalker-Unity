@@ -18,10 +18,13 @@ public class PlayerStamina : MonoBehaviour
 
     public event Action<float, float> OnStaminaChanged; // (현재, 최대) - UI용
 
-    private void Start()
+    private void Start() => ResetRun();
+
+    public void ResetRun()
     {
-        // PlayerStats.Awake 이후에 참조해야 하므로 Start에서 초기화
-        _stats = GetComponent<PlayerStats>().RuntimeData;
+        // PlayerStats.Awake 이후에 참조해야 한다
+        _stats ??= GetComponent<PlayerStats>().RuntimeData;
+        _regenResumeTime = 0f;
         Current = Max;
         Notify();
     }

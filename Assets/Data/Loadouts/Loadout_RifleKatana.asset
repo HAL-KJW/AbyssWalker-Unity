@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3781a8799d80ac14ab35ad15a2391cad, type: 3}
   m_Name: Loadout_RifleKatana
   m_EditorClassIdentifier: Assembly-CSharp::WeaponLoadout
-  displayName: "\uB77C\uC774\uD50C\xB7\uCE74\uD0C0\uB098 \uC7A5\uCC29"
+  displayName: "\uB77C\uC774\uD50C\xB7\uCE74\uD0C0\uB098"
   ranged: {fileID: 11400000, guid: a55d0f1c9f4b52849a9ec8017bfc99c4, type: 2}
   melee: {fileID: 11400000, guid: a41f3844555077d41953b0f2ddf8c39c, type: 2}
   rig: {fileID: 7705166266398924691, guid: 3389c6ebfb813ce4bbe2a5f66ae11f66, type: 3}

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// 게임 전체 상태를 관리하는 클래스
@@ -88,13 +87,6 @@ public class GameManager : MonoBehaviour
         {
             ResumeGame();
         }
-    }
-
-    public void ReStartGame()
-    {
-        Time.timeScale = 1f;
-        Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(currentScene.buildIndex); 
     }
 
     public void QuitGame()

@@ -10,13 +10,13 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class DungeonManager : MonoBehaviour
 {
+    public static DungeonManager Instance { get; private set; } // 현재 씬의 던전. 허브에는 없다
+
     [SerializeField] private DungeonData data;
-    [SerializeField] private Rigidbody player;
     [Tooltip("방을 넣을 부모 (위치 기준)")]
     [SerializeField] private Transform roomRoot;
     [Tooltip("공용 바닥과 NavMesh. 자체 NavMeshSurface가 있는 방에서는 이 오브젝트를 끈다.")]
     [SerializeField] private NavMeshSurface navMeshSurface;
-    [SerializeField] private ScreenFader fader;
     [Header("개발용")]
     [Tooltip("첫 방에서 샘플 방으로 교체한다. 일반 방 목록에는 넣지 않는다.")]
     [SerializeField] private RoomController sampleRoom;
@@ -25,7 +25,7 @@ public class DungeonManager : MonoBehaviour
     [Tooltip("테스트 장비를 들고 샘플 방으로 이동한다.")]
     [SerializeField] private Key loadoutTestKey = Key.F6;
 
-    private PlayerLoadout _loadout;
+    private GameCore _core;
 
     private RoomController _room;
     private RoomController _lastPrefab;
@@ -38,18 +38,29 @@ public class DungeonManager : MonoBehaviour
     public event Action<int> OnRoomEntered; // 방 번호(0부터)
     public event Action OnDungeonCleared;
 
-    private void Awake() => _loadout = player.GetComponent<PlayerLoadout>();
-    private void Start() => EnterRoom(0, data.firstReward);
+    private void Awake() => Instance = this;
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    private void Start()
+    {
+        _core = GameCore.Instance;
+        EnterRoom(0, data.firstReward);
+        _core.SnapCamera();
+    }
 
     private void Update()
     {
         // 에디터와 개발 빌드에서만 테스트 키를 읽는다.
         if (!Debug.isDebugBuild) return;
         var keyboard = Keyboard.current;
-        if (keyboard == null || _transitioning || _room == null || RoomIndex >= TotalRooms - 1) return;
+        if (keyboard == null || _transitioning || _core.IsTraveling || _room == null || RoomIndex >= TotalRooms - 1) return;
         bool testRoom = sampleRoomTestKey != Key.None && keyboard[sampleRoomTestKey].wasPressedThisFrame;
         bool testBoss = bossTestKey != Key.None && keyboard[bossTestKey].wasPressedThisFrame;
-        bool testWeapons = data.testLoadout && _loadout.Current != data.testLoadout
+        bool testWeapons = data.testLoadout && _core.Player.Loadout.Current != data.testLoadout
             && loadoutTestKey != Key.None && keyboard[loadoutTestKey].wasPressedThisFrame;
         if (!testRoom && !testBoss && !testWeapons) return;
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
@@ -57,7 +68,7 @@ public class DungeonManager : MonoBehaviour
         bool canSample = RoomIndex == 0 && sampleRoom && _room.CurrentState != RoomController.State.Cleared;
         if (testWeapons && canSample)
         {
-            if (!_loadout.TryEquip(data.testLoadout)) return;
+            if (!_core.Player.Loadout.TryEquip(data.testLoadout)) return;
             testRoom = true;
         }
         if (testRoom && canSample && _lastPrefab != sampleRoom)
@@ -77,9 +88,9 @@ public class DungeonManager : MonoBehaviour
     private IEnumerator Transition(Action changeRoom)
     {
         _transitioning = true;
-        if (fader != null) yield return fader.FadeOut();
+        yield return _core.Fader.FadeOut();
         changeRoom();
-        if (fader != null) yield return fader.FadeIn();
+        yield return _core.Fader.FadeIn();
         _transitioning = false;
     }
 
@@ -103,10 +114,10 @@ public class DungeonManager : MonoBehaviour
         // 자체 바닥을 쓰는 방에서는 공용 바닥의 충돌과 경로도 함께 제외한다.
         bool ownFloor = _room.TryGetComponent(out NavMeshSurface roomSurface);
         navMeshSurface.gameObject.SetActive(!ownFloor);
-        if (_room.TryGetComponent(out RoomOcclusion occlusion)) occlusion.SetTarget(player.transform);
+        if (_room.TryGetComponent(out RoomOcclusion occlusion)) occlusion.SetTarget(_core.Player.transform);
         Physics.SyncTransforms();
         (ownFloor ? roomSurface : navMeshSurface).BuildNavMesh();
-        MovePlayer(_room.PlayerSpawn);
+        _core.Player.MoveTo(_room.PlayerSpawn);
     }
 
     private void SetupExits(bool isFinal)
@@ -132,24 +143,7 @@ public class DungeonManager : MonoBehaviour
         }
 
         var portal = Instantiate(data.hubPortal, _room.transform, false);
-        portal.Entered += HandlePortalEntered;
-        portal.Open(player.GetComponent<InputReader>(), Camera.main.transform);
-    }
-
-    private void HandlePortalEntered(HubHall destination)
-    {
-        if (_transitioning) return;
-        StartCoroutine(Transition(() => EnterHub(destination)));
-    }
-
-    private void EnterHub(HubHall destination)
-    {
-        _room.EndCombat();
-        UnloadRoom();
-        navMeshSurface.gameObject.SetActive(false);
-        var hall = Instantiate(destination, roomRoot.position, roomRoot.rotation * destination.Rotation, roomRoot);
-        MovePlayer(hall.PlayerSpawn);
-        if (Camera.main.TryGetComponent(out CameraFollower follower)) follower.SetPositionImmediate();
+        portal.Open(_core.Player.Input, _core.View.transform);
     }
 
     private void UnloadRoom()
@@ -188,14 +182,4 @@ public class DungeonManager : MonoBehaviour
         return pool[(_rewardOffset + exitIndex) % pool.Length];
     }
     private int _rewardOffset;
-
-    private void MovePlayer(Transform spawn)
-    {
-        _loadout.CancelAction();
-        player.linearVelocity = Vector3.zero;
-        player.position = spawn.position;
-        player.rotation = spawn.rotation;
-        player.transform.SetPositionAndRotation(spawn.position, spawn.rotation);
-        Physics.SyncTransforms();
-    }
 }
