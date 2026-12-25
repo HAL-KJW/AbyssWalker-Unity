@@ -569,10 +569,6 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c20d547625d69504aa953fa30cdbbe10, type: 2}
   roomRoot: {fileID: 2098887980}
   navMeshSurface: {fileID: 285308252}
-  sampleRoom: {fileID: 0}
-  sampleRoomTestKey: 100
-  bossTestKey: 101
-  loadoutTestKey: 99
 --- !u!4 &2098887980
 Transform:
   m_ObjectHideFlags: 0

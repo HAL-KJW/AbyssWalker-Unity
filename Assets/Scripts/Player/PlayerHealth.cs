@@ -15,7 +15,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IDamageNotifier
 
     [SerializeField] private float hitInvincibleTime = 0.5f; // 피격 후 무적 시간
 
-    public bool IsInvincible => Time.time < _invincibleUntil;
+    public bool IsInvincible => GodMode || Time.time < _invincibleUntil;
+    public bool GodMode { get; set; } // 개발자 메뉴용. 런을 다시 시작해도 유지
     public event Action OnDamaged; // 피격 이펙트용
     public event Action<HitStrength> OnSurvivedHit; // 살아남은 피격의 모션과 둔화
 

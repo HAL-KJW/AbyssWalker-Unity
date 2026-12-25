@@ -12,6 +12,7 @@ public class BossHealthHUD : MonoBehaviour
     {
         panel.SetActive(false);
         EnemyController.OnBossSpawned += Show;
+        EnemyController.OnBossRemoved += HandleRemoved;
     }
 
     private void Start() => GameManager.Instance.OnStateChanged += HandleState;
@@ -19,6 +20,7 @@ public class BossHealthHUD : MonoBehaviour
     private void OnDisable()
     {
         EnemyController.OnBossSpawned -= Show;
+        EnemyController.OnBossRemoved -= HandleRemoved;
         Unbind();
     }
 
@@ -46,6 +48,11 @@ public class BossHealthHUD : MonoBehaviour
     private void HandleState(GameState state)
     {
         if (state == GameState.GameOver || state == GameState.Cleared) Hide();
+    }
+
+    private void HandleRemoved(EnemyHealth health)
+    {
+        if (health == _health) Hide();
     }
 
     private void Hide()

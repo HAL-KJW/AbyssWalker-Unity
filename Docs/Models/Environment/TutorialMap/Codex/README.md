@@ -9,7 +9,7 @@
 
 ## Unity에서 플레이하기
 
-1. [SampleScene](../../../../../Assets/Scenes/SampleScene.unity)을 플레이한다. 첫 방을 깨기 전에 **F7**을 누르면 [독립 샘플 방](../../../../../Assets/Preferbs/Rooms/Room_OblivionV2.prefab)의 다리에서 시작한다. 에디터와 개발 빌드의 테스트 키다. 일반 방 목록과 Room_A 원본은 그대로다.
+1. [SampleScene](../../../../../Assets/Scenes/SampleScene.unity)을 플레이한다. **F1** 개발자 메뉴에서 방 이동의 **OblivionV2 (샘플)**을 누르면 [독립 샘플 방](../../../../../Assets/Preferbs/Rooms/Room_OblivionV2.prefab)의 다리에서 시작한다. 에디터와 개발 빌드에서만 열린다. 일반 방 목록과 Room_A 원본은 그대로다.
 2. **W+A**로 다리를 건넌다. 입장하면 입구가 닫히고 [Room_A 전투 데이터](../../../../../Assets/Data/Rooms/Room_A.asset)의 근접형·사수형·돌격형 12마리가 3웨이브로 등장한다. 마우스로 공격하고 Q로 교체한다. Space는 권총일 때 구르기, 단검일 때 대시다.
 3. 클리어 후 중앙 보상에서 **E**를 누르고 카드 하나를 고른다. 석문 계단 중앙으로 올라가면 문에 표시된 보상을 가진 두 번째 방으로 이어진다.
 

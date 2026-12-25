@@ -24,8 +24,5 @@ public class DungeonData : ScriptableObject
     [Tooltip("문 위에 나올 수 있는 보상 종류")]
     public RewardData[] rewardPool;
 
-    [Header("샘플 방 테스트 장비")]
-    public WeaponLoadout testLoadout;
-
     public int TotalRooms => combatRoomCount + 1;
 }

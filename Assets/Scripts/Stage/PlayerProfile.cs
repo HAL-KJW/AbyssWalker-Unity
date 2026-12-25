@@ -23,8 +23,11 @@ public sealed class PlayerProfile
     public void Equip(WeaponLoadout loadout)
     {
         if (!unlocked.Contains(loadout)) unlocked.Add(loadout);
-        equipped = loadout;
+        Select(loadout);
     }
+
+    /// <summary>해금은 바꾸지 않고 다음 런에 들 장비만 정한다. null이면 기본 장비.</summary>
+    public void Select(WeaponLoadout loadout) => equipped = loadout;
 
     public void AddPermanentUpgrade(UpgradeData upgrade) => permanentUpgrades.Add(upgrade);
 }

@@ -22,18 +22,17 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
   - `Interaction/` Interactable(E 상호작용 공통), `Hub/` WeaponRack(무기대 지급), StagePortal(던전 포탈)
   - `Upgrade/` UpgradeData SO(슬롯·희귀도), StatUpgrade/PiercingUpgrade, UpgradePool, PlayerUpgrades
+  - `DevTools/` 개발자 메뉴(F1). DevMenu(창) + DevSection 하위 클래스(기능 묶음) + DevMenuData SO
   - `UI/` HUD, 무기 HUD, 교체 쿨타임, 데미지 숫자, 보상 3택(RewardSelectionUI), 결과 화면
   - `GameManager/` 게임 상태·일시정지, `Camera/`, `Effects/`(피격 플래시·근접 스윙)
 - `Assets/Data/` 모든 수치 SO: Weapons, SwapSkills, Dodge, Enemies, Rooms, Dungeons(Dungeon_Tutorial), Rewards, Upgrades(UpgradePool_Tutorial)
 - `Assets/Preferbs/`(오타 폴더명 그대로 사용) 총알, Enemies, Rooms(Room_A/B/C/Final), UI
-- 정식 튜토리얼은 `Assets/Preferbs/Rooms/`의 `Room_Oblivion_A`, `Room_Oblivion_B`, `Room_Oblivion_C`, `Room_Oblivion_Final`을 쓴다. 기존 A·B·C·Final은 원형, `Room_OblivionV2`는 F7 전용이다. 환경 프리팹은 `Assets/Preferbs/Environment/OblivionV2/`, 모델·재질·베이크는 `Assets/Art/Models/Environment/OblivionV2/`에 둔다.
+- 정식 튜토리얼은 `Assets/Preferbs/Rooms/`의 `Room_Oblivion_A`, `Room_Oblivion_B`, `Room_Oblivion_C`, `Room_Oblivion_Final`을 쓴다. 기존 A·B·C·Final은 원형, `Room_OblivionV2`는 개발자 메뉴의 샘플 방 전용이다. 환경 프리팹은 `Assets/Preferbs/Environment/OblivionV2/`, 모델·재질·베이크는 `Assets/Art/Models/Environment/OblivionV2/`에 둔다.
 - 레이어: Bullet, EnemyBullet
 
 ## 조작
 WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기, Space 회피, E 상호작용
-- F6은 에디터·개발 빌드에서 첫 방 클리어 전에 [라이플·카타나](Docs/Models/Player/Player_WeaponTrial.md)를 장착하고 F7 샘플 방에 들어간다. W+A로 다리를 건넌다. F8로 장비를 유지해 보스전도 확인할 수 있다. 다시 시작하면 기본 권총·단검이다.
-- 에디터·개발 빌드에서 첫 방 클리어 전에 F7을 누르면 망각의 심연 샘플로 바뀐다. 다리에서 W+A로 진입한다. DungeonManager의 Sample Room과 Sample Room Test Key에서 변경한다.
-- 테스트 전용 F8: 에디터·개발 빌드에서 현재 체력과 강화를 유지해 보스전으로 바로 이동. DungeonManager의 Boss Test Key에서 변경 가능.
+- **F1 개발자 메뉴**(에디터·개발 빌드 전용): 스테이지·방 이동과 재시작, 무적·스태미나 무한·교체 쿨타임 없음·회복, 적 전부 처치·AI 정지·소환, 무기 장착, 강화 받기·초기화, 게임 속도·일시정지. 예전 F6·F7·F8 테스트 키는 없앴다. 창을 열어도 게임은 멈추지 않는다. 키는 [DevMenu 프리팹](Assets/Preferbs/Dev/DevMenu.prefab), 목록·소환 거리·속도 값은 [DevMenuData](Assets/Data/Dev/DevMenuData.asset)에서 바꾼다. 새 스테이지·적·무기는 DevMenuData에 추가하고, 새 기능은 DevSection을 상속한다.
 
 ## 현재 기획 (요약)
 - 슬롯: 총 1 + 근접 1, 둘 다 주무기. 튜토리얼 권총+단검 → 허브 첫 지급 라이플+카타나 → 런마다 해금한 계열 자유 조합(총: 샷건/라이플/스나이퍼, 근접: 카타나/둔기/너클) → 그 계열 전용 강화 획득.
@@ -134,15 +133,16 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 원거리 탄은 매 발 총구에서 커서에 직접 노출된 적 표면을 향한다. 적이 없거나 가려지면 총구 높이 평면을 쓴다. 근처 적 보정·유도·히트스캔·조준 UI는 제외하고 몸 회전과 단검 범위는 유지한다.
 - 모델링은 원화의 분위기와 부위별 재질 특성을 살린다. 세부 규격은 제작자가 기존 게임에 맞춰 정한다.
 - 튜토리얼 몹 원화의 화풍을 환경에도 적용한다. 기둥 비교는 [맵 v2](Docs/ConceptArt/TutorialMap-v2.png) 기반 [공통 원화](Docs/ConceptArt/TutorialPillar-v1.png)와 높이 3.5m를 기준으로 한다.
-- 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
+- 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 샘플 방, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
+- F1 개발자 메뉴의 모든 기능을 가상 마우스로 눌러 확인했다. 정식 빌드용 컴파일에는 메뉴 코드가 없다. 이전 기록의 F6·F7·F8은 이 메뉴로 대신한다. AI 정지는 진행 중인 공격을 마친 뒤 멈춘다. 게임 속도와 켜 둔 옵션은 스테이지를 옮겨도 유지된다. [검증 기록](Docs/WORK_HISTORY.md#개발자-메뉴) 참고.
 - 허브 1번 포탈로 들어가는 `Factory`는 임시 전투방 1개짜리 던전이다. [Room_Factory](Assets/Preferbs/Rooms/Room_Factory.prefab)의 Belts에서 벨트별 Direction·Speed를 바꾼다. 벨트 속도 2m/s와 적 구성(Room_A 복사)은 임시값이다. 사망하거나 클리어하면 허브로 돌아온다. [검증 기록](Docs/WORK_HISTORY.md#첫-던전-임시-전투방과-컨베이어) 참고.
 - 튜토리얼·허브·첫 던전은 독립 씬이다. 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore](Assets/Preferbs/Core/GameCore.prefab)에만 있으니 씬에 따로 두지 않는다. 플레이어 수치도 이 프리팹에서 바꾼다. 씬별 런 초기화·기본 무기·사망 시 이동은 [StageData](Assets/Data/Stages)에서 바꾼다. 해금·장비·영구 성장은 실행 중에만 유지되고 파일 저장은 없다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼허브던전-씬-분리) 참고.
-- 허브 무기대에서 E로 [라이플·카타나](Assets/Data/Loadouts/Loadout_RifleKatana.asset)를 받아 장착한다. 튜토리얼은 권총·단검이고 F6도 같은 묶음을 쓴다. F6 키는 DungeonManager의 Loadout Test Key에서 바꾼다. [검증 기록](Docs/WORK_HISTORY.md#허브-무기대와-장비-지급) 참고.
+- 허브 무기대에서 E로 [라이플·카타나](Assets/Data/Loadouts/Loadout_RifleKatana.asset)를 받아 장착한다. 튜토리얼은 권총·단검이고 개발자 메뉴의 무기 장착도 같은 묶음을 쓴다. [검증 기록](Docs/WORK_HISTORY.md#허브-무기대와-장비-지급) 참고.
 - 무기 4종에 Claude 모션을 적용했다. 라이플 v3·카타나 v6는 v2·v5의 상체를 유지하고 다리를 다시 만들었고, 권총·단검은 v1을 새로 제작했다([하체 규칙과 연결](Docs/Models/Player/Player_LegMotion_Claude.md)). [WeaponMotions](Assets/Data/Weapons/WeaponMotions.asset)에서 무기별로 Codex·Claude를 고르며 플레이 중에도 바뀐다. 기본은 모두 Claude다. 권총·단검은 Player.controller의 `Claude_` 상태를 쓰고, 세부 시간과 걸음 전환 각도는 GameCore 프리팹 플레이어의 PlayerCombatAnimator에서 조절한다. 두 버전 모두 가상 입력으로 확인했고 피해와 이동 거리는 같다. 라이플 제자리 회전 4개와 꺼내기 1개는 연결 전이다. [검증 기록](Docs/WORK_HISTORY.md#하체-모션과-권총단검-claude-버전) 참고.
-- F6 카타나 Q [순보 영상](Docs/Models/Player/Player_KatanaStep.mp4). [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab) → Blade Trail → 순보 몸 잔상에서 유지 시간 0.14초·농도 0.74·소멸 간격 0.07초를 조절한다. 6m와 3m에서 4개 유지 후 [순차 소멸](Docs/WORK_HISTORY.md#순보-몸-잔상)을 확인했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에 저장된 값은 6m·0.32초·판정 반폭 0.65m다. 적·파괴물 통과와 개별 1회 타격, 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구는 [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
-- [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 F6으로 연결했다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(현재 0.2초)과 납도 재생 속도(현재 2배)를 조절한다. [교체 납도 0.5·1·2배](Docs/WORK_HISTORY.md#카타나-교체-납도-속도)와 [총구·사격·장전·피격·3연격·대시](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트)를 확인했다.
+- 카타나 Q [순보 영상](Docs/Models/Player/Player_KatanaStep.mp4). [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab) → Blade Trail → 순보 몸 잔상에서 유지 시간 0.14초·농도 0.74·소멸 간격 0.07초를 조절한다. 6m와 3m에서 4개 유지 후 [순차 소멸](Docs/WORK_HISTORY.md#순보-몸-잔상)을 확인했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에 저장된 값은 6m·0.32초·판정 반폭 0.65m다. 적·파괴물 통과와 개별 1회 타격, 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구는 [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
+- [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 연결했다. F1 메뉴에서 장착한다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(현재 0.2초)과 납도 재생 속도(현재 2배)를 조절한다. [교체 납도 0.5·1·2배](Docs/WORK_HISTORY.md#카타나-교체-납도-속도)와 [총구·사격·장전·피격·3연격·대시](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트)를 확인했다.
 - SampleScene에서 보스 풀 반환 후 중앙 [포탈](Assets/Preferbs/Hub/HubPortal.prefab)까지 걸어가 E로 Hub 씬에 들어간다. Dungeon_Tutorial의 Hub Portal로 연결한다. F8에서 사망 모션 중 잠금, 원거리 E 무시, 연속 입력 시 대홀 1개, 스폰과 탁자 충돌을 확인했다. 사망 시 기존 재시작을 유지한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-클리어-후-허브-입장) 참고.
 - [HubPreview](Assets/Scenes/HubPreview.unity)를 열고 Play하면 임시 대홀을 걸어볼 수 있다. [Hub_Hall](Assets/Preferbs/Hub/Hub_Hall.prefab)의 자식별로 위치를 조절한다. 내부는 36×28m, 탁자 양옆 통로는 각각 약 7m, 포탈 중심 간격은 8m다. [이동·충돌 검증](Docs/WORK_HISTORY.md#임시-허브-배치) 참고. HubPreview는 독립 검토용이며 Hub 씬도 같은 대홀 프리팹을 쓴다. HubPreview에서는 무기대와 포탈이 동작하지 않는다.
 - [피격 모션](Assets/Art/Models/Player/Player_Hit_v1.fbx)을 기존 Generic의 Upper와 Dodge 사이 Hit 레이어에 적용했다. 적 공격 컴포넌트에서 강도, PlayerMover에서 둔화 시간·비율을 조절한다. SampleScene 가상 입력과 F8 보스전에서 걷기 5→3.5, 달리기 8→5.6, 사격·장전·단검·회피 유지, 도약 직격과 충격파 구분, 사망·재시작을 확인했다. [검증 기록](Docs/WORK_HISTORY.md#주인공-피격-unity-적용)과 `D:\AW_Temp\PlayerHitUnity_20261223` 참고.
@@ -158,12 +158,12 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 방 연결·보상·보스전·재시작 구현. 주인공 모션 v2와 일반 적 3종, Claude 보스가 Unity에 적용됐다. 보스 공격·충돌·포효·계단 레이어는 플레이 모드에서 확인했다.
 
 ### 미정·제안·가설
-- 기둥 최종 채택본은 미정이다. 정식 방도 F7의 기둥을 임시로 쓴다. 기둥이나 문 위치를 바꾸면 해당 방 판석에 구운 그늘과 빛을 다시 맞춘다. 바닥 생성용 코드는 검증 폴더의 `FloorBake.cs.txt`에 있다.
+- 기둥 최종 채택본은 미정이다. 정식 방도 샘플 방의 기둥을 임시로 쓴다. 기둥이나 문 위치를 바꾸면 해당 방 판석에 구운 그늘과 빛을 다시 맞춘다. 바닥 생성용 코드는 검증 폴더의 `FloorBake.cs.txt`에 있다.
 - 천에 바람을 적용하는 Unity 셰이더는 제안 단계다. 도입 시 고정점과 끝단의 움직임, 여러 개 배치했을 때의 성능을 확인한다.
 
 ### 알려진 문제·미검증
 - 폐공장 방은 자동 입력으로만 클리어했다. 벨트 위 조작감, 속도 2m/s의 세기, 적 수를 직접 플레이로 확인한다. Factory 바로 Play에서 시작 장비 검사가 6번 중 1번 실패한 원인은 찾지 못했고 다시 나오지 않았다.
-- F6을 직접 플레이해 순보 거리·속도와 잔상 농도, 적 무리에서의 도착 위치를 확인한다. 라이플 급회전·연사, 카타나 진입 감속과 3타 구분, 교체 정지·취소도 직접 확인이 남았다. 속도·피해·거리·회피 취소는 테스트값이다. 코트와 허벅지 일부 겹침, 착지 보간 중 밑창 약 1.8mm 침하는 원본에 남는다. 허브 지급·해금, 계열 강화와 추가 베기는 별도다.
+- F1 메뉴로 라이플·카타나를 장착하고 직접 플레이해 순보 거리·속도와 잔상 농도, 적 무리에서의 도착 위치를 확인한다. 라이플 급회전·연사, 카타나 진입 감속과 3타 구분, 교체 정지·취소도 직접 확인이 남았다. 속도·피해·거리·회피 취소는 테스트값이다. 코트와 허벅지 일부 겹침, 착지 보간 중 밑창 약 1.8mm 침하는 원본에 남는다. 허브 지급·해금, 계열 강화와 추가 베기는 별도다.
 - Claude 하체: 옆걸음이 뒷걸음으로 바뀌는 약 0.1초 동안 발이 최대 약 8cm 바닥에 잠길 수 있다. 플레이어 Rigidbody에 보간이 없어 이동이 끊겨 보일 수 있다. 직접 플레이로 확인한다.
 - 달리는 뒷모습에서는 일반 피격이 작게 보인다. 직접 플레이로 피격 구분과 둔화 후 회피 감각을 확인한다.
 - 이동하는 적을 상대로 직접 플레이하며 빠른 방향 전환과 근접 사격 감각을 확인한다. 근접 안전 거리는 PlayerRotator의 Min Aim Distance에서 조절한다.
@@ -173,10 +173,10 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 > AGENTS.md와 Docs/WORK_HISTORY.md의 첫 던전 임시 전투방 항목을 읽고, 튜토리얼 클리어 → 허브 무기대 → 1번 포탈 → 폐공장을 직접 플레이한 내 피드백을 반영해 줘. 정식 모델링·신규 적·방 추가는 내가 정하기 전까지 제외해 줘.
 
 무기 모션 별도 확인
-> AGENTS.md와 Docs/Models/Player/Player_LegMotion_Claude.md를 읽고, 튜토리얼 권총·단검과 F6 라이플·카타나를 WeaponMotions에서 Codex·Claude로 번갈아 써 본 내 피드백을 반영해 줘. 기존 FBX와 판정·밸런스 수치는 유지해 줘.
+> AGENTS.md와 Docs/Models/Player/Player_LegMotion_Claude.md를 읽고, 튜토리얼 권총·단검과 F1 메뉴로 장착한 라이플·카타나를 WeaponMotions에서 Codex·Claude로 번갈아 써 본 내 피드백을 반영해 줘. 기존 FBX와 판정·밸런스 수치는 유지해 줘.
 
 순보 잔상 별도 확인
-> AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene F6에서 카타나 Q 순보 후 잔상이 적과 공격 예고를 가리는지 확인한 내 피드백을 반영해 줘. 순보 속도와 판정은 유지해 줘.
+> AGENTS.md와 Docs/Models/Player/Player_WeaponTrial.md를 읽고 SampleScene에서 F1 메뉴로 라이플·카타나를 장착해 카타나 Q 순보 후 잔상이 적과 공격 예고를 가리는지 확인한 내 피드백을 반영해 줘. 순보 속도와 판정은 유지해 줘.
 
 허브 별도 확인
 > 보스방 포탈과 Hub 씬 입장 동선에 대한 내 피드백을 반영해 줘. 허브 강화 시설 기능은 별도 기획으로 남겨 둬.
@@ -185,10 +185,10 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 > 정식 튜토리얼에서 돌격형 v3의 추격·돌진 체감과 예고 시작 때 미끄러짐, 벽 충돌 시 가면 겹침에 대한 내 피드백을 반영해 줘. AI·판정·밸런스 수치는 내가 정하기 전까지 유지해 줘.
 
 피격 별도 확인
-> AGENTS.md와 Docs/WORK_HISTORY.md의 주인공 피격 Unity 적용 항목을 읽고 정식 튜토리얼과 F8에서 일반·강한 피격의 구분, 이동 중 사격·장전과 둔화 직후 회피 감각을 확인해 줘. 기존 공격 판정과 피격 무적은 유지해 줘.
+> AGENTS.md와 Docs/WORK_HISTORY.md의 주인공 피격 Unity 적용 항목을 읽고 정식 튜토리얼과 F1 메뉴의 보스방에서 일반·강한 피격의 구분, 이동 중 사격·장전과 둔화 직후 회피 감각을 확인해 줘. 기존 공격 판정과 피격 무적은 유지해 줘.
 
 보스 연출 별도 확인
-> F8에서 직접 움직이며 1페이즈 돌 틈과 2페이즈 아치의 밝기, 휩쓸기 예고와 사망 때 연기가 자연스러운지 확인해 줘. 기존 비교 영상은 D:\AW_Temp\BossRift_20261218에 있어.
+> F1 메뉴로 보스방에 가서 직접 움직이며 1페이즈 돌 틈과 2페이즈 아치의 밝기, 휩쓸기 예고와 사망 때 연기가 자연스러운지 확인해 줘. 기존 비교 영상은 D:\AW_Temp\BossRift_20261218에 있어.
 
 별도 플레이 확인
 > AGENTS.md와 Docs/ROADMAP.md를 읽고 정식 튜토리얼에서 움직이는 망각자를 상대로 급회전 직후 권총 교체탄의 궤적 구분과 근접 연사 조작감, 머리 위 장전 게이지와 공격 예고의 가독성을 확인해 줘. 작은 천 겹침은 그대로 둬.

@@ -3348,6 +3348,7 @@ MonoBehaviour:
   player: {fileID: 1279562478449139914}
   view: {fileID: 8407951354411927817}
   fader: {fileID: 2735961864460122276}
+  devMenuPrefab: {fileID: 7968676804811049687, guid: 2685fb46b8e818542823fea6cd54cf85, type: 3}
   profile:
     equipped: {fileID: 0}
     unlocked: []

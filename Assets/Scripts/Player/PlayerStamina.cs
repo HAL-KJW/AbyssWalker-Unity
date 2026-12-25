@@ -15,6 +15,7 @@ public class PlayerStamina : MonoBehaviour
 
     public float Current { get; private set; }
     public float Max => _stats.MaxStamina;
+    public bool IsUnlimited { get; set; } // 개발자 메뉴용. 켜면 소모하지 않는다
 
     public event Action<float, float> OnStaminaChanged; // (현재, 최대) - UI용
 
@@ -39,6 +40,7 @@ public class PlayerStamina : MonoBehaviour
 
     public bool TryConsume(float amount)
     {
+        if (IsUnlimited) return true;
         if (Current < amount) return false;
 
         Current -= amount;
@@ -52,6 +54,7 @@ public class PlayerStamina : MonoBehaviour
     /// </summary>
     public bool Drain(float amount)
     {
+        if (IsUnlimited) return true;
         if (Current <= 0f) return false;
         Current = Mathf.Max(0f, Current - amount);
         _regenResumeTime = Time.time + regenDelay;

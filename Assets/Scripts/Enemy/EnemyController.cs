@@ -38,6 +38,10 @@ public class EnemyController : MonoBehaviour, IConveyable
     internal event Action<EnemyController> OnDeathFinished; // 사망 모션과 풀 반환 완료
     public event Action<State> OnStateChanged;   // 애니메이션 연동용
     public static event Action<EnemyHealth, string> OnBossSpawned;
+    public static event Action<EnemyHealth> OnBossRemoved; // 풀 반환, 씬 이동
+
+    /// <summary>개발자 메뉴용. 진행 중인 공격을 마친 뒤 제자리에 선다.</summary>
+    public static bool IsAIPaused { get; set; }
 
     private void Awake()
     {
@@ -49,7 +53,11 @@ public class EnemyController : MonoBehaviour, IConveyable
     }
 
     private void OnEnable() => _health.OnDeath += HandleDeath;
-    private void OnDisable() => _health.OnDeath -= HandleDeath;
+    private void OnDisable()
+    {
+        _health.OnDeath -= HandleDeath;
+        if (_enemyData.isBoss) OnBossRemoved?.Invoke(_health);
+    }
 
     public void SetPool(EnemyPool pool, EnemyController prefab)
     {
@@ -75,6 +83,8 @@ public class EnemyController : MonoBehaviour, IConveyable
         if (_enemyData.isBoss) OnBossSpawned?.Invoke(_health, _enemyData.enemyName);
     }
 
+    public void Kill() => _health.TakeDamage(_health.CurrentHealth);
+
     // 벽 밖으로 밀리지 않게 NavMesh 안에서만 움직인다.
     public void Carry(Vector3 velocity)
     {
@@ -97,11 +107,18 @@ public class EnemyController : MonoBehaviour, IConveyable
 
     private void UpdateIdle()
     {
+        if (IsAIPaused) return;
         if (SqrDistanceToPlayer() <= _enemyData.detectRange * _enemyData.detectRange) ChangeState(State.Chase);
     }
 
     private void UpdateChase()
     {
+        if (IsAIPaused)
+        {
+            ChangeState(State.Idle);
+            return;
+        }
+
         float sqrDist = SqrDistanceToPlayer();
         float range = _enemyData.attackRange;
 

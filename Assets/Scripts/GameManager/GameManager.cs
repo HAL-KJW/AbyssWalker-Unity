@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public float GameSpeed { get; private set; } = 1f; // 플레이 중 시간 배율
+    private float _fixedDeltaTime;
+
     public event Action<GameState> OnStateChanged; // 게임 상태 변경 이벤트
     public event Action OnGameOver; // 게임 오버 이벤트
 
@@ -34,6 +37,7 @@ public class GameManager : MonoBehaviour
         }
 
         _instance = this;
+        _fixedDeltaTime = Time.fixedDeltaTime;
         Time.timeScale = 1f; // 게임 시작 시 시간 스케일을 1로 설정
         CurrentState = GameState.Playing;
     }
@@ -53,11 +57,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void SetGameSpeed(float speed)
+    {
+        GameSpeed = speed;
+        // 느리게 볼 때도 물리 이동이 끊기지 않게 간격을 함께 줄인다.
+        Time.fixedDeltaTime = _fixedDeltaTime * Mathf.Min(1f, speed);
+        ApplyTimeScale(CurrentState);
+    }
+
     private void ApplyTimeScale(GameState state)
     {
         if (state == GameState.Playing)
         {
-            Time.timeScale = 1f;
+            Time.timeScale = GameSpeed;
         }
         else
         {

@@ -1,6 +1,6 @@
 # 전투 테스트용 임시 소품
 
-각 .blend에서 부위별 메시와 재질을 수정한다. 같은 이름의 .fbx는 [Unity F6 테스트](../../Player/Player_WeaponTrial.md)에 사용한다. 정식 디자인은 미정이다.
+각 .blend에서 부위별 메시와 재질을 수정한다. 같은 이름의 .fbx는 [Unity 플레이 테스트](../../Player/Player_WeaponTrial.md)에 사용한다. 정식 디자인은 미정이다.
 
 | 파일명 | 손잡이 루트 | 끝점 | Blender 로컬 좌표(m) | 삼각형 |
 |---|---|---|---|---|

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,7 @@ public sealed class PlayerLoadout : MonoBehaviour
     private WeaponTrial _rig;
 
     public WeaponLoadout Current { get; private set; }
+    public event Action OnChanged;
 
     private void Awake() => _weapons = GetComponent<WeaponSystem>();
 
@@ -27,6 +29,7 @@ public sealed class PlayerLoadout : MonoBehaviour
         }
         if (loadout != null) _weapons.EquipPair(loadout.ranged, loadout.melee);
         else _weapons.EquipDefault();
+        OnChanged?.Invoke();
     }
 
     /// <summary>회피 중이거나 이미 든 장비면 바꾸지 않는다.</summary>

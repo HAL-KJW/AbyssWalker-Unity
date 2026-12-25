@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1094f13f148ca3e49b49c41e4a9cd9ae, type: 3}
+  m_Name: DevMenuData
+  m_EditorClassIdentifier: Assembly-CSharp::DevMenuData
+  stages:
+  - label: "\uD29C\uD1A0\uB9AC\uC5BC"
+    stage: {fileID: 11400000, guid: cc6b2cf4e1f8cf74a9d51fc6af51d150, type: 2}
+  - label: "\uD5C8\uBE0C"
+    stage: {fileID: 11400000, guid: 6e3267cf8c73f144db5740f7949b0cf6, type: 2}
+  - label: "\uD3D0\uACF5\uC7A5"
+    stage: {fileID: 11400000, guid: 746420f82815fad45a980cb842756e3a, type: 2}
+  extraRooms:
+  - {fileID: 7390741552398990922, guid: e068a6a4673c2f24d9f00c24c1743496, type: 3}
+  enemies:
+  - {fileID: 787866710314489925, guid: 1753beac2fa32344cbb9850aaaead08b, type: 3}
+  - {fileID: 787866710314489925, guid: 4df4491247849814db074134eb7a574c, type: 3}
+  - {fileID: 787866710314489925, guid: dd421b6e5a4872141965d276e7136e16, type: 3}
+  - {fileID: 6537879130120868746, guid: 3a73f0d5e4d579e44aa9cf6f86d99a53, type: 3}
+  spawnDistance: 6
+  spawnSearchRadius: 6
+  defaultLoadoutName: "\uAD8C\uCD1D\xB7\uB2E8\uAC80"
+  loadouts:
+  - {fileID: 11400000, guid: eddeba3332d60654aa3cb87abb61e580, type: 2}
+  upgrades: {fileID: 11400000, guid: 419dd65297dca8748bd602eabb9f62ef, type: 2}
+  gameSpeeds:
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1
+  - 1.5
+  - 2

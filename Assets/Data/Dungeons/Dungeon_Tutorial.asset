@@ -24,4 +24,3 @@ MonoBehaviour:
   rewardPool:
   - {fileID: 11400000, guid: c9fc74c38f8081f4b8a7e6688694822d, type: 2}
   - {fileID: 11400000, guid: fabd333124098e24ebb3ee41754dfaac, type: 2}
-  testLoadout: {fileID: 11400000, guid: eddeba3332d60654aa3cb87abb61e580, type: 2}

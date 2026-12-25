@@ -14,6 +14,10 @@ public sealed class GameCore : MonoBehaviour
     [SerializeField] private PlayerRun player;
     [SerializeField] private CameraFollower view;
     [SerializeField] private ScreenFader fader;
+#if UNITY_EDITOR || DEBUG
+    [Tooltip("개발자 메뉴. 정식 빌드에는 들어가지 않는다.")]
+    [SerializeField] private DevMenu devMenuPrefab;
+#endif
     [Header("사망해도 남는 데이터")]
     [SerializeField] private PlayerProfile profile = new();
 
@@ -34,6 +38,9 @@ public sealed class GameCore : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+#if UNITY_EDITOR || DEBUG
+        if (devMenuPrefab != null) Instantiate(devMenuPrefab, transform);
+#endif
     }
 
     private void OnDestroy()
@@ -61,6 +68,9 @@ public sealed class GameCore : MonoBehaviour
     {
         if (!IsTraveling) StartCoroutine(TravelRoutine(destination));
     }
+
+    /// <summary>강화와 체력을 현재 장비의 처음 상태로 되돌린다.</summary>
+    public void ResetRun() => player.Begin(player.Loadout.Current, profile.PermanentUpgrades);
 
     public void SnapCamera() => view.SetPositionImmediate();
 

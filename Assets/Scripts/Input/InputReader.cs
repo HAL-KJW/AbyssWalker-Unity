@@ -10,7 +10,8 @@ public class InputReader : MonoBehaviour
 {
     public Vector2 MoveInput { get; private set; }      // (x: 좌우, y: 앞뒤)
     public Vector2 MousePosition { get; private set; }  // 마우스 화면 좌표
-    public bool IsAttackPressed { get; private set; }
+    public bool IsAttackPressed => _attackPressed && !IsAttackBlocked;
+    public bool IsAttackBlocked { get; set; }           // 마우스가 메뉴 위에 있을 때
     public bool IsSprintPressed { get; private set; }
 
     public event Action OnSwapPressed;
@@ -19,6 +20,7 @@ public class InputReader : MonoBehaviour
     public event Action OnInteractPressed;
 
     private PlayerInputActions _inputActions;
+    private bool _attackPressed;
 
     private void Awake()
     {
@@ -84,7 +86,7 @@ public class InputReader : MonoBehaviour
     }
 
     private void OnMove(InputAction.CallbackContext context) => MoveInput = context.ReadValue<Vector2>().normalized;
-    private void OnAttack(InputAction.CallbackContext context) => IsAttackPressed = context.performed;
+    private void OnAttack(InputAction.CallbackContext context) => _attackPressed = context.performed;
     private void OnSprint(InputAction.CallbackContext context) => IsSprintPressed = context.performed;
     private void OnSwap(InputAction.CallbackContext context) => OnSwapPressed?.Invoke();
     private void OnReload(InputAction.CallbackContext context) => OnReloadPressed?.Invoke();

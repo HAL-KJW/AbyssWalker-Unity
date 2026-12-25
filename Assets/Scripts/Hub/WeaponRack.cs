@@ -18,15 +18,20 @@ public sealed class WeaponRack : Interactable
     private bool IsEquipped =>
         GameCore.Instance != null && GameCore.Instance.Player.Loadout.Current == loadout;
 
-    private void Start() => RefreshDisplay();
+    private void Start()
+    {
+        if (GameCore.Instance != null) GameCore.Instance.Player.Loadout.OnChanged += RefreshDisplay;
+        RefreshDisplay();
+    }
+
+    private void OnDestroy()
+    {
+        if (GameCore.Instance != null) GameCore.Instance.Player.Loadout.OnChanged -= RefreshDisplay;
+    }
 
     protected override bool CanInteract(GameObject player) => GameCore.Instance != null && !IsEquipped;
 
-    protected override void Interact(GameObject player)
-    {
-        GameCore.Instance.GrantLoadout(loadout);
-        RefreshDisplay();
-    }
+    protected override void Interact(GameObject player) => GameCore.Instance.GrantLoadout(loadout);
 
     private void RefreshDisplay() => display.SetActive(!IsEquipped);
 }

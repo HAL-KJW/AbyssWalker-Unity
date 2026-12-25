@@ -19,4 +19,3 @@ MonoBehaviour:
   hubPortal: {fileID: 5015603085804594613, guid: f7d3be2568ced6c4695b3bb121af7971, type: 3}
   firstReward: {fileID: 0}
   rewardPool: []
-  testLoadout: {fileID: 0}

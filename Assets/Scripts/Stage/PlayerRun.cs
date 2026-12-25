@@ -44,7 +44,13 @@ public sealed class PlayerRun : MonoBehaviour
         Loadout.Equip(loadout);
         _upgrades.ResetRun();
         _upgrades.ApplyPermanent(permanentUpgrades);
-        _health.ResetRun(); // 최대치가 정해진 뒤에 채운다
+        ResetVitals(); // 최대치가 정해진 뒤에 채운다
+    }
+
+    /// <summary>체력과 스태미나를 채운다. 사망한 상태도 풀린다.</summary>
+    public void ResetVitals()
+    {
+        _health.ResetRun();
         _stamina.ResetRun();
     }
 

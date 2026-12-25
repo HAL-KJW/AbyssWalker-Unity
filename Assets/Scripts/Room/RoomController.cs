@@ -35,6 +35,8 @@ public class RoomController : MonoBehaviour
     public State CurrentState { get; private set; } = State.Waiting;
     public RoomExit[] Exits => exits;
     public Transform PlayerSpawn => playerSpawn;
+    public bool HasBoss => data != null
+        && Array.Exists(data.waves, w => Array.Exists(w.groups, g => g.prefab.Data.isBoss));
 
     public event Action OnRoomStarted;
     public event Action<int> OnWaveStarted; // 웨이브 번호(0부터)
@@ -116,8 +118,7 @@ public class RoomController : MonoBehaviour
 
     private void HandleEnemyDied(EnemyController enemy)
     {
-        enemy.OnDied -= HandleEnemyDied;
-        enemy.OnDeathFinished -= HandleEnemyDied;
+        Unsubscribe(enemy);
         _alive--;
 
         if (CurrentState != State.Combat) return;
@@ -133,11 +134,41 @@ public class RoomController : MonoBehaviour
         var pool = EnemyPool.Instance;
         foreach (var enemy in pool.GetComponentsInChildren<EnemyController>())
         {
-            enemy.OnDied -= HandleEnemyDied;
-            enemy.OnDeathFinished -= HandleEnemyDied;
+            Unsubscribe(enemy);
             pool.Release(enemy);
         }
         BulletPool.ReturnAll();
+    }
+
+    /// <summary>개발자 메뉴용. 남은 웨이브를 건너뛰고 나와 있는 적을 모두 처치한다.</summary>
+    public void KillAll()
+    {
+        StopAllCoroutines(); // 소환 대기 취소
+        foreach (SpawnMarker marker in GetComponentsInChildren<SpawnMarker>()) _markerPool.Release(marker);
+        _alive = 0;
+        _waveIndex = data != null ? data.waves.Length - 1 : 0;
+        bool wasCleared = CurrentState == State.Cleared; // 이미 깬 방에서는 따로 소환한 적만 남아 있다
+        if (!wasCleared) CurrentState = State.Combat;
+
+        foreach (EnemyController enemy in EnemyPool.Instance.GetComponentsInChildren<EnemyController>())
+        {
+            Unsubscribe(enemy);
+            // 최종 보스는 원래처럼 사망 연출이 끝나야 클리어한다.
+            if (_isFinal && !wasCleared && enemy.Data.isBoss)
+            {
+                _alive++;
+                enemy.OnDeathFinished += HandleEnemyDied;
+            }
+            enemy.Kill();
+        }
+
+        if (!wasCleared) Clear();
+    }
+
+    private void Unsubscribe(EnemyController enemy)
+    {
+        enemy.OnDied -= HandleEnemyDied;
+        enemy.OnDeathFinished -= HandleEnemyDied;
     }
 
     private void Clear()

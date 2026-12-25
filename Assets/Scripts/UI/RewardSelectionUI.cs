@@ -19,6 +19,17 @@ public class RewardSelectionUI : MonoBehaviour
     private void Awake() => panel.SetActive(false);
     private void OnEnable() => UpgradeReward.Requested += Open;
     private void OnDisable() => UpgradeReward.Requested -= Open;
+    private void Start() => GameManager.Instance.OnStateChanged += HandleState; // GameManager Awake 이후
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.OnStateChanged -= HandleState;
+    }
+
+    // 고르지 않고 방이나 씬을 옮겨도 화면이 남지 않게 한다.
+    private void HandleState(GameState state)
+    {
+        if (state != GameState.Reward) panel.SetActive(false);
+    }
 
     private void Open(UpgradePool pool, PlayerUpgrades player)
     {

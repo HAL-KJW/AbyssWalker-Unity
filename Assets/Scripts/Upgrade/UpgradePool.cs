@@ -11,6 +11,8 @@ public class UpgradePool : ScriptableObject
     [Tooltip("희귀도별 가중치 (일반, 희귀, 영웅 순)")]
     [SerializeField] private float[] rarityWeights = { 70f, 25f, 5f };
 
+    public IReadOnlyList<UpgradeData> Upgrades => upgrades;
+
     private readonly List<UpgradeData> _candidates = new List<UpgradeData>();
 
     /// <summary>
