@@ -5613,6 +5613,7 @@ GameObject:
   - component: {fileID: 1855287635}
   - component: {fileID: 1855287639}
   - component: {fileID: 1855287640}
+  - component: {fileID: 1855287641}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -5899,6 +5900,20 @@ MonoBehaviour:
   raiseTime: 0.03
   lowerTime: 0.2
   baseFade: 0.08
+  backpedalAngle: 112.5
+  backpedalMargin: 6
+--- !u!114 &1855287641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855287620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1de01c2afb572243bc0dd099913b49c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLoadout
 --- !u!1 &1867990106
 GameObject:
   m_ObjectHideFlags: 0
@@ -6503,6 +6518,7 @@ MonoBehaviour:
   sampleRoom: {fileID: 7390741552398990922, guid: e068a6a4673c2f24d9f00c24c1743496, type: 3}
   sampleRoomTestKey: 100
   bossTestKey: 101
+  loadoutTestKey: 99
 --- !u!4 &2098887980
 Transform:
   m_ObjectHideFlags: 0

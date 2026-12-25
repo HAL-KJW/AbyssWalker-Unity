@@ -12,7 +12,7 @@
 4. **Q**로 카타나를 뽑으며 순보한다. 납도한 뒤 왼쪽 버튼을 한 번 누르면 3연격을 쓴다. 누르고 있으면 다음 연격이 이어진다. 교체 대기시간이 끝나면 **Q**로 라이플을 다시 들고 탄창을 채운다.
 5. **F8**로 현재 장비를 들고 보스전에 들어갈 수 있다. Play를 다시 시작하면 기본 권총·단검으로 돌아간다.
 
-F6은 에디터와 개발 빌드 전용이다. [튜토리얼 던전](../../../Assets/Data/Dungeons/Dungeon_Tutorial.asset)의 Weapon Trial이 테스트 장비를 가리킨다. 허브의 지급·해금, 다음 런 시작과 계열 강화는 별도 작업이다.
+F6은 에디터와 개발 빌드 전용이다. [튜토리얼 던전](../../../Assets/Data/Dungeons/Dungeon_Tutorial.asset)의 Test Loadout이 [라이플·카타나 묶음](../../../Assets/Data/Loadouts/Loadout_RifleKatana.asset)을 가리킨다. 허브 무기대도 같은 묶음을 지급한다. 해금과 계열 강화는 별도 작업이다.
 
 ## 조절할 곳
 
@@ -25,7 +25,7 @@ F6은 에디터와 개발 빌드 전용이다. [튜토리얼 던전](../../../As
 | [KatanaTrial](../../../Assets/Data/Weapons/KatanaTrial.asset) | 1타 기준 피해 13, 범위 1.85m, 120도, 3타 한 묶음에 스태미나 20, 정지 기준 1.4초 |
 | [KatanaDraw](../../../Assets/Data/SwapSkills/KatanaDraw.asset) | 순보 거리 6m, 순보 시간 0.32초, 경로 좌우 판정 폭 각 0.65m. 거리와 시간은 별개다. |
 | [KatanaSwapMotion](../../../Assets/Data/SwapSkills/KatanaSwapMotion.asset) | 마무리 유지 시간(현재 0.2초)과 납도 재생 속도(현재 2배)를 따로 조절한다. 교체 후 칼을 넣는 데 1배는 약 0.83초, 2배는 약 0.42초가 걸린다. 일반 3연격은 그대로다. 미리보기의 발도 구간은 원본 0.45초이며 F6에서는 순보 시간에 맞춰 재생한다. |
-| [WeaponTrial 프리팹](../../../Assets/Preferbs/WeaponTrial.prefab) | Weapon Trial의 Test Key, 조준 유지, 소품과 이동 기준 속도. Katana Combo의 Cuts와 Draw에서 궤적 시작·접촉·끝 프레임, 색·너비·잔상 시간, 피해 배율과 불꽃 크기를 조절한다. |
+| [WeaponTrial 프리팹](../../../Assets/Preferbs/WeaponTrial.prefab) | Weapon Trial의 조준 유지, 소품과 이동 기준 속도. Katana Combo의 Cuts와 Draw에서 궤적 시작·접촉·끝 프레임, 색·너비·잔상 시간, 피해 배율과 불꽃 크기를 조절한다. |
 | WeaponTrial → Blade Trail → 순보 몸 잔상 | 잔상 수 4개, 잔상 유지 시간 0.14초, 잔상 농도 0.74. 농도 0은 몸 잔상만 끈다. 소멸 간격 0.07초와 각 잔상이 흐려지는 시간 0.14초도 조절할 수 있다. |
 | [잔상 재질](../../../Assets/Art/Models/Player/Trial/M_BladeTrail.mat) | 빛 세기와 밝은 날의 두께, 안쪽 농도. 프리팹의 Blade Trail에서 검 안쪽·바깥쪽 길이와 불꽃 수, 총구 섬광을 바꾼다. |
 

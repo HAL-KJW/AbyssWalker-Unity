@@ -194,9 +194,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a2b9d380125c9a418ddf438cc72c899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponTrial
-  testKey: 99
-  rifleData: {fileID: 11400000, guid: a55d0f1c9f4b52849a9ec8017bfc99c4, type: 2}
-  katanaData: {fileID: 11400000, guid: a41f3844555077d41953b0f2ddf8c39c, type: 2}
   controller: {fileID: 9100000, guid: a805ee07646015d4d8b75802d3736076, type: 2}
   motions: {fileID: 11400000, guid: cc82b0407fd03ec47b1466487fc69cfe, type: 2}
   rifle: {fileID: 3621744560862331389}

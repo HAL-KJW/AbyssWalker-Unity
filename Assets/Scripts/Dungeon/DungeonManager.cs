@@ -22,7 +22,10 @@ public class DungeonManager : MonoBehaviour
     [SerializeField] private RoomController sampleRoom;
     [SerializeField] private Key sampleRoomTestKey = Key.F7;
     [SerializeField] private Key bossTestKey = Key.F8;
-    private WeaponTrial _trial;
+    [Tooltip("테스트 장비를 들고 샘플 방으로 이동한다.")]
+    [SerializeField] private Key loadoutTestKey = Key.F6;
+
+    private PlayerLoadout _loadout;
 
     private RoomController _room;
     private RoomController _lastPrefab;
@@ -35,6 +38,7 @@ public class DungeonManager : MonoBehaviour
     public event Action<int> OnRoomEntered; // 방 번호(0부터)
     public event Action OnDungeonCleared;
 
+    private void Awake() => _loadout = player.GetComponent<PlayerLoadout>();
     private void Start() => EnterRoom(0, data.firstReward);
 
     private void Update()
@@ -45,19 +49,15 @@ public class DungeonManager : MonoBehaviour
         if (keyboard == null || _transitioning || _room == null || RoomIndex >= TotalRooms - 1) return;
         bool testRoom = sampleRoomTestKey != Key.None && keyboard[sampleRoomTestKey].wasPressedThisFrame;
         bool testBoss = bossTestKey != Key.None && keyboard[bossTestKey].wasPressedThisFrame;
-        var weaponTrial = data.weaponTrial;
-        bool testWeapons = weaponTrial && !_trial && weaponTrial.TestKey != Key.None
-            && keyboard[weaponTrial.TestKey].wasPressedThisFrame;
+        bool testWeapons = data.testLoadout && _loadout.Current != data.testLoadout
+            && loadoutTestKey != Key.None && keyboard[loadoutTestKey].wasPressedThisFrame;
         if (!testRoom && !testBoss && !testWeapons) return;
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
 
         bool canSample = RoomIndex == 0 && sampleRoom && _room.CurrentState != RoomController.State.Cleared;
         if (testWeapons && canSample)
         {
-            var weapons = player.GetComponent<WeaponSystem>();
-            if (weapons.IsSwapLocked) return;
-            _trial = Instantiate(weaponTrial, player.transform, false);
-            _trial.Equip(weapons);
+            if (!_loadout.TryEquip(data.testLoadout)) return;
             testRoom = true;
         }
         if (testRoom && canSample && _lastPrefab != sampleRoom)
@@ -191,7 +191,7 @@ public class DungeonManager : MonoBehaviour
 
     private void MovePlayer(Transform spawn)
     {
-        if (_trial) _trial.CancelAction();
+        _loadout.CancelAction();
         player.linearVelocity = Vector3.zero;
         player.position = spawn.position;
         player.rotation = spawn.rotation;

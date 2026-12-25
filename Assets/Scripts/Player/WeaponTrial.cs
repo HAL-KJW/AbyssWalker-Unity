@@ -1,13 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// 개발용 장비 묶음. 기존 플레이어와 무기 슬롯을 그대로 쓴다.
+// 라이플·카타나 소품과 전용 모션. 기존 플레이어와 무기 슬롯을 그대로 쓴다.
 public sealed class WeaponTrial : MonoBehaviour
 {
-    [SerializeField] private Key testKey = Key.F6;
-    [SerializeField] private RangedWeaponData rifleData;
-    [SerializeField] private MeleeWeaponData katanaData;
     [SerializeField] private RuntimeAnimatorController controller;
     [SerializeField, Tooltip("라이플·카타나의 Codex/Claude 모션 선택")] private WeaponMotionSet motions;
     [SerializeField] private Transform rifle, muzzle, katana, tip, sheath;
@@ -34,7 +30,6 @@ public sealed class WeaponTrial : MonoBehaviour
     private AnimatorOverrideController _clips;
     private WeaponMotionSet.Version _rifleMotion, _katanaMotion;
 
-    public Key TestKey => testKey;
     // Claude 재장전은 옆으로 달려도 상체를 정면에 둔다.
     public float TorsoWeight => _ranged && _rifleMotion == WeaponMotionSet.Version.Claude ? _animator.GetLayerWeight(_upper) : 0f;
 
@@ -42,7 +37,7 @@ public sealed class WeaponTrial : MonoBehaviour
     // 온몸을 쓰는 베기 중에는 하체 방향을 따로 돌리지 않는다.
     public float LegWeight => _ranged ? 1f : 1f - _animator.GetLayerWeight(_slash);
 
-    public void Equip(WeaponSystem weapons)
+    public void Equip(WeaponSystem weapons, WeaponLoadout loadout)
     {
         _weapons = weapons;
         _clips = new AnimatorOverrideController(controller);
@@ -51,7 +46,23 @@ public sealed class WeaponTrial : MonoBehaviour
         weapons.Ranged.AnimatedMuzzle = muzzle;
         weapons.Ranged.OnLaunched += Flash;
         weapons.Melee.Sequence = combo;
-        weapons.EquipPair(rifleData, katanaData);
+        weapons.EquipPair(loadout.ranged, loadout.melee);
+    }
+
+    // 손에 붙인 소품까지 치우고 기본 모션으로 되돌린다.
+    public void Unequip()
+    {
+        gameObject.SetActive(false); // 진행 중인 베기를 먼저 멈춘다
+        _weapons.Ranged.OnLaunched -= Flash;
+        _weapons.Ranged.AnimatedMuzzle = null;
+        _weapons.Melee.Sequence = null;
+        foreach (Transform prop in new[] { rifle, katana, sheath })
+        {
+            prop.gameObject.SetActive(false);
+            Destroy(prop.gameObject);
+        }
+        _weapons.GetComponent<PlayerCombatAnimator>().Unbind();
+        Destroy(gameObject);
     }
 
     private void OnDestroy()

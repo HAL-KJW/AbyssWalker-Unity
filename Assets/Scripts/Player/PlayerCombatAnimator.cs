@@ -55,6 +55,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
     private Rigidbody _body;
     private int _upperLayer, _hitLayer, _dodgeLayer;
     private WeaponTrial _trial;
+    private RuntimeAnimatorController _defaultController;
     private TorsoStabilizer _torso;
     private bool _claude, _moving, _slashing;
     private float _upperUntil, _legYaw;
@@ -72,6 +73,7 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _health = GetComponent<PlayerHealth>();
         _mover = GetComponent<PlayerMover>();
         _body = GetComponent<Rigidbody>();
+        _defaultController = animator.runtimeAnimatorController;
         CacheLayers();
         _torso = new TorsoStabilizer(animator);
     }
@@ -85,6 +87,16 @@ public sealed class PlayerCombatAnimator : MonoBehaviour
         _claude = false;
         CacheLayers();
         _trial.Bind(animator, rangedVisual.transform.parent);
+    }
+
+    // 기본 권총·단검 모션으로 되돌린다. 소품 표시는 다음 무기 장착 때 맞춘다.
+    public void Unbind()
+    {
+        _trial = null;
+        animator.runtimeAnimatorController = _defaultController;
+        _claude = _slashing = false;
+        _upperUntil = 0f;
+        CacheLayers();
     }
 
     private void CacheLayers()

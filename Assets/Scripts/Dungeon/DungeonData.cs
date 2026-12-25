@@ -25,7 +25,7 @@ public class DungeonData : ScriptableObject
     public RewardData[] rewardPool;
 
     [Header("샘플 방 테스트 장비")]
-    public WeaponTrial weaponTrial;
+    public WeaponLoadout testLoadout;
 
     public int TotalRooms => combatRoomCount + 1;
 }

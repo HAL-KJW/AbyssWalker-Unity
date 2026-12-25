@@ -12,13 +12,14 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 ## 폴더 구조
 - `Docs/Models/Enemies/캐릭터명/` 적 모델 원본 보관. 컨셉아트는 `Docs/ConceptArt/캐릭터명/`, Unity 적용본은 `Assets/Art/Models/Enemies/캐릭터명/`(FBX·텍스처·재질·Animator)에 둔다.
 - `Assets/Scripts/` 기능별 폴더
-  - `Player/` 이동·회전·체력·스태미나·달리기, `Dodge/` 대시/구르기(DodgeData SO)
+  - `Player/` 이동·회전·체력·스태미나·달리기, PlayerLoadout(장비 묶음 장착·해제), `Dodge/` 대시/구르기(DodgeData SO)
   - `Input/` InputReader + `PlayerInputActions.cs`(자동생성. 액션 추가 시 이 파일도 같이 갱신)
-  - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), BulletPool, `SwapSkills/`(SwapSkill SO: QuickDraw, ShadowStab)
+  - `Weapon/` Weapon → RangedWeapon / MeleeWeapon, `*Data`(SO) + `*RuntimeData`(런타임 스탯), WeaponSystem(2슬롯·교체 쿨타임), WeaponLoadout SO(지급 장비 묶음), BulletPool, `SwapSkills/`(SwapSkill SO: QuickDraw, ShadowStab)
   - `Enemy/` EnemyController(NavMesh+상태머신, 사망 시 판정 즉시 해제, 모션 뒤 풀 반환, 최종 보스만 반환 후 방 완료), EnemyAnimator(AI 상태→Animator, 공격 속도를 예고·회복 시간에 맞춤), EnemyData SO, EnemyPool, EnemyTelegraph(바닥 예고), `Attacks/`(근접·사수·돌격, EnemyAttackBase 상속)
   - `Room/` RoomController(입장→문 잠금→웨이브→클리어→보상→출구), RoomData SO(웨이브·소환예고), RoomExit/RoomDoor, SpawnMarker, DestructibleObstacle
   - `Dungeon/` DungeonManager(방 생성·출구 선택·NavMesh 재굽기·페이드), HubPortal(클리어 후 E 입장), HubHall(허브 시작 위치), DungeonData SO
   - `Reward/` RewardData SO(UpgradeReward·HealReward), RewardPickup(E키)
+  - `Interaction/` Interactable(E 상호작용 공통), `Hub/` WeaponRack(무기대 지급)
   - `Upgrade/` UpgradeData SO(슬롯·희귀도), StatUpgrade/PiercingUpgrade, UpgradePool, PlayerUpgrades
   - `UI/` HUD, 무기 HUD, 교체 쿨타임, 데미지 숫자, 보상 3택(RewardSelectionUI), 결과 화면
   - `GameManager/` 게임 상태·일시정지, `Camera/`, `Effects/`(피격 플래시·근접 스윙)
@@ -135,6 +136,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 F7 샘플, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
+- 허브 무기대에서 E로 [라이플·카타나](Assets/Data/Loadouts/Loadout_RifleKatana.asset)를 받아 장착한다. 튜토리얼은 권총·단검이고 F6도 같은 묶음을 쓴다. F6 키는 DungeonManager의 Loadout Test Key에서 바꾼다. [검증 기록](Docs/WORK_HISTORY.md#허브-무기대와-장비-지급) 참고.
 - 무기 4종에 Claude 모션을 적용했다. 라이플 v3·카타나 v6는 v2·v5의 상체를 유지하고 다리를 다시 만들었고, 권총·단검은 v1을 새로 제작했다([하체 규칙과 연결](Docs/Models/Player/Player_LegMotion_Claude.md)). [WeaponMotions](Assets/Data/Weapons/WeaponMotions.asset)에서 무기별로 Codex·Claude를 고르며 플레이 중에도 바뀐다. 기본은 모두 Claude다. 권총·단검은 Player.controller의 `Claude_` 상태를 쓰고, 세부 시간과 걸음 전환 각도는 SampleScene 플레이어의 PlayerCombatAnimator에서 조절한다. 두 버전 모두 가상 입력으로 확인했고 피해와 이동 거리는 같다. 라이플 제자리 회전 4개와 꺼내기 1개는 연결 전이다. [검증 기록](Docs/WORK_HISTORY.md#하체-모션과-권총단검-claude-버전) 참고.
 - F6 카타나 Q [순보 영상](Docs/Models/Player/Player_KatanaStep.mp4). [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab) → Blade Trail → 순보 몸 잔상에서 유지 시간 0.14초·농도 0.74·소멸 간격 0.07초를 조절한다. 6m와 3m에서 4개 유지 후 [순차 소멸](Docs/WORK_HISTORY.md#순보-몸-잔상)을 확인했다. [KatanaDraw](Assets/Data/SwapSkills/KatanaDraw.asset)에 저장된 값은 6m·0.32초·판정 반폭 0.65m다. 적·파괴물 통과와 개별 1회 타격, 벽·기둥·바닥 틈 차단, 피격 유지, 회피·사망·방 이동 시 복구는 [검증 기록](Docs/WORK_HISTORY.md#카타나-교체-순보) 참고.
 - [라이플 v1·카타나 v4](Docs/Models/Player/Player_WeaponTrial.md)를 SampleScene 플레이어에 F6으로 연결했다. [WeaponTrial](Assets/Preferbs/WeaponTrial.prefab)에서 소품·잔상·타격 시각, [KatanaSwapMotion](Assets/Data/SwapSkills/KatanaSwapMotion.asset)에서 마무리 유지 시간(현재 0.2초)과 납도 재생 속도(현재 2배)를 조절한다. [교체 납도 0.5·1·2배](Docs/WORK_HISTORY.md#카타나-교체-납도-속도)와 [총구·사격·장전·피격·3연격·대시](Docs/WORK_HISTORY.md#라이플과-카타나-unity-플레이-테스트)를 확인했다.
