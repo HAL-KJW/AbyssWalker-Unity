@@ -8,6 +8,8 @@ using UnityEngine.Rendering.Universal;
 public sealed class DevRoomPreview : MonoBehaviour
 {
     private readonly Dictionary<Material, Material> _copies = new();
+    private readonly Dictionary<Material, Material> _effects = new();
+    private readonly List<BulletPool> _bulletPools = new();
     private readonly Dictionary<Renderer, Material[]> _originals = new();
     private readonly List<Renderer> _renderers = new();
     private readonly List<Material> _materials = new();
@@ -23,6 +25,7 @@ public sealed class DevRoomPreview : MonoBehaviour
     private Camera _camera;
     private UniversalAdditionalCameraData _cameraData;
     private RenderObjectsPass _contour;
+    private DevArtPass _lines;
 
     public DevRoomLooks.Preset Current { get; private set; }
 
@@ -33,14 +36,24 @@ public sealed class DevRoomPreview : MonoBehaviour
         if (!preset.keepLighting && RenderSettings.sun == null) return;
 
         Current = preset;
-        if (!preset.keepLighting) ApplyLighting(set, preset);
-        if (preset.character.IsKeywordEnabled("_COLOR_COMIC") && preset.character.GetFloat("_Width") > 0 &&
-            camera != null && camera.TryGetComponent(out _cameraData))
+        if (!preset.keepLighting) ApplyLighting(preset);
+        if (!preset.keepLighting || preset.tintBackground) ApplyBackground(set, preset);
+        bool lines = preset.linework != null && preset.linework.shader.isSupported;
+        bool contour = preset.character.IsKeywordEnabled("_COLOR_COMIC") && preset.character.GetFloat("_Width") > 0;
+        if ((lines || contour) && camera != null && camera.TryGetComponent(out _cameraData))
         {
             _camera = camera;
-            _contour ??= new RenderObjectsPass("다크 코믹스 외곽선", RenderPassEvent.AfterRenderingOpaques,
-                new[] { "AWComicContour" }, RenderQueueType.Opaque, camera.cullingMask,
-                new RenderObjects.CustomCameraSettings());
+            if (lines)
+            {
+                _lines ??= new DevArtPass();
+                _lines.Material = preset.linework;
+            }
+            else
+            {
+                _contour ??= new RenderObjectsPass("다크 코믹스 외곽선", RenderPassEvent.AfterRenderingOpaques,
+                    new[] { "AWComicContour" }, RenderQueueType.Opaque, camera.cullingMask,
+                    new RenderObjects.CustomCameraSettings());
+            }
             RenderPipelineManager.beginCameraRendering += DrawContours;
         }
 
@@ -48,6 +61,9 @@ public sealed class DevRoomPreview : MonoBehaviour
         foreach (var source in set.masonry) Stone(source, false);
         // 캐릭터와 장비는 실제로 등장한 재질만 만든다.
         _characters.UnionWith(set.characters);
+        foreach (var pair in preset.effects)
+            if (pair.original != null && pair.replacement != null)
+                _effects[pair.original] = pair.replacement;
 
         ApplyTo(transform);
         _loadout = loadout;
@@ -60,15 +76,24 @@ public sealed class DevRoomPreview : MonoBehaviour
             ApplyTo(_pool.transform);
             _pool.Created += ApplyEnemy;
         }
+        if (_effects.Count > 0 && GameCore.Instance != null)
+        {
+            GameCore.Instance.GetComponentsInChildren(true, _bulletPools);
+            foreach (var pool in _bulletPools)
+            {
+                ApplyTo(pool.transform);
+                pool.Created += ApplyBullet;
+            }
+        }
     }
 
     private void DrawContours(ScriptableRenderContext context, Camera camera)
     {
         if (camera == _camera && _cameraData != null)
-            _cameraData.scriptableRenderer.EnqueuePass(_contour);
+            _cameraData.scriptableRenderer.EnqueuePass(_lines?.Material != null ? _lines : _contour);
     }
 
-    private void ApplyLighting(DevRoomLooks set, DevRoomLooks.Preset preset)
+    private void ApplyLighting(DevRoomLooks.Preset preset)
     {
         _sun = RenderSettings.sun;
         _rotation = _sun.transform.localRotation;
@@ -82,7 +107,10 @@ public sealed class DevRoomPreview : MonoBehaviour
         _sun.intensity = preset.intensity;
         _sun.shadows = preset.shadows;
         _sun.shadowStrength = preset.shadowStrength;
+    }
 
+    private void ApplyBackground(DevRoomLooks set, DevRoomLooks.Preset preset)
+    {
         foreach (var source in set.ornaments)
             Copy(source, source).SetColor("_BaseColor", preset.inlay);
         foreach (var source in set.abyss)
@@ -135,9 +163,10 @@ public sealed class DevRoomPreview : MonoBehaviour
         }
     }
 
-    private Material Character(Material source)
+    private Material Character(Material source, bool player)
     {
-        var mat = Surface(source, Current.character);
+        var template = player && Current.player != null ? Current.player : Current.character;
+        var mat = Surface(source, template);
         Texture mask = source.GetTexture("_MetallicGlossMap");
         mat.SetTexture("_MetallicGlossMap", mask);
         mat.SetTexture("_BumpMap", source.GetTexture("_BumpMap"));
@@ -148,10 +177,11 @@ public sealed class DevRoomPreview : MonoBehaviour
         return mat;
     }
 
-    private void ApplyPlayer() => ApplyTo(_loadout.transform);
+    private void ApplyPlayer() => ApplyTo(_loadout.transform, true);
     private void ApplyEnemy(EnemyController enemy) => ApplyTo(enemy.transform);
+    private void ApplyBullet(Bullet bullet) => ApplyTo(bullet.transform);
 
-    private void ApplyTo(Transform root)
+    private void ApplyTo(Transform root, bool player = false)
     {
         root.GetComponentsInChildren(true, _renderers);
         foreach (Renderer renderer in _renderers)
@@ -163,10 +193,10 @@ public sealed class DevRoomPreview : MonoBehaviour
             {
                 Material source = _materials[i];
                 if (source == null) continue;
-                if (!_copies.TryGetValue(source, out var copy))
+                if (!_effects.TryGetValue(source, out var copy) && !_copies.TryGetValue(source, out copy))
                 {
                     if (!_characters.Contains(source)) continue;
-                    copy = Character(source);
+                    copy = Character(source, player && renderer is SkinnedMeshRenderer);
                 }
                 original ??= _materials.ToArray();
                 _materials[i] = copy;
@@ -184,9 +214,14 @@ public sealed class DevRoomPreview : MonoBehaviour
         if (Current == null) return;
         Current = null;
         RenderPipelineManager.beginCameraRendering -= DrawContours;
+        if (_lines != null) _lines.Material = null;
         _camera = null;
         _cameraData = null;
         if (_pool != null) _pool.Created -= ApplyEnemy;
+        foreach (var pool in _bulletPools)
+            if (pool != null) pool.Created -= ApplyBullet;
+        _bulletPools.Clear();
+        _effects.Clear();
         if (_loadout != null) _loadout.OnChanged -= ApplyPlayer;
         if (_sun != null)
         {

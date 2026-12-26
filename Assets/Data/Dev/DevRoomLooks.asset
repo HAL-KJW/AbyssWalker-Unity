@@ -57,7 +57,54 @@ MonoBehaviour:
   - {fileID: 6322811185595444634, guid: 03ca3d66ae0a1ba4fa1d2cd1a63aa648, type: 3}
   - {fileID: -3548686568557900334, guid: 03ca3d66ae0a1ba4fa1d2cd1a63aa648, type: 3}
   presets:
-  - label: "\uB2E4\uD06C \uCF54\uBBF9\uC2A4 (\uC870\uBA85 \uC720\uC9C0)"
+  - label: "\uC21C\uC218 \u2462 \uB2E4\uD06C \uCF54\uBBF9\uC2A4"
+    stone: {fileID: 2100000, guid: 24910ac8a22f44b2b9559996d1e3b04e, type: 2}
+    character: {fileID: 2100000, guid: a3436388489444dbb3bce8b8160dea13, type: 2}
+    player: {fileID: 2100000, guid: 932d56f0592642dda30d0718c4587dc7, type: 2}
+    linework: {fileID: 2100000, guid: 0db444993f8e434ea5281d9ed3a64a8b, type: 2}
+    keepLighting: 1
+    tintBackground: 1
+    surfaces:
+    - original: {fileID: 2800000, guid: ade930062cee69448962fc79b73cf66b, type: 3}
+      replacement: {fileID: 2800000, guid: 86486d6beb9a485483cc8c5b744a71db, type: 3}
+    - original: {fileID: 2800000, guid: 820957817d63fff41be5a23c030830b4, type: 3}
+      replacement: {fileID: 2800000, guid: ff85023acc0240549d16148427f14dd4, type: 3}
+    - original: {fileID: 2800000, guid: 549e848cb6cf67b45afab009da5aeea9, type: 3}
+      replacement: {fileID: 2800000, guid: 12cf4509be6f438e99527d55e28f2acc, type: 3}
+    - original: {fileID: 2800000, guid: 24454892e37f3124e9a94bff83140482, type: 3}
+      replacement: {fileID: 2800000, guid: 190dd3f5abab44a3baa7f2626c3195f5, type: 3}
+    - original: {fileID: 2800000, guid: 7c9c16d3b29b2914ea5cf9f43fdd7c56, type: 3}
+      replacement: {fileID: 2800000, guid: 5b3225fc90f8482eb7b6bb95edae320c, type: 3}
+    - original: {fileID: 2800000, guid: 8d856fef8fe60c848a8a03f1391b1769, type: 3}
+      replacement: {fileID: 2800000, guid: 8f852b3990e0470fba61572d379809b5, type: 3}
+    - original: {fileID: 2800000, guid: daf233fd0be89694589985cdc1441cd4, type: 3}
+      replacement: {fileID: 2800000, guid: 58410df651e84745b7928157b0782866, type: 3}
+    - original: {fileID: 2800000, guid: 8485eb47afbbf434282f6c0709b95b8d, type: 3}
+      replacement: {fileID: 2800000, guid: 71a4bdd0473c4b3f9f6c19e630cc2fa1, type: 3}
+    - original: {fileID: 2800000, guid: f9e5bd50a8248d0449b82a39f5e3ab65, type: 3}
+      replacement: {fileID: 2800000, guid: 6998900de14f487097754fb2f30a7715, type: 3}
+    - original: {fileID: 2800000, guid: fbc374468fddd524d8ef23b90c48db89, type: 3}
+      replacement: {fileID: 2800000, guid: 5d84c654949743e29d669c78bde3be5e, type: 3}
+    - original: {fileID: 2800000, guid: 575d2263ae47986429bc360471cc01f0, type: 3}
+      replacement: {fileID: 2800000, guid: 5e38b716de314ab98fcbf5b781f80878, type: 3}
+    effects:
+    - original: {fileID: 2100000, guid: 973f6b69b6d2975448f0c0bb7b22852e, type: 2}
+      replacement: {fileID: 2100000, guid: 1b137a2404014b92bc94ea84a58b1380, type: 2}
+    - original: {fileID: 2100000, guid: f2bb25036b4b7c94880c49aa367ab0bf, type: 2}
+      replacement: {fileID: 2100000, guid: 1a9272314d6748f888d1e9a3bdef41f0, type: 2}
+    - original: {fileID: 2100000, guid: a8c520924f586a34f9663b95e5e4b7ac, type: 2}
+      replacement: {fileID: 2100000, guid: b017a673beb44d44b12824b792b11f1e, type: 2}
+    - original: {fileID: 2100000, guid: da7faafdcaec07645aa9809c681da2ab, type: 2}
+      replacement: {fileID: 2100000, guid: 4cb099a6e3404459ba870eec4224536b, type: 2}
+    - original: {fileID: 2100000, guid: 7db10bb158865a54589a8e5bed7d7587, type: 2}
+      replacement: {fileID: 2100000, guid: 29878899f9d7494bb5d059eb78e7a6dc, type: 2}
+    - original: {fileID: 2100000, guid: 192017f653537304d8b16271e9cce1a5, type: 2}
+      replacement: {fileID: 2100000, guid: 4efd8de202424f71a7ca4cb6cddf9443, type: 2}
+    mist: {r: 0.67, g: 0.44, b: 0.55, a: 1}
+    darkMist: {r: 0.28, g: 0.14, b: 0.22, a: 1}
+    cliff: {r: 1.05, g: 0.53, b: 0.55, a: 1}
+    inlay: {r: 0.44, g: 0.65, b: 0.8, a: 1}
+  - label: "\u2462+\u2466 \uB2E4\uD06C \uCF54\uBBF9\uC2A4"
     stone: {fileID: 2100000, guid: b22bf3a957cb434988fe16bcca984f5e, type: 2}
     character: {fileID: 2100000, guid: 9e10f422fc5f4f5bb4f299b8d9373282, type: 2}
     keepLighting: 1

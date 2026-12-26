@@ -14,15 +14,30 @@ public sealed class DevRoomLooks : ScriptableObject
     }
 
     [Serializable]
+    public struct EffectPair
+    {
+        public Material original;
+        public Material replacement;
+    }
+
+    [Serializable]
     public sealed class Preset
     {
         public string label;
         public Material stone;
         public Material character;
-        [Tooltip("주광, 그림자 설정, 심연의 안개와 문양을 원래대로 둔다.")]
+        [Tooltip("주인공이 적과 겹칠 때 구분할 전용 재질. 비워 두면 공용 캐릭터 재질을 쓴다.")]
+        public Material player;
+        [Tooltip("카메라 깊이로 그리는 먹선. 지정하면 모델 외곽선을 대신한다.")]
+        public Material linework;
+        [Tooltip("주광과 그림자 설정을 원래대로 둔다.")]
         public bool keepLighting;
+        [Tooltip("원래 조명을 쓸 때도 절벽·심연·문양 재질만 따로 색칠한다.")]
+        public bool tintBackground;
         [Tooltip("원본 UV를 공유하는 재질은 한 번만 등록한다.")]
         public SurfaceMap[] surfaces = Array.Empty<SurfaceMap>();
+        [Tooltip("공격 예고·탄환·궤적의 표시 재질만 교체한다.")]
+        public EffectPair[] effects = Array.Empty<EffectPair>();
 
         public Texture Resolve(Texture source)
         {

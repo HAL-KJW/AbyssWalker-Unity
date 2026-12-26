@@ -2,7 +2,8 @@ Shader "AbyssWalker/Dev/Room Character"
 {
     Properties
     {
-        [Toggle(_COLOR_COMIC)] _ColorComic ("다크 코믹스 전용 텍스처 사용", Float) = 0
+        [Toggle(_DARK_COMIC)] _DarkComic ("순수 ③ 먹선", Float) = 0
+        [Toggle(_COLOR_COMIC)] _ColorComic ("③+⑦ 채색", Float) = 0
         [Enum(Real,0,Paint,1,Ink,2)] _Style ("표현 방식", Float) = 0
         _Fill ("그늘의 반사광", Color) = (0.55,0.59,0.73,1)
         _Shadow ("어두운 면", Color) = (0.055,0.045,0.11,1)
@@ -43,7 +44,7 @@ Shader "AbyssWalker/Dev/Room Character"
             float4 _BaseMap_ST, _BaseColor, _EmissionColor;
             float4 _Fill, _Shadow, _Edge, _Ink;
             float4 _BandAxis, _Bands;
-            float _GroundY, _BumpScale, _Metallic, _Smoothness, _ColorComic;
+            float _GroundY, _BumpScale, _Metallic, _Smoothness, _DarkComic, _ColorComic;
             float _Style, _Diffuse, _Normal, _Specular, _Rim, _Width, _Hatch;
         CBUFFER_END
 
@@ -89,7 +90,7 @@ Shader "AbyssWalker/Dev/Room Character"
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
-            // 코믹스만 사용자 스텐실 첫 비트에 보이는 표면을 표시한다.
+            // ③+⑦의 모델 외곽선만 사용자 스텐실 첫 비트에 표면을 표시한다.
             Stencil
             {
                 Ref [_ColorComic]
@@ -101,13 +102,15 @@ Shader "AbyssWalker/Dev/Room Character"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
-            #pragma shader_feature_local_fragment _COLOR_COMIC
+            #pragma shader_feature_local_fragment _ _COLOR_COMIC _DARK_COMIC
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #include "RoomLighting.hlsl"
             #if defined(_COLOR_COMIC)
                 #include "Comic/PrintCharacter.hlsl"
+            #elif defined(_DARK_COMIC)
+                #include "DarkComic/DarkCharacter.hlsl"
             #endif
 
             half4 Frag(Varyings i) : SV_Target
@@ -123,6 +126,8 @@ Shader "AbyssWalker/Dev/Room Character"
                 float ao = GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(i.positionCS)).indirectAmbientOcclusion;
                 #if defined(_COLOR_COMIC)
                 float3 color = PrintCharacter(i.uv, diffuse, n, v, key, shadow, metallic, gloss);
+                #elif defined(_DARK_COMIC)
+                float3 color = DarkCharacter(i.uv, diffuse, n, v, key, shadow, metallic, gloss);
                 #else
                 float3 l = key.direction;
                 float3 h = SafeNormalize(l + v);

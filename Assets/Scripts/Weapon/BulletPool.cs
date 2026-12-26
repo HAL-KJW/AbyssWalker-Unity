@@ -14,6 +14,11 @@ public class BulletPool : MonoBehaviour
     private static readonly BulletPool[] Pools = new BulletPool[2];
     public static BulletPool For(BulletOwner owner) => Pools[(int)owner];
 
+#if UNITY_EDITOR || DEBUG
+    // 비교 중에 새로 만들어진 탄에도 선택한 재질을 적용한다.
+    public event System.Action<Bullet> Created;
+#endif
+
     private ObjectPool<Bullet> _pool;
 
     [Header("풀 설정")]
@@ -71,6 +76,9 @@ public class BulletPool : MonoBehaviour
     {
         Bullet bullet = Instantiate(_bulletPrefab, transform); // 씬을 옮겨도 풀과 함께 남는다
         bullet.SetPool(this);
+#if UNITY_EDITOR || DEBUG
+        Created?.Invoke(bullet);
+#endif
         return bullet;
     }
 

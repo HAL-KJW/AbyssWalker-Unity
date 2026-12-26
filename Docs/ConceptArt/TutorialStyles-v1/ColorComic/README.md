@@ -4,7 +4,7 @@
 
 ## Unity 적용
 
-- [A방 전용 텍스처와 재질](../../../../Assets/Art/Materials/RoomLooks/Comic)에서 바닥, 석조물 6종, 주인공과 일반 적 3종의 색을 관리한다. [DevRoomLooks](../../../../Assets/Data/Dev/DevRoomLooks.asset)의 첫 시안에서 원래 UV에 맞는 텍스처를 연결한다.
+- [A방 전용 텍스처와 재질](../../../../Assets/Art/Materials/RoomLooks/Comic)에서 바닥, 석조물 6종, 주인공과 일반 적 3종의 색을 관리한다. [DevRoomLooks](../../../../Assets/Data/Dev/DevRoomLooks.asset)의 **③+⑦ 다크 코믹스**에서 원래 UV에 맞는 텍스처를 연결한다.
 - 원본 바닥의 판석과 기둥 밑 그늘을 유지한다. 밝은 면은 황금색, 어두운 면은 남색·보라색으로 칠했다. 돌 틈과 그늘에 빗금을 더하고, 캐릭터는 가면·코트 안감·균열의 색을 남긴다.
 - Unity의 표면 굽기 자료와 적용 결과는 `D:\AW_Temp\ComicRoom_20261226\Bake`에 있다. `ColorComic.shader`와 `ColorComic.cs.txt`를 사용했다. 새 표면을 구울 때는 먼저 이 폴더에 출력하고 게임에서 비교한다.
 

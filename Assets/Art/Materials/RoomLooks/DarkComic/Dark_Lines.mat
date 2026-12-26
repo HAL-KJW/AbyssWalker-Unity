@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Dark_Lines
+  m_Shader: {fileID: 4800000, guid: d6a4cfb7cd1b3db4a9de0a28166ad9c7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Accent: 1
+    - _Cel: 0
+    - _Chroma: 1
+    - _Contrast: 1
+    - _Grain: 0.31
+    - _Hatch: 0
+    - _Interior: 0.43
+    - _Lift: 0
+    - _Outline: 1
+    - _Palette: 0
+    - _Relief: 0
+    - _Rim: 0.69
+    - _Scale: 0.95
+    - _Smooth: 0
+    - _Steps: 6
+    - _Strength: 1
+    - _Stroke: 0
+    - _Wash: 0
+    - _Width: 2.08
+    m_Colors:
+    - _Dark: {r: 0.03137255, g: 0.023529412, b: 0.06666667, a: 1}
+    - _Ink: {r: 0.023529412, g: 0.015686275, b: 0.050980393, a: 1}
+    - _Light: {r: 1, g: 0.88235295, b: 0.6784314, a: 1}
+    - _Mid: {r: 0.5019608, g: 0.38039216, b: 0.5176471, a: 1}
+    - _Tint: {r: 0.27450982, g: 0.22352941, b: 0.34901962, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
