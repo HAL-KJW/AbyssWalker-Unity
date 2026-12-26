@@ -16,6 +16,7 @@ strong,b{font-family:Arial,sans-serif;color:var(--gold)}
 strong{letter-spacing:.19em;font-size:clamp(12px,1.1vw,22px)}
 #grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2vw;margin-top:1.7vw}
 figure{position:relative;margin:0}
+.mix{grid-column:1/-1;width:min(100%,1000px);justify-self:center}
 img{display:block;width:100%;height:auto}
 figcaption{padding:.65em 0;font-weight:bold;font-size:clamp(16px,1.38vw,28px)}
 b{letter-spacing:.05em;font-size:.86em}
@@ -31,6 +32,7 @@ nav{padding:12px;flex-wrap:wrap;justify-content:center}
 button,select{padding:8px 12px;background:#1c202a;border:1px solid #444b5a;color:inherit;border-radius:5px;font:inherit;cursor:pointer}
 button:hover,select:hover{border-color:var(--gold)}
 #stage{width:min(100%, (100dvh - 124px)*1672/941);position:relative;margin:auto;--cut:50%}
+#stage img{aspect-ratio:1672/941}
 #stage [hidden]{display:none}
 #other,#slider,#line{position:absolute;inset:0}
 #other{clip-path:inset(0 0 0 var(--cut))}
@@ -51,6 +53,7 @@ p{margin:10px 0 15px;text-align:center;color:var(--muted);font-size:13px}
 <figure><img src="04-oil.png" alt="페인터리 유화 전투 시안" width="1672" height="941"><figcaption><b>04</b><a href="04-oil.png">페인터리 유화</a></figcaption></figure>
 <figure><img src="05-ink-paint.png" alt="코믹스 × 페인터리 전투 시안" width="1672" height="941"><figcaption><b>05</b><a href="05-ink-paint.png">코믹스 × 페인터리</a></figcaption></figure>
 <figure><img src="06-ink-wash.png" alt="동양 수묵화 혼합 전투 시안" width="1672" height="941"><figcaption><b>06</b><a href="06-ink-wash.png">동양 수묵화 혼합</a></figcaption></figure>
+<figure class="mix"><img src="07-ink-color.png" alt="다크 코믹스 먹선과 페인터리 색채를 섞은 전투 시안" width="1671" height="941"><figcaption><b>07</b><a href="07-ink-color.png">③ 먹선 × ⑤ 색채</a></figcaption></figure>
 </div>
 <footer><span>주인공 · 망각자 · 사수형 · 돌격형</span><span>45° 쿼터뷰 &nbsp; / &nbsp; 컨셉아트</span></footer>
 </main>
@@ -66,7 +69,7 @@ p{margin:10px 0 15px;text-align:center;color:var(--muted);font-size:13px}
 <input id="slider" type="range" aria-label="비교 경계선" value="50" hidden>
 <div id="line" hidden></div>
 </div>
-<p>1~6 키로 화풍 전환 · 두 번째 화풍을 고르면 경계선을 움직여 비교 · Esc로 닫기</p>
+<p>1~7 키로 화풍 전환 · 두 번째 화풍을 고르면 경계선을 움직여 비교 · Esc로 닫기</p>
 </dialog>
 <script>
 const get = id => document.getElementById(id);
@@ -105,7 +108,7 @@ viewer.onclose = () => {
     slider.oninput();
 };
 document.onkeydown = e => {
-    if (e.altKey || e.metaKey || e.ctrlKey || !/^[1-6]$/.test(e.key)) return;
+    if (e.altKey || e.metaKey || e.ctrlKey || !/^[1-9]$/.test(e.key) || Number(e.key) > links.length) return;
     e.preventDefault();
     show(Number(e.key)-1);
 };

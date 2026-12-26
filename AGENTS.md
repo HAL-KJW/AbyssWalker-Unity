@@ -137,7 +137,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 샘플 방, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- [45도 전투 화풍 6종](Docs/ConceptArt/TutorialStyles-v1/compare.png)은 주인공과 망각자·사수형·돌격형을 같은 구도로 그린 비교용 컨셉아트다. [비교판](Docs/ConceptArt/TutorialStyles-v1/index.html)의 1~6키 전환과 두 장 겹쳐 보기를 확인했다. 채택과 Unity 적용은 미정이다.
+- 주인공과 망각자·사수형·돌격형의 [45도 전투 화풍 6종](Docs/ConceptArt/TutorialStyles-v1/compare.png)에 ③의 먹선과 ⑤의 색채를 섞은 [⑦ 혼합안](Docs/ConceptArt/TutorialStyles-v1/07-ink-color.png)을 추가했다. [비교판](Docs/ConceptArt/TutorialStyles-v1/index.html)에서 1~7키로 전환하고 ⑦을 ③·⑤와 겹쳐 봤다. 화풍 채택과 Unity 적용은 미정이다.
 - F1 개발자 메뉴의 모든 기능을 가상 마우스로 눌러 확인했다. 정식 빌드용 컴파일에는 메뉴 코드가 없다. 이전 기록의 F6·F7·F8은 이 메뉴로 대신한다. AI 정지는 진행 중인 공격을 마친 뒤 멈춘다. 게임 속도와 켜 둔 옵션은 스테이지를 옮겨도 유지된다. [검증 기록](Docs/WORK_HISTORY.md#개발자-메뉴) 참고.
 - 허브 1번 포탈로 들어가는 `Factory`는 임시 전투방 1개짜리 던전이다. [Room_Factory](Assets/Preferbs/Rooms/Room_Factory.prefab)의 Belts에서 벨트별 Direction·Speed를 바꾼다. 벨트 속도 2m/s와 적 구성(Room_A 복사)은 임시값이다. 사망하거나 클리어하면 허브로 돌아온다. [검증 기록](Docs/WORK_HISTORY.md#첫-던전-임시-전투방과-컨베이어) 참고.
 - 튜토리얼·허브·첫 던전은 독립 씬이다. 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore](Assets/Preferbs/Core/GameCore.prefab)에만 있으니 씬에 따로 두지 않는다. 플레이어 수치도 이 프리팹에서 바꾼다. 씬별 런 초기화·기본 무기·사망 시 이동은 [StageData](Assets/Data/Stages)에서 바꾼다. 해금·장비·영구 성장은 실행 중에만 유지되고 파일 저장은 없다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼허브던전-씬-분리) 참고.
@@ -174,7 +174,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 ### 다음 세션 시작 문구
 화풍 상담
-> 망각의 심연 화풍 6종에서 내가 고른 안을 기준으로 캐릭터 윤곽과 공격 예고가 잘 보일지 검토해 줘. Unity 적용은 따로 결정하자.
+> 망각의 심연 화풍 비교판에서 ③·⑤·⑦의 캐릭터 윤곽과 바닥 명암을 비교해 줘. 화풍 채택과 Unity 적용은 따로 결정하자.
 
 기획 상담
 > AGENTS.md와 Docs/GAME_DESIGN.md의 스토리 부분, Docs/STORY_DESIGN.md의 현실의 사건과 다음 결정을 읽어 줘. 산업용 가열로와 관련된 공장장에 대한 복수 및 이후 공장 화재는 확정이다. 딸의 사건에 공장장이 어떻게 관여했는지와 서사 연출을 함께 정하자. 초안은 제안으로 두고 내가 요청하기 전에는 제작하지 마.

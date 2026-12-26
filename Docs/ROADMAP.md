@@ -66,7 +66,7 @@
 - [x] [망각의 심연 v2 독립 샘플 방](../Assets/Preferbs/Rooms/Room_OblivionV2.prefab) Unity 적용. 재질 베이크·메시 경량화·환경 프리팹 8종, 충돌체·NavMesh, Blender 전경 비교와 F7 플레이 검증(이동·회피·3웨이브·보상·다음 방)
 - [x] [정식 튜토리얼](../Assets/Data/Dungeons/Dungeon_Tutorial.asset)에 망각의 심연 A·B·C·보스방 적용. 원본 판정과 출구 2·3·2개 보존, 일반 방 4개 → 보스 사망·클리어와 F7·F8 [플레이 모드 자동 검증](WORK_HISTORY.md)
 - [x] 보스 도약 직격 시 수직 튐 수정. 원본·정식 방 직격과 정식 방 옆이동·구르기, 피해·충격파·사망 순서 [플레이 검증](WORK_HISTORY.md)
-- [x] 주인공과 튜토리얼 일반 적 3종의 45도 전투 [화풍 시안 6종](ConceptArt/TutorialStyles-v1/compare.png) 제작과 [비교판](ConceptArt/TutorialStyles-v1/index.html) 확인
+- [x] 주인공과 튜토리얼 일반 적 3종의 45도 전투 [화풍 6종](ConceptArt/TutorialStyles-v1/compare.png)과 [③·⑤ 혼합안](ConceptArt/TutorialStyles-v1/07-ink-color.png) 제작, [비교판](ConceptArt/TutorialStyles-v1/index.html) 전환·겹쳐 보기 확인
 - [ ] 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정
 - [x] 정리: WIP 커밋, 줄바꿈 통일, Unity 6.7 업그레이드, GameManager 배치
 - [x] 원거리 커서 조준 분리 및 벽·기둥 차단, 다발·교체탄·장전·단검 회귀 확인(정식 방 가상 입력)
