@@ -32,7 +32,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 
 ## 조작
 WASD 이동, 마우스 조준/공격, Q 무기 교체, R 장전, Shift 달리기, Space 회피, E 상호작용
-- **F1 개발자 메뉴**(에디터·개발 빌드 전용): 스테이지·방 이동과 재시작, 무적·스태미나 무한·교체 쿨타임 없음·회복, 적 전부 처치·AI 정지·소환, 무기 장착, 강화 받기·초기화, 게임 속도·일시정지. 예전 F6·F7·F8 테스트 키는 없앴다. 창을 열어도 게임은 멈추지 않는다. 키는 [DevMenu 프리팹](Assets/Preferbs/Dev/DevMenu.prefab), 목록·소환 거리·속도 값은 [DevMenuData](Assets/Data/Dev/DevMenuData.asset)에서 바꾼다. 새 스테이지·적·무기는 DevMenuData에 추가하고, 새 기능은 DevSection을 상속한다.
+- **F1 개발자 메뉴**(에디터·개발 빌드 전용)에서 스테이지·방 이동과 재시작, 무적·스태미나 무한·교체 쿨타임 없음·회복, 적 전부 처치·AI 정지·소환, 무기 장착, 강화 받기·초기화, 게임 속도·일시정지, 화풍 미리보기를 쓴다. 예전 F6·F7·F8 테스트 키는 없앴다. 창을 열어도 게임은 멈추지 않는다. 키는 [DevMenu 프리팹](Assets/Preferbs/Dev/DevMenu.prefab), 목록·소환 거리·속도 값은 [DevMenuData](Assets/Data/Dev/DevMenuData.asset)에서 바꾼다. 새 스테이지·적·무기는 DevMenuData에 추가하고, 새 기능은 DevSection을 상속한다.
 
 ## 현재 기획 (요약)
 - 슬롯: 총 1 + 근접 1, 둘 다 주무기. 튜토리얼 권총+단검 → 허브 첫 지급 라이플+카타나 → 런마다 해금한 계열 자유 조합(총: 샷건/라이플/스나이퍼, 근접: 카타나/둔기/너클) → 그 계열 전용 강화 획득.
@@ -137,7 +137,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 샘플 방, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- 주인공과 망각자·사수형·돌격형의 [45도 전투 화풍 6종](Docs/ConceptArt/TutorialStyles-v1/compare.png)에 ③의 먹선과 ⑤의 색채를 섞은 [⑦ 혼합안](Docs/ConceptArt/TutorialStyles-v1/07-ink-color.png)을 추가했다. [비교판](Docs/ConceptArt/TutorialStyles-v1/index.html)에서 1~7키로 전환하고 ⑦을 ③·⑤와 겹쳐 봤다. 화풍 채택과 Unity 적용은 미정이다.
+- F1 맨 아래 **화풍 미리보기**에서 [컨셉 7종](Docs/ConceptArt/TutorialStyles-v1/index.html)을 참고한 실시간 후처리를 고른다. ⑦은 ③의 먹선과 ⑤의 색채를 섞었다. 기본은 원본(끄기)이고 씬을 옮겨도 유지된다. [재질](Assets/Art/Materials/DevStyles)에서 색·선·붓결을 조절한다. [전환·원본 복원 검증](Docs/WORK_HISTORY.md#화풍-미리보기)과 실제 플레이 비교판 `D:\AW_Temp\ArtPreview_20261226\Preview\index.html` 참고. 정식 화풍은 미정이다.
 - F1 개발자 메뉴의 모든 기능을 가상 마우스로 눌러 확인했다. 정식 빌드용 컴파일에는 메뉴 코드가 없다. 이전 기록의 F6·F7·F8은 이 메뉴로 대신한다. AI 정지는 진행 중인 공격을 마친 뒤 멈춘다. 게임 속도와 켜 둔 옵션은 스테이지를 옮겨도 유지된다. [검증 기록](Docs/WORK_HISTORY.md#개발자-메뉴) 참고.
 - 허브 1번 포탈로 들어가는 `Factory`는 임시 전투방 1개짜리 던전이다. [Room_Factory](Assets/Preferbs/Rooms/Room_Factory.prefab)의 Belts에서 벨트별 Direction·Speed를 바꾼다. 벨트 속도 2m/s와 적 구성(Room_A 복사)은 임시값이다. 사망하거나 클리어하면 허브로 돌아온다. [검증 기록](Docs/WORK_HISTORY.md#첫-던전-임시-전투방과-컨베이어) 참고.
 - 튜토리얼·허브·첫 던전은 독립 씬이다. 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore](Assets/Preferbs/Core/GameCore.prefab)에만 있으니 씬에 따로 두지 않는다. 플레이어 수치도 이 프리팹에서 바꾼다. 씬별 런 초기화·기본 무기·사망 시 이동은 [StageData](Assets/Data/Stages)에서 바꾼다. 해금·장비·영구 성장은 실행 중에만 유지되고 파일 저장은 없다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼허브던전-씬-분리) 참고.
@@ -173,8 +173,8 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 직접 플레이로 주인공·적 접지와 천 관통, 상하체 혼합, 일반 방부터 보스까지 상자 파괴 후 동선·충격파 회피·반격 시간을 확인해야 한다. 전용 이펙트와 샷건·카타나 계열 강화도 남아 있다.
 
 ### 다음 세션 시작 문구
-화풍 상담
-> 망각의 심연 화풍 비교판에서 ③·⑤·⑦의 캐릭터 윤곽과 바닥 명암을 비교해 줘. 화풍 채택과 Unity 적용은 따로 결정하자.
+화풍 비교
+> F1의 화풍 미리보기에서 원본·③·⑤·⑦을 비교해 줘. 전투 중 주인공과 적의 윤곽, 공격 예고, 바닥 무늬의 가독성을 보고 정식 화풍은 따로 결정하자.
 
 기획 상담
 > AGENTS.md와 Docs/GAME_DESIGN.md의 스토리 부분, Docs/STORY_DESIGN.md의 현실의 사건과 다음 결정을 읽어 줘. 산업용 가열로와 관련된 공장장에 대한 복수 및 이후 공장 화재는 확정이다. 딸의 사건에 공장장이 어떻게 관여했는지와 서사 연출을 함께 정하자. 초안은 제안으로 두고 내가 요청하기 전에는 제작하지 마.

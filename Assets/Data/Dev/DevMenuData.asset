@@ -39,3 +39,18 @@ MonoBehaviour:
   - 1
   - 1.5
   - 2
+  artStyles:
+  - label: "1 \uBC18\uC2E4\uC0AC 3D"
+    material: {fileID: 2100000, guid: 6ed8e57bcb76cbb4c8c8342aeaec7b35, type: 2}
+  - label: "2 \uC140 \uC170\uC774\uB529"
+    material: {fileID: 2100000, guid: d69de3d7f0d011e48b035e9f9a3f30e3, type: 2}
+  - label: "3 \uB2E4\uD06C \uCF54\uBBF9\uC2A4"
+    material: {fileID: 2100000, guid: 88027dd1f9a99ff44b726afd0eb158a6, type: 2}
+  - label: "4 \uD398\uC778\uD130\uB9AC \uC720\uD654"
+    material: {fileID: 2100000, guid: a420f27e2744dfc48977550baa70b647, type: 2}
+  - label: "5 \uCF54\uBBF9\uC2A4 + \uD398\uC778\uD130\uB9AC"
+    material: {fileID: 2100000, guid: 573b8911e6706a14c85d012c9ca58d23, type: 2}
+  - label: "6 \uC218\uBB35\uD654"
+    material: {fileID: 2100000, guid: e82baa49796d062418c70b6f8ac2fbf2, type: 2}
+  - label: "7 \uBA39\uC120 + \uC0C9\uCC44"
+    material: {fileID: 2100000, guid: 8250f86f1f6ab3e4ebe9c4c807a812e3, type: 2}

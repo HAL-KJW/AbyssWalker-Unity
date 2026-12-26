@@ -15,6 +15,13 @@ public sealed class DevMenuData : ScriptableObject
         public StageData stage;
     }
 
+    [Serializable]
+    public struct ArtStyle
+    {
+        public string label;
+        public Material material;
+    }
+
     [Header("이동")]
     public StageShortcut[] stages;
     [Tooltip("던전 목록에 없는 확인용 방. 일반 전투방이 있는 던전에서만 나온다.")]
@@ -34,5 +41,8 @@ public sealed class DevMenuData : ScriptableObject
 
     [Header("시간")]
     public float[] gameSpeeds = { 0.25f, 0.5f, 0.75f, 1f, 1.5f, 2f };
+
+    [Header("화풍 미리보기")]
+    public ArtStyle[] artStyles = Array.Empty<ArtStyle>();
 }
 #endif

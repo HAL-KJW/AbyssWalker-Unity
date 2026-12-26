@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DevArt_InkWash
+  m_Shader: {fileID: 4800000, guid: d6a4cfb7cd1b3db4a9de0a28166ad9c7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Accent: 1
+    - _Cel: 0.14
+    - _Chroma: 0.11
+    - _Contrast: 1.02
+    - _Grain: 0.61
+    - _Hatch: 0.05
+    - _Interior: 0.75
+    - _Lift: 0.023
+    - _Outline: 1
+    - _Palette: 0.98
+    - _Relief: -0.126
+    - _Rim: 0.25
+    - _Scale: 1.04
+    - _Smooth: 0.8
+    - _Steps: 8
+    - _Strength: 1
+    - _Stroke: 0.28
+    - _Wash: 0.37
+    - _Width: 1.48
+    m_Colors:
+    - _Dark: {r: 0.03529412, g: 0.03529412, b: 0.07450981, a: 1}
+    - _Ink: {r: 0.14509805, g: 0.11764706, b: 0.12941177, a: 1}
+    - _Light: {r: 1, g: 0.9647059, b: 0.89411765, a: 1}
+    - _Mid: {r: 0.7529412, g: 0.7019608, b: 0.6392157, a: 1}
+    - _Tint: {r: 0.8, g: 0.75686276, b: 0.6431373, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
