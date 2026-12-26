@@ -69,6 +69,7 @@
 - [x] 주인공과 튜토리얼 일반 적 3종의 45도 전투 [화풍 6종](ConceptArt/TutorialStyles-v1/compare.png)과 [③·⑤ 혼합안](ConceptArt/TutorialStyles-v1/07-ink-color.png) 제작, [비교판](ConceptArt/TutorialStyles-v1/index.html) 전환·겹쳐 보기 확인
 - [x] F1 [화풍 미리보기](WORK_HISTORY.md#화풍-미리보기) 원본·7종 전환, 같은 전투 장면에서 비교, 씬 이동 유지와 해제 확인
 - [x] F1 [튜토리얼 A방 재질과 조명](WORK_HISTORY.md#튜토리얼-a방-재질과-조명) 고급 반실사·다크 스타일라이즈드·그래픽 노블 전환, 빛과 그늘 비교, 재질·조명 복원 확인
+- [x] F1 [A방 다크 코믹스](WORK_HISTORY.md#튜토리얼-a방-다크-코믹스) ③ 먹선과 ⑦ 색채, 전용 텍스처·셰이더 전환과 원본 조명 유지 확인
 - [ ] 튜토리얼 배경과 일반 적 3종·보스의 외형 방향 확정
 - [x] 정리: WIP 커밋, 줄바꿈 통일, Unity 6.7 업그레이드, GameManager 배치
 - [x] 원거리 커서 조준 분리 및 벽·기둥 차단, 다발·교체탄·장전·단검 회귀 확인(정식 방 가상 입력)

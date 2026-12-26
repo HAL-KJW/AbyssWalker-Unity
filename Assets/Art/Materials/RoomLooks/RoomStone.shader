@@ -2,6 +2,7 @@ Shader "AbyssWalker/Dev/Room Stone"
 {
     Properties
     {
+        [Toggle(_COLOR_COMIC)] _ColorComic ("다크 코믹스 전용 텍스처 사용", Float) = 0
         [Enum(Real,0,Paint,1,Ink,2)] _Style ("표현 방식", Float) = 0
         [NoScaleOffset] _SurfaceMap ("판석 기울기 RG · 모서리 B · 색 변화 A", 2D) = "gray" {}
         _Ambient ("그늘", Color) = (0.19,0.21,0.3,1)
@@ -27,6 +28,9 @@ Shader "AbyssWalker/Dev/Room Stone"
         [HideInInspector] _GroundY ("바닥 높이", Float) = 0
         [HideInInspector] _Fade ("가림 완화", Float) = 0
         [HideInInspector] _Feather ("가림 경계", Float) = 0.6
+        [HideInInspector] _ShadowStrength ("원본 그림자 농도", Float) = 0
+        [HideInInspector] _Facet ("석함 면 명암", Float) = 0
+        [HideInInspector] _FacetAmbient ("석함 그늘", Float) = 0
     }
 
     SubShader
@@ -48,6 +52,7 @@ Shader "AbyssWalker/Dev/Room Stone"
             float4 _Ambient, _Mineral, _Vein, _Ink, _Highlight;
             float4 _BandAxis, _Bands;
             float _GroundY, _Style, _IsCourt, _Fade, _Feather;
+            float _ColorComic, _ShadowStrength, _Facet, _FacetAmbient;
             float _Relief, _Detail, _Roughness, _Gloss, _Bounce, _Sun, _Architecture, _Pattern, _Scale;
         CBUFFER_END
 
@@ -96,17 +101,24 @@ Shader "AbyssWalker/Dev/Room Stone"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local_fragment _COLOR_COMIC
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #include "RoomLighting.hlsl"
+            #if defined(_COLOR_COMIC)
+                #include "Comic/PrintStone.hlsl"
+            #endif
 
             half4 Frag(Varyings i) : SV_Target
             {
                 float3 n = Face(i);
                 ClipObstacle(i);
-                float3 v = GetWorldSpaceNormalizeViewDir(i.p);
                 float3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
+                #if defined(_COLOR_COMIC)
+                return half4(PrintStone(i.uv, i.p, n, albedo), 1);
+                #else
+                float3 v = GetWorldSpaceNormalizeViewDir(i.p);
                 float grain = sqrt(max(albedo.g, 0));
                 float2 plane = i.p.xz + i.p.y * float2(.32, .68);
                 float tile = .5, bevel = 1, ao = 1;
@@ -206,6 +218,7 @@ Shader "AbyssWalker/Dev/Room Stone"
                     color += _Architecture * (_Highlight.rgb * bounce + _Ambient.rgb * grain * .24);
                 }
                 return half4(color * ao * sky, 1);
+                #endif
             }
             ENDHLSL
         }

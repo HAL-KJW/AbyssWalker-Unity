@@ -40,7 +40,7 @@ public sealed class DevArtSection : DevSection
         ResetPreview();
         if (_preview == null || _preview.gameObject != dungeon.CurrentRoom.gameObject)
             _preview = dungeon.CurrentRoom.gameObject.AddComponent<DevRoomPreview>();
-        _preview.Show(Data.roomLooks, preset, Core.Player.Loadout);
+        _preview.Show(Data.roomLooks, preset, Core.Player.Loadout, _camera);
     }
 
     private void Select(Material material)

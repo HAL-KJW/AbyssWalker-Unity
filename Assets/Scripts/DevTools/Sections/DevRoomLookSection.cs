@@ -20,7 +20,7 @@ public sealed class DevRoomLookSection : DevSection
         foreach (var preset in Data.roomLooks.presets)
         {
             Add(preset.label, () => art.ShowRoomLook(preset), () => art.CurrentLook == preset,
-                () => InRoom && _dungeon.CanJump && RenderSettings.sun != null &&
+                () => InRoom && _dungeon.CanJump && (preset.keepLighting || RenderSettings.sun != null) &&
                     preset.stone != null && preset.character != null &&
                     preset.stone.shader.isSupported && preset.character.shader.isSupported);
         }

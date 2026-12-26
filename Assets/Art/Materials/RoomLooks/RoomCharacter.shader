@@ -2,6 +2,7 @@ Shader "AbyssWalker/Dev/Room Character"
 {
     Properties
     {
+        [Toggle(_COLOR_COMIC)] _ColorComic ("다크 코믹스 전용 텍스처 사용", Float) = 0
         [Enum(Real,0,Paint,1,Ink,2)] _Style ("표현 방식", Float) = 0
         _Fill ("그늘의 반사광", Color) = (0.55,0.59,0.73,1)
         _Shadow ("어두운 면", Color) = (0.055,0.045,0.11,1)
@@ -42,7 +43,7 @@ Shader "AbyssWalker/Dev/Room Character"
             float4 _BaseMap_ST, _BaseColor, _EmissionColor;
             float4 _Fill, _Shadow, _Edge, _Ink;
             float4 _BandAxis, _Bands;
-            float _GroundY, _BumpScale, _Metallic, _Smoothness;
+            float _GroundY, _BumpScale, _Metallic, _Smoothness, _ColorComic;
             float _Style, _Diffuse, _Normal, _Specular, _Rim, _Width, _Hatch;
         CBUFFER_END
 
@@ -72,19 +73,42 @@ Shader "AbyssWalker/Dev/Room Character"
             half3 b = cross(i.n, i.tangent.xyz) * i.tangent.w;
             return SafeNormalize(i.tangent.xyz * n.x + b * n.y + i.n * n.z);
         }
+
+        float4 OutlineVertex(float3 vertex : POSITION, float3 normal : NORMAL) : SV_POSITION
+        {
+            float4 pos = TransformObjectToHClip(vertex);
+            float3 view = TransformWorldToViewDir(TransformObjectToWorldNormal(normal));
+            float2 dir = view.xy * rsqrt(max(dot(view.xy, view.xy), .0001));
+            float2 offset = dir * float2(_ScreenParams.y / _ScreenParams.x, 1);
+            pos.xy += offset * pos.w * (2 * _Width / 1080);
+            return pos;
+        }
+        half4 Outline() : SV_Target { return half4(_Ink.rgb, 1); }
         ENDHLSL
 
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
+            // 코믹스만 사용자 스텐실 첫 비트에 보이는 표면을 표시한다.
+            Stencil
+            {
+                Ref [_ColorComic]
+                WriteMask [_ColorComic]
+                Comp Always
+                Pass Replace
+            }
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local_fragment _COLOR_COMIC
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #include "RoomLighting.hlsl"
+            #if defined(_COLOR_COMIC)
+                #include "Comic/PrintCharacter.hlsl"
+            #endif
 
             half4 Frag(Varyings i) : SV_Target
             {
@@ -95,10 +119,13 @@ Shader "AbyssWalker/Dev/Room Character"
                 float3 n = SurfaceNormal(i);
                 float3 v = GetWorldSpaceNormalizeViewDir(i.p);
                 Light key = GetMainLight(TransformWorldToShadowCoord(i.p, false), true, false);
-                float3 l = key.direction;
-                float3 h = SafeNormalize(l + v);
                 float shadow = lerp(key.shadowAttenuation, 1, GetMainLightShadowFade(i.p));
                 float ao = GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(i.positionCS)).indirectAmbientOcclusion;
+                #if defined(_COLOR_COMIC)
+                float3 color = PrintCharacter(i.uv, diffuse, n, v, key, shadow, metallic, gloss);
+                #else
+                float3 l = key.direction;
+                float3 h = SafeNormalize(l + v);
                 float light = Beam(i.p, l);
                 float exposure = lerp(.54, 1.18, light);
                 float ndl = dot(n, l);
@@ -154,6 +181,7 @@ Shader "AbyssWalker/Dev/Room Character"
                         _Rim * smoothstep(.21, .34, fresnel) * smoothstep(.43, .6, side));
                     color = lerp(color, _Edge.rgb, saturate(accent));
                 }
+                #endif
                 return half4(color * ao + _EmissionColor.rgb, 1);
             }
             ENDHLSL
@@ -167,16 +195,26 @@ Shader "AbyssWalker/Dev/Room Character"
             HLSLPROGRAM
             #pragma vertex OutlineVertex
             #pragma fragment Outline
-            float4 OutlineVertex(float3 vertex : POSITION, float3 normal : NORMAL) : SV_POSITION
+            ENDHLSL
+        }
+
+        // 코믹스는 불투명 물체를 그린 뒤 게임 카메라에서만 호출한다.
+        Pass
+        {
+            Name "ComicContour"
+            Tags { "LightMode"="AWComicContour" }
+            Cull Front ZWrite Off
+            // 뒷면이 코트 주름이나 가면 안쪽을 검게 덮지 않게 한다.
+            Stencil
             {
-                float4 pos = TransformObjectToHClip(vertex);
-                float3 view = TransformWorldToViewDir(TransformObjectToWorldNormal(normal));
-                float2 dir = view.xy * rsqrt(max(dot(view.xy, view.xy), .0001));
-                float2 offset = dir * float2(_ScreenParams.y / _ScreenParams.x, 1);
-                pos.xy += offset * pos.w * (2 * _Width / 1080);
-                return pos;
+                Ref [_ColorComic]
+                ReadMask [_ColorComic]
+                Comp NotEqual
+                Pass Keep
             }
-            half4 Outline() : SV_Target { return half4(_Ink.rgb, 1); }
+            HLSLPROGRAM
+            #pragma vertex OutlineVertex
+            #pragma fragment Outline
             ENDHLSL
         }
 
