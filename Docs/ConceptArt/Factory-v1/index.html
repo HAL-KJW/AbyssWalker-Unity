@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영원한 가동 · 불타는 폐공장 — AbyssWalker</title>
+<style>
+:root{color-scheme:dark;--amber:#ffb062;--dim:#adb5c2;--line:#383b41;--page:#101218}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:15px/1.55 "Malgun Gothic",sans-serif;color:#f3eee6;word-break:keep-all}
+main{max-width:1720px;margin:auto;padding:18px clamp(15px,3.4vw,54px)}
+header,.bar,nav,footer,.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{color:var(--dim);font-size:13px}
+header{border-bottom:1px solid var(--line);padding:0 0 12px}
+.brand{font:700 17px Georgia,serif;letter-spacing:3px;color:var(--amber)}
+.bar{padding:16px 0}h1{margin:0;font-size:clamp(22px,2vw,32px);letter-spacing:-.045em;line-height:1.3}
+h1 small{font-size:.66em;font-weight:400;margin-left:.65em;color:var(--dim)}
+nav{gap:4px}button{cursor:pointer;color:inherit;background:transparent;padding:8px 13px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:14px}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#21170e;font-weight:bold}
+button[aria-pressed=false]:hover,a:hover{border-color:var(--amber);color:var(--amber)}
+button:focus-visible,a:focus-visible{outline:2px solid #7fe8d1;outline-offset:2px}
+kbd{font:inherit;opacity:.72;margin-right:7px}a{display:block;color:inherit;text-decoration:none}
+.board{display:grid;grid-template-columns:1fr;max-width:min(100%,max(720px,calc((100svh - 227px) * 1.7768)));margin:auto;gap:20px}
+.board.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+figure{margin:0}figure[hidden]{display:none}
+img{width:100%;display:block;height:auto;cursor:zoom-in;outline:1px solid #ffffff12}
+figcaption{border-left:3px solid #99cbc9;padding-left:13px;margin:14px 0 18px}
+figure+figure figcaption{border-color:var(--amber)}
+h2{margin:0;font-size:17px}p{margin:2px 0 0;color:#c6c9cc;font-size:14px}
+footer{padding-top:12px;border-top:1px solid var(--line)}
+footer button{padding:5px 10px;font-size:13px}
+.options{gap:5px}
+@media(max-width:940px){.board.pair{grid-template-columns:1fr;gap:8px}.bar{align-items:flex-start;flex-direction:column}header{font-size:12px}.brand{font-size:15px}figcaption{margin:10px 0 14px}}
+@media(max-width:520px){main{padding:12px}button{padding:7px 11px;font-size:13px}kbd{display:none}.bar{padding:12px 0}footer{gap:7px}h2{font-size:16px}.brand{letter-spacing:1.5px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">ABYSSWALKER</span><span>첫 포탈　/　환경 원화 01</span></header>
+<div class="bar">
+<h1>영원한 가동<small>불타는 폐공장</small></h1>
+<nav aria-label="장면 전환">
+<button aria-pressed="true" aria-keyshortcuts="1"><kbd>1</kbd>초입</button>
+<button aria-pressed="false" aria-keyshortcuts="2"><kbd>2</kbd>보스방</button>
+<button aria-pressed="false" aria-keyshortcuts="3"><kbd>3</kbd>나란히 보기</button>
+</nav>
+</div>
+<div class="board" aria-live="polite">
+<figure>
+<a href="01-assembly.png" target="_blank" rel="noopener"><img width="1672" height="941" src="01-assembly.png" alt="차가운 빛이 드는 폐공장 조립 라인. 비어 있는 컨베이어와 프레스 앞의 안전모"></a>
+<figcaption><h2>초입 · 빈 조립 라인</h2><p>프레스 앞에 안전모 하나가 남았다. 발밑으로 몇 층을 내려다봐도 초록 가동등이 켜져 있다.</p></figcaption>
+</figure>
+<figure hidden>
+<a href="02-furnace.png" target="_blank" rel="noopener"><img width="1672" height="941" src="02-furnace.png" alt="거대한 가열로와 쇳물 사이에 놓인 원형 레일의 전투장"></a>
+<figcaption><h2>보스방 · 중앙 가열로</h2><p>쇳물이 쏟아지는 굉음 속에서 거대한 가열로가 열린다. 여기서도 초록불은 꺼지지 않는다.</p></figcaption>
+</figure>
+</div>
+<footer>
+<div class="options" role="group" aria-label="구도 전환">
+<button aria-pressed="true">쿼터뷰</button><button aria-pressed="false">참고 구도</button>
+</div>
+<span>이미지를 누르면 원본이 열립니다.　·　1672 × 941　·　컨셉아트</span>
+</footer>
+</main>
+<script>
+const views=[...document.querySelectorAll('nav button')];
+const angles=[...document.querySelectorAll('.options button')];
+const scenes=[...document.querySelectorAll('figure')];
+const files=[['01-assembly.png','02-furnace.png'],['01-assembly-detail.png','02-furnace-wide.png']];
+const titles=[['초입 · 빈 조립 라인','보스방 · 중앙 가열로'],['초입 · 프레스와 작업복','보스방 · 가열로 전경']];
+const notes=scenes.map(scene=>scene.querySelector('p').textContent);
+const descriptions=scenes.map(scene=>scene.querySelector('img').alt);
+const details=['난간에는 작업복이, 프레스에는 안전모가 남았다. 건너편 작업장이 타오르는 동안에도 벨트는 움직인다.','가열로 위의 작은 제어실과 쇳물을 나르는 대형 용기로 공장의 규모를 가늠한다.'];
+let view=0;
+function selectScene(i){
+  view=i;
+  views.forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===i)));
+  document.querySelector('.board').classList.toggle('pair',i===2);
+  scenes.forEach((scene,n)=>scene.hidden=i!==2&&i!==n);
+}
+function selectAngle(i){
+  angles.forEach((btn,n)=>btn.setAttribute('aria-pressed',String(n===i)));
+  scenes.forEach((scene,n)=>{
+    const img=scene.querySelector('img');
+    img.parentNode.href=img.src=files[i][n];
+    img.alt=i===0?descriptions[n]:titles[i][n];
+    scene.querySelector('h2').textContent=titles[i][n];
+    scene.querySelector('p').textContent=(i===0?notes:details)[n];
+  });
+}
+views.forEach((btn,i)=>btn.addEventListener('click',()=>selectScene(i)));
+angles.forEach((btn,i)=>btn.addEventListener('click',()=>selectAngle(i)));
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[1-3]$/.test(e.key))selectScene(Number(e.key)-1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')selectScene(view===2?Number(e.key==='ArrowRight'):1-view);
+});
+</script>
+</body>
+</html>
