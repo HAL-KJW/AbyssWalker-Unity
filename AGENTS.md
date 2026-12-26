@@ -137,7 +137,8 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 - 튜토리얼 일반 방과 보스방에 기존 환경 모델을 배치한다. 원본 방 4종과 샘플 방, Blender 원본은 보존한다. 작업 자료는 D드라이브에 둔다.
 
 ### 확인된 사실
-- F1 맨 아래 **화풍 미리보기**에서 [컨셉 7종](Docs/ConceptArt/TutorialStyles-v1/index.html)을 참고한 실시간 후처리를 고른다. ⑦은 ③의 먹선과 ⑤의 색채를 섞었다. 기본은 원본(끄기)이고 씬을 옮겨도 유지된다. [재질](Assets/Art/Materials/DevStyles)에서 색·선·붓결을 조절한다. [전환·원본 복원 검증](Docs/WORK_HISTORY.md#화풍-미리보기)과 실제 플레이 비교판 `D:\AW_Temp\ArtPreview_20261226\Preview\index.html` 참고. 정식 화풍은 미정이다.
+- 튜토리얼에서 F1 맨 아래 **튜토리얼 A방 · 재질과 조명** → A방 이동 후 고급 반실사·다크 스타일라이즈드·그래픽 노블을 비교한다. 기존 A방에서 재질과 주광을 바꾸며 방을 나가거나 재시작하면 복원된다. [DevRoomLooks](Assets/Data/Dev/DevRoomLooks.asset)와 [재질 6개](Assets/Art/Materials/RoomLooks)에서 조정한다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼-a방-재질과-조명)과 빛·그늘 비교판 `D:\AW_Temp\RoomLooks_20261226\Preview\index.html` 참고. 정식 화풍은 미정이다.
+- F1 **화풍 미리보기**에는 [컨셉 7종](Docs/ConceptArt/TutorialStyles-v1/index.html)을 참고한 기존 후처리가 있다. ⑦은 ③의 먹선과 ⑤의 색채를 섞었다. [후처리](Assets/Art/Materials/DevStyles)는 씬을 옮겨도 유지되고 A방 전용 화풍과 한 번에 하나만 켜진다. [검증 기록](Docs/WORK_HISTORY.md#화풍-미리보기)과 비교판 `D:\AW_Temp\ArtPreview_20261226\Preview\index.html` 참고.
 - F1 개발자 메뉴의 모든 기능을 가상 마우스로 눌러 확인했다. 정식 빌드용 컴파일에는 메뉴 코드가 없다. 이전 기록의 F6·F7·F8은 이 메뉴로 대신한다. AI 정지는 진행 중인 공격을 마친 뒤 멈춘다. 게임 속도와 켜 둔 옵션은 스테이지를 옮겨도 유지된다. [검증 기록](Docs/WORK_HISTORY.md#개발자-메뉴) 참고.
 - 허브 1번 포탈로 들어가는 `Factory`는 임시 전투방 1개짜리 던전이다. [Room_Factory](Assets/Preferbs/Rooms/Room_Factory.prefab)의 Belts에서 벨트별 Direction·Speed를 바꾼다. 벨트 속도 2m/s와 적 구성(Room_A 복사)은 임시값이다. 사망하거나 클리어하면 허브로 돌아온다. [검증 기록](Docs/WORK_HISTORY.md#첫-던전-임시-전투방과-컨베이어) 참고.
 - 튜토리얼·허브·첫 던전은 독립 씬이다. 플레이어·카메라·HUD·입력·GameManager·탄환 풀은 [GameCore](Assets/Preferbs/Core/GameCore.prefab)에만 있으니 씬에 따로 두지 않는다. 플레이어 수치도 이 프리팹에서 바꾼다. 씬별 런 초기화·기본 무기·사망 시 이동은 [StageData](Assets/Data/Stages)에서 바꾼다. 해금·장비·영구 성장은 실행 중에만 유지되고 파일 저장은 없다. [검증 기록](Docs/WORK_HISTORY.md#튜토리얼허브던전-씬-분리) 참고.
@@ -174,7 +175,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 ### 다음 세션 시작 문구
 화풍 비교
-> F1의 화풍 미리보기에서 원본·③·⑤·⑦을 비교해 줘. 전투 중 주인공과 적의 윤곽, 공격 예고, 바닥 무늬의 가독성을 보고 정식 화풍은 따로 결정하자.
+> F1에서 튜토리얼 A방의 원본·고급 반실사·다크 스타일라이즈드·그래픽 노블을 비교해 줘. 빛과 그늘에서 주인공과 적의 윤곽, 공격 예고와 바닥 무늬가 어떻게 보이는지 확인하고 정식 화풍은 따로 결정하자.
 
 기획 상담
 > AGENTS.md와 Docs/GAME_DESIGN.md의 스토리 부분, Docs/STORY_DESIGN.md의 현실의 사건과 다음 결정을 읽어 줘. 산업용 가열로와 관련된 공장장에 대한 복수 및 이후 공장 화재는 확정이다. 딸의 사건에 공장장이 어떻게 관여했는지와 서사 연출을 함께 정하자. 초안은 제안으로 두고 내가 요청하기 전에는 제작하지 마.

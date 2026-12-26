@@ -54,3 +54,4 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: e82baa49796d062418c70b6f8ac2fbf2, type: 2}
   - label: "7 \uBA39\uC120 + \uC0C9\uCC44"
     material: {fileID: 2100000, guid: 8250f86f1f6ab3e4ebe9c4c807a812e3, type: 2}
+  roomLooks: {fileID: 11400000, guid: 5e3f630ed521e74448252a8ffafe2683, type: 2}

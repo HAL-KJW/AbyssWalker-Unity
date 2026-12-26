@@ -44,5 +44,6 @@ public sealed class DevMenuData : ScriptableObject
 
     [Header("화풍 미리보기")]
     public ArtStyle[] artStyles = Array.Empty<ArtStyle>();
+    public DevRoomLooks roomLooks;
 }
 #endif

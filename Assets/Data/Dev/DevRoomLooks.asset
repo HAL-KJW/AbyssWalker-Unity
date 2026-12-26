@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255eb6a7cc8cc1b46846fbd859b4f4cd, type: 3}
+  m_Name: DevRoomLooks
+  m_EditorClassIdentifier: Assembly-CSharp::DevRoomLooks
+  room: {fileID: 3931194928547322789, guid: 3f31dbc083843dd48a603631c4ab5aed, type: 3}
+  floor: {fileID: 2100000, guid: 850d7acd09e896e4295d396d3a7d555b, type: 2}
+  masonry:
+  - {fileID: 2100000, guid: 93ab678e19e3f9d428296b149739c349, type: 2}
+  - {fileID: 2100000, guid: d15c77a464d8b4d49b0bbb2dfccfe99f, type: 2}
+  - {fileID: 2100000, guid: 8e027a8a327d4f543a009994014c9634, type: 2}
+  - {fileID: 2100000, guid: ac1df022e9721e444a3e513ba92402b5, type: 2}
+  - {fileID: 2100000, guid: 06a83bf4765ba384ea1db65a205f3903, type: 2}
+  - {fileID: 2100000, guid: a709fc64e2f86834caa2614ed1912da4, type: 2}
+  - {fileID: 2100000, guid: 0ff2b5f8b0f94d34381c7ce5b0ac91c4, type: 2}
+  - {fileID: 2100000, guid: f82938e8fdaf3214e8a19fed318a24f1, type: 2}
+  ornaments:
+  - {fileID: 2100000, guid: 643beddadde3c114f8008e79630fd04f, type: 2}
+  - {fileID: 2100000, guid: 60032c409f0b55a498f86d0b220751fd, type: 2}
+  abyss:
+  - {fileID: 2100000, guid: 5b833f994dd2d274599db666f76e6077, type: 2}
+  - {fileID: 2100000, guid: 1e686abda21c9be43bd1bc0cff8d2faf, type: 2}
+  - {fileID: 2100000, guid: 8742cbf0ff4013f489a5464211c13c7d, type: 2}
+  characters:
+  - {fileID: 2100000, guid: a5bd5142e7dc41645bcc7d5c97820465, type: 2}
+  - {fileID: 2100000, guid: e672d0ef3704c9046b3cf12387169596, type: 2}
+  - {fileID: 2100000, guid: 8c2d98e37b6e4c145814b61abd3497f9, type: 2}
+  - {fileID: 2100000, guid: 331fe9f62c2dfb440bc171b69995ad84, type: 2}
+  - {fileID: 2100000, guid: b5bad528ad51e214989ac253ca9070c1, type: 2}
+  - {fileID: 2100000, guid: 38141e544ab03ac4d9e176ca927cee70, type: 2}
+  - {fileID: 2100000, guid: 11fa2d80364fe394fa9edcc849a0a71b, type: 2}
+  - {fileID: 2100000, guid: 2ee3f0a1f701456478648637f8f442de, type: 2}
+  - {fileID: 2100000, guid: 76e571327e29e2d499fd8cafe62647fd, type: 2}
+  - {fileID: -4907982557009795279, guid: 633f37fd4cdeca24bb3b74f3d231a979, type: 3}
+  - {fileID: -1680831971235686152, guid: 633f37fd4cdeca24bb3b74f3d231a979, type: 3}
+  - {fileID: 2100000, guid: 9f5fd494f34f1b048afc6e6d6f7b6653, type: 2}
+  - {fileID: -223500104426690445, guid: 633f37fd4cdeca24bb3b74f3d231a979, type: 3}
+  - {fileID: 2100000, guid: 198999f9a7043a54f99c9cd1a85b09b6, type: 2}
+  - {fileID: 2991130362632873816, guid: 633f37fd4cdeca24bb3b74f3d231a979, type: 3}
+  - {fileID: 7490952440742008943, guid: 633f37fd4cdeca24bb3b74f3d231a979, type: 3}
+  - {fileID: 2100000, guid: 0ac6004670e22644d8b6204afb44c512, type: 2}
+  - {fileID: 2100000, guid: f5e33bdbd77cb5b408be74919e992e74, type: 2}
+  - {fileID: -223500104426690445, guid: 39a204c19ee50a7479175d9a29d9ca67, type: 3}
+  - {fileID: 2991130362632873816, guid: 39a204c19ee50a7479175d9a29d9ca67, type: 3}
+  - {fileID: -4183167213045856839, guid: 39a204c19ee50a7479175d9a29d9ca67, type: 3}
+  - {fileID: 2100000, guid: 2d0d2246e1c4179459053a1b53b0a01b, type: 2}
+  - {fileID: 2100000, guid: 3b20312513b49fb4783abccce5471449, type: 2}
+  - {fileID: 6322811185595444634, guid: 03ca3d66ae0a1ba4fa1d2cd1a63aa648, type: 3}
+  - {fileID: -3548686568557900334, guid: 03ca3d66ae0a1ba4fa1d2cd1a63aa648, type: 3}
+  presets:
+  - label: "\uACE0\uAE09 \uBC18\uC2E4\uC0AC"
+    stone: {fileID: 2100000, guid: e5868416c5a4cc2458b3046f6db9a9d2, type: 2}
+    character: {fileID: 2100000, guid: a73bf197e7b8ea448916228babdfe633, type: 2}
+    sunAngles: {x: 35, y: 247}
+    sunColor: {r: 1, g: 0.8784314, b: 0.72156864, a: 1}
+    intensity: 2.38
+    shadows: 2
+    shadowStrength: 0.9
+    angle: -8
+    bands: {x: -12.1, y: -0.5, z: 12.6}
+    width: 1.71
+    mist: {r: 1.23, g: 1.23, b: 1.44, a: 1}
+    darkMist: {r: 0.35, g: 0.38, b: 0.49, a: 1}
+    cliff: {r: 1.1, g: 1.23, b: 1.59, a: 1}
+    inlay: {r: 0.66, g: 1.3, b: 2.4, a: 1}
+  - label: "\uB2E4\uD06C \uC2A4\uD0C0\uC77C\uB77C\uC774\uC988\uB4DC"
+    stone: {fileID: 2100000, guid: ca6e82a999832b94f93fa7b5aae4045a, type: 2}
+    character: {fileID: 2100000, guid: e613ae74954723344bd419599a3c0b1d, type: 2}
+    sunAngles: {x: 38, y: 273}
+    sunColor: {r: 1, g: 0.9137255, b: 0.7294118, a: 1}
+    intensity: 2.16
+    shadows: 2
+    shadowStrength: 0.97
+    angle: -9
+    bands: {x: -11.6, y: 0, z: 12.2}
+    width: 1.81
+    mist: {r: 0.45, g: 1.62, b: 3.32, a: 1}
+    darkMist: {r: 0.133, g: 0.25, b: 0.77, a: 1}
+    cliff: {r: 0.74, g: 0.96, b: 1.9, a: 1}
+    inlay: {r: 0.12, g: 2.1, b: 4.6, a: 1}
+  - label: "\uADF8\uB798\uD53D \uB178\uBE14"
+    stone: {fileID: 2100000, guid: a52c80347c346b14282ded70c46b40ca, type: 2}
+    character: {fileID: 2100000, guid: c885117385be9424689635efdbfc82a7, type: 2}
+    sunAngles: {x: 40, y: 257}
+    sunColor: {r: 1, g: 0.90588236, b: 0.8, a: 1}
+    intensity: 2.12
+    shadows: 1
+    shadowStrength: 0.98
+    angle: -3
+    bands: {x: -10.8, y: 0.26, z: 12.23}
+    width: 1.68
+    mist: {r: 2.45, g: 1.62, b: 1.15, a: 1}
+    darkMist: {r: 0.42, g: 0.17, b: 0.55, a: 1}
+    cliff: {r: 1.01, g: 0.74, b: 1.27, a: 1}
+    inlay: {r: 2.1, g: 1.44, b: 0.56, a: 1}

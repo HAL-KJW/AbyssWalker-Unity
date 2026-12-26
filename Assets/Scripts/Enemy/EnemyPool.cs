@@ -17,6 +17,9 @@ public class EnemyPool : MonoBehaviour
     private Transform _player;
 
     public int ActiveCount { get; private set; } // 현재 살아있는 적 수 (전체)
+#if UNITY_EDITOR || DEBUG
+    public event System.Action<EnemyController> Created; // 방의 미리보기 재질을 새 인스턴스에도 적용
+#endif
 
     private void Awake() => Instance = this;
 
@@ -49,6 +52,9 @@ public class EnemyPool : MonoBehaviour
             {
                 EnemyController enemy = Instantiate(prefab, transform);
                 enemy.SetPool(this, prefab);
+#if UNITY_EDITOR || DEBUG
+                Created?.Invoke(enemy);
+#endif
                 return enemy;
             },
             actionOnGet: e => e.gameObject.SetActive(true),
