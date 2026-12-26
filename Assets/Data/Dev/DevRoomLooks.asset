@@ -100,6 +100,8 @@ MonoBehaviour:
       replacement: {fileID: 2100000, guid: 29878899f9d7494bb5d059eb78e7a6dc, type: 2}
     - original: {fileID: 2100000, guid: 192017f653537304d8b16271e9cce1a5, type: 2}
       replacement: {fileID: 2100000, guid: 4efd8de202424f71a7ca4cb6cddf9443, type: 2}
+    combatFilter: {fileID: 2100000, guid: 88027dd1f9a99ff44b726afd0eb158a6, type: 2}
+    combatLabel: "3+ \uCE90\uB9AD\uD130\u00B7\uC804\uD22C"
     mist: {r: 0.67, g: 0.44, b: 0.55, a: 1}
     darkMist: {r: 0.28, g: 0.14, b: 0.22, a: 1}
     cliff: {r: 1.05, g: 0.53, b: 0.55, a: 1}

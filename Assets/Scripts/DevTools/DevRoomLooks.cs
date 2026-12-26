@@ -39,6 +39,11 @@ public sealed class DevRoomLooks : ScriptableObject
         [Tooltip("공격 예고·탄환·궤적의 표시 재질만 교체한다.")]
         public EffectPair[] effects = Array.Empty<EffectPair>();
 
+        [Header("화풍 미리보기에서 전투만 적용")]
+        [Tooltip("필터를 지정하면 주인공·적·전투 이펙트만 조합한 버튼이 생긴다.")]
+        public Material combatFilter;
+        public string combatLabel;
+
         public Texture Resolve(Texture source)
         {
             if (source == null) return null;

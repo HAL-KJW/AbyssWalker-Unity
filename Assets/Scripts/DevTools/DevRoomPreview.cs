@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
-/// <summary>비교 중인 방과 함께 사라진다. 공유 에셋에는 쓰지 않는다.</summary>
+/// <summary>방 시안은 방에, 필터의 전투 재질은 공용 코어에 연결한다.</summary>
 public sealed class DevRoomPreview : MonoBehaviour
 {
     private readonly Dictionary<Material, Material> _copies = new();
@@ -26,6 +27,7 @@ public sealed class DevRoomPreview : MonoBehaviour
     private UniversalAdditionalCameraData _cameraData;
     private RenderObjectsPass _contour;
     private DevArtPass _lines;
+    private DevRoomLooks _combatSet;
 
     public DevRoomLooks.Preset Current { get; private set; }
 
@@ -59,13 +61,33 @@ public sealed class DevRoomPreview : MonoBehaviour
 
         Stone(set.floor, true);
         foreach (var source in set.masonry) Stone(source, false);
+        ApplyActors(set, loadout);
+    }
+
+    public void ShowCombat(DevRoomLooks set, DevRoomLooks.Preset preset, PlayerLoadout loadout)
+    {
+        Clear();
+        Current = preset;
+        _combatSet = set;
+        SceneManager.sceneLoaded += SceneLoaded;
+        ApplyActors(set, loadout);
+    }
+
+    private void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // 플레이어와 탄환 풀은 남지만 적 풀은 씬마다 새로 생긴다.
+        if (mode == LoadSceneMode.Single) ShowCombat(_combatSet, Current, _loadout);
+    }
+
+    private void ApplyActors(DevRoomLooks set, PlayerLoadout loadout)
+    {
         // 캐릭터와 장비는 실제로 등장한 재질만 만든다.
         _characters.UnionWith(set.characters);
-        foreach (var pair in preset.effects)
+        foreach (var pair in Current.effects)
             if (pair.original != null && pair.replacement != null)
                 _effects[pair.original] = pair.replacement;
 
-        ApplyTo(transform);
+        if (_combatSet == null) ApplyTo(transform);
         _loadout = loadout;
         _loadout.OnChanged += ApplyPlayer;
         ApplyPlayer();
@@ -137,7 +159,7 @@ public sealed class DevRoomPreview : MonoBehaviour
         mat.mainTextureOffset = source.mainTextureOffset;
         mat.SetColor("_BaseColor", source.GetColor("_BaseColor"));
         mat.SetFloat("_Cull", source.GetFloat("_Cull"));
-        if (Current.keepLighting) return mat;
+        if (_combatSet != null || Current.keepLighting) return mat;
 
         // 같은 광선이 바닥과 그 위의 물체를 지나가도록 방 좌표를 공유한다.
         float a = Current.angle * Mathf.Deg2Rad;
@@ -173,7 +195,8 @@ public sealed class DevRoomPreview : MonoBehaviour
         mat.SetFloat("_BumpScale", source.GetFloat("_BumpScale"));
         mat.SetFloat("_Metallic", mask != null ? 1 : source.GetFloat("_Metallic"));
         mat.SetFloat("_Smoothness", source.GetFloat("_Smoothness"));
-        mat.SetShaderPassEnabled("SRPDefaultUnlit", _camera == null && mat.GetFloat("_Width") > 0);
+        // 전투 전용 조합은 기존 화면 필터가 윤곽선을 그린다.
+        mat.SetShaderPassEnabled("SRPDefaultUnlit", _combatSet == null && _camera == null && mat.GetFloat("_Width") > 0);
         return mat;
     }
 
@@ -213,6 +236,8 @@ public sealed class DevRoomPreview : MonoBehaviour
     {
         if (Current == null) return;
         Current = null;
+        SceneManager.sceneLoaded -= SceneLoaded;
+        _combatSet = null;
         RenderPipelineManager.beginCameraRendering -= DrawContours;
         if (_lines != null) _lines.Material = null;
         _camera = null;

@@ -10,8 +10,10 @@ public sealed class DevArtSection : DevSection
     private UniversalAdditionalCameraData _cameraData;
     private DevArtPass _pass;
     private DevRoomPreview _preview;
+    private DevRoomPreview _combat;
 
     public DevRoomLooks.Preset CurrentLook => _preview != null ? _preview.Current : null;
+    private DevRoomLooks.Preset ActiveCombat => _combat != null ? _combat.Current : null;
     public bool IsOriginal => CurrentLook == null && _pass.Material == null;
 
     protected override void Build()
@@ -24,8 +26,18 @@ public sealed class DevArtSection : DevSection
         {
             Material material = style.material;
             Add(style.label, () => Select(material),
-                () => material != null && _pass.Material == material,
+                () => material != null && _pass.Material == material && ActiveCombat == null,
                 () => material != null && material.shader.isSupported && _cameraData != null);
+        }
+        if (Data.roomLooks == null) return;
+        foreach (var preset in Data.roomLooks.presets)
+        {
+            if (preset.combatFilter == null || string.IsNullOrWhiteSpace(preset.combatLabel)) continue;
+            Add(preset.combatLabel, () => Select(preset.combatFilter, preset),
+                () => ActiveCombat == preset,
+                () => _cameraData != null && preset.combatFilter.shader.isSupported &&
+                    preset.character != null && preset.character.shader.isSupported &&
+                    (preset.player == null || preset.player.shader.isSupported));
         }
     }
 
@@ -43,9 +55,19 @@ public sealed class DevArtSection : DevSection
         _preview.Show(Data.roomLooks, preset, Core.Player.Loadout, _camera);
     }
 
-    private void Select(Material material)
+    private void Select(Material material, DevRoomLooks.Preset combat = null)
     {
         if (_preview != null) _preview.Clear();
+        // 기본 필터와 전투 보강은 같은 필터 재질을 공유한다.
+        if (ActiveCombat != combat)
+        {
+            if (combat == null) _combat.Clear();
+            else
+            {
+                if (_combat == null) _combat = Core.gameObject.AddComponent<DevRoomPreview>();
+                _combat.ShowCombat(Data.roomLooks, combat, Core.Player.Loadout);
+            }
+        }
         if (_pass.Material == material) return;
         if (_pass.Material == null)
             RenderPipelineManager.beginCameraRendering += Render;
@@ -65,6 +87,7 @@ public sealed class DevArtSection : DevSection
     {
         RenderPipelineManager.beginCameraRendering -= Render;
         if (_preview != null) _preview.Clear();
+        if (_combat != null) _combat.Clear();
     }
 }
 #endif
