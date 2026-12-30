@@ -34,9 +34,11 @@ function four(folder, prefix = true) {
   ]);
 }
 
-work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K v2가 확정 외형입니다. v4는 새 체형 전용 리그입니다. 기존 라이플과 카타나를 든 손과 코트의 움직임을 영상에서 확인할 수 있습니다.',
+work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K v2가 확정 외형입니다. v4 리그와 3+ 캐릭터·전투가 주인공 기준입니다. 기존 라이플과 카타나를 든 손과 코트의 움직임을 영상에서 확인할 수 있습니다.',
   [['후방', player + '기준원화/왼쪽_어깨_수선B_후방.png'], ['정면', player + '기준원화/왼쪽_어깨_수선B_정면.png']],
-  [['Unity v4 · 주인공 화풍별 영상과 성능 · D 드라이브', archive + '09_영상과검증/주인공_C안_Unity_v4/index.html'],
+  [['확정 3+ · 이동과 회피 영상 및 실측 · D 드라이브', archive + '09_영상과검증/주인공_C안_이동과회피_v4/index.html'],
+   ['3+ 직접 조작 씬', '../../Assets/PlayerC/FatherMovement.unity'],
+   ['Unity v4 · 주인공 화풍별 영상과 성능 · D 드라이브', archive + '09_영상과검증/주인공_C안_Unity_v4/index.html'],
    ['Unity v4 · 독립 프리팹', '../../Assets/PlayerC/Father.prefab'],
    ['Unity v4 · 재생 씬', '../../Assets/PlayerC/FatherPreview.unity'],
    ['v4 손과 코트 영상 · 정상과 느린 재생 · D 드라이브', rigC + 'index.html'],
