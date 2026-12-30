@@ -10,6 +10,7 @@ function work(id, group, state, title, note, views, links = [], fit = 'cover') {
 }
 
 const archive = 'file:///D:/AbyssWalker_Archive/';
+const hoodC = archive + '02_주인공/07_Blender원본/C안_심리스2K_후드와수선_v1/';
 const tripoC = archive + '02_주인공/06_Tripo원본/C안_전신모델_v1/텍스처비교_v1/';
 const corrected = archive + '02_주인공/07_Blender원본/C안_전신보정_v1/';
 const reference = [['원화와 보정 전후 비교 · D 드라이브', corrected + 'index.html'], ['Blender 보정본 v1 · D 드라이브', corrected + 'Player_C_Adjusted_v1.blend'], ['주인공 제작 기준', player + 'README.md'], ['전투와 원화 기획', '../PROJECT_HANDOFF.md']];
@@ -30,9 +31,11 @@ function four(folder, prefix = true) {
   ]);
 }
 
-work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다.',
+work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K를 확정했고 후드와 어깨 보정본은 검토 중입니다.',
   [['후방', player + '기준원화/왼쪽_어깨_수선B_후방.png'], ['정면', player + '기준원화/왼쪽_어깨_수선B_정면.png']],
-  [['Tripo 텍스처 3종 비교 · D 드라이브', tripoC + '비교판/index.html'],
+  [['심리스 2K 후드와 수선 전후 비교 · D 드라이브', hoodC + 'index.html'],
+   ['심리스 2K Blender 보정본 · D 드라이브', hoodC + 'Player_C_Seamless2K_HoodStitch_v1.blend'],
+   ['Tripo 텍스처 3종 비교 · D 드라이브', tripoC + '비교판/index.html'],
    ['주원 원본 4K ZIP · D 드라이브', tripoC + 'Player_C_Tripo_Textured_v1.zip'],
    ['자동 리그 달리기 영상 · D 드라이브', tripoC + '비교판/rig.mp4'], ...reference], 'portrait');
 work('turnaround', '주인공', '제작 자료', 'Tripo 4면도', '빈손 A자세의 제작용 원화입니다. Tripo에는 정면·인물 왼쪽·인물 오른쪽·후면을 각각 넣습니다.',
