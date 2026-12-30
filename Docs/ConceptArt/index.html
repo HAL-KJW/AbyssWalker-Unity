@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>원화 도감 · AbyssWalker</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="catalog.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
+<header class="top"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="도감 처음으로">
+  <svg viewBox="0 0 36 42" aria-hidden="true"><path d="M18 1L32 26 18 40 4 26Z M18 9l8 15-8 8-8-8z M1 15l17 17 17-17"/></svg>
+  ABYSSWALKER
+ </a><div class="heading">원화 도감</div>
+ <nav><a href="../PROJECT_HANDOFF.md" target="_blank">인수인계</a>
+ <a class="external" href="file:///D:/AbyssWalker_Archive/index.html" target="_blank">자료 보관소 <svg><use href="#open"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero" aria-label="대표 원화">
+  <img id="heroImage" alt="">
+  <div class="lead">
+   <div class="eyebrow" id="kicker"></div>
+   <h1 id="heading"></h1><p id="summary"></p>
+   <div class="actions"><button class="gold" id="see">원화 보기 <svg><use href="#right"/></svg></button><a id="turns" href="#turnaround">Tripo 4면도</a></div>
+  </div>
+  <div class="pages"><button id="prevHero" aria-label="이전 대표 원화"><svg><use href="#left"/></svg></button><span id="pageno"></span><button id="nextHero" aria-label="다음 대표 원화"><svg><use href="#right"/></svg></button></div>
+ </section>
+ <section class="contents" aria-label="원화 목록">
+  <div class="bar">
+   <div class="groups" id="groups" role="group" aria-label="분야"></div>
+   <div class="tools">
+    <select id="state" aria-label="상태"><option value="">모든 상태</option></select>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="find" type="search" autocomplete="off" placeholder="제목·파일명 검색" aria-label="원화 검색"></label>
+   </div>
+  </div>
+  <div class="result"><span id="count" role="status"></span><button id="reset" hidden>필터 초기화</button></div>
+  <div id="grid"></div>
+  <p id="empty" hidden>해당 원화가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+ </section>
+</main>
+<footer class="wrap"><span>ABYSSWALKER &nbsp; / &nbsp; ART ARCHIVE</span><a href="README.md" target="_blank">도감 사용과 등록 방법 ↗</a></footer>
+<dialog id="viewer" aria-labelledby="name">
+ <div class="frame">
+  <div class="viewerHead"><span id="tag"></span><h2 id="name"></h2><button id="close" aria-label="닫기"><svg><use href="#cross"/></svg></button></div>
+  <div class="workspace">
+   <div class="stage"><div class="viewport"><img id="art" alt=""></div>
+    <button id="previous" aria-label="이전 그림"><svg><use href="#left"/></svg></button>
+    <button id="next" aria-label="다음 그림"><svg><use href="#right"/></svg></button>
+    <div class="position" id="position"></div>
+   </div>
+   <aside>
+    <div class="eyebrow" id="collection"></div><p id="description"></p>
+    <div id="faces" role="group" aria-label="그림 선택"></div>
+    <div class="actions"><a id="original" class="gold" target="_blank" rel="noopener">원본 열기 <svg><use href="#open"/></svg></a><button id="zoom">100%</button></div>
+    <div id="related"></div>
+   </aside>
+  </div>
+ </div>
+</dialog>
+</body>
+</html>
