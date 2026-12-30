@@ -164,7 +164,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ## 진행 상황 / 다음 작업
 
 ### v1.0 진행
-- 2026-12-30 [원화 도감](Docs/ConceptArt/index.html)과 `D:\AbyssWalker_Archive\index.html`을 만들었다. [주인공 C안 입력용 네 장](Docs/ConceptArt/주인공/C안_v1/Tripo_4면도)과 기준 자료는 프로젝트에, 과거 후보와 비교 기록은 보관소에 있다. [정리 결과](Docs/WORK_HISTORY.md#원화-도감과-외부-자료-보관소) 참고. 다음은 주원이 가져오는 Tripo 결과 확인이다. 생성·비용·Unity 변경은 별도다.
+- 2026-12-30 주원이 가져온 Tripo 원본을 보존하고 [주인공 C안 전신 보정과 비교](Docs/WORK_HISTORY.md#주인공-c안-blender-전신-보정-v1)를 마쳤다. [원화 도감](Docs/ConceptArt/index.html#father)에서 보정본과 비교판을 연다. `D:\AbyssWalker_Archive\02_주인공\07_Blender원본\C안_전신보정_v1\Player_C_Adjusted_v1.blend`가 검토본이다. 다음은 주원의 형태 검토다. UV·텍스처와 리깅·모션, Unity 교체, 유료 작업, CombatLab은 별도 승인 전 진행하지 않는다.
 - 2026-12-30 [작업별 완성도와 종료 기준](#작업별-완성도와-종료-기준)과 [네 가지 필수 검증](#총괄-운영과-필수-검증)을 [총괄 시작 문구](Docs/PROJECT_HANDOFF.md#새-총괄-스레드-시작-문구)에 반영했다. 첫 보고는 읽기 전용이며 이후 승인된 범위에서 총괄이 작업을 조율한다.
 - 2026-12-30 주원이 [주인공 C안](Docs/PROJECT_HANDOFF.md#주인공-원화-검토)을 확정하고 CombatLab보다 주인공 교체를 먼저 진행하기로 했다. [Tripo용 4면도](Docs/ROADMAP.md#주인공-교체-준비) 4장과 비교판을 제작했다. 뒤트임·손 방향·왼쪽 어깨 수선을 보완하고 [독립 검토와 총괄 재검증](Docs/WORK_HISTORY.md#주인공-c안-tripo용-4면도)을 마쳤다.
 - [0단계 준비](Docs/ROADMAP.md#0단계-준비)의 0-1~0-6을 완료했다. 기존 게임과 같은 파일로 만든 복사본에서 Unity 6000.7.0f1로 일반방 4개 → 보스 → 중앙 포탈 E → Hub까지 [71개 항목을 확인했다](Docs/WORK_HISTORY.md#기존-게임의-허브-진입-검증). 자동 입력과 무적을 썼다. 1단계 제작과 새 전투 검증은 시작하지 않았다.
@@ -237,7 +237,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 새 개발 총괄은 [자율 운영과 작업별 종료 기준을 포함한 첫 지시문](Docs/PROJECT_HANDOFF.md#새-총괄-스레드-시작-문구)을 쓴다. 주인공 작업을 이어갈 때는 아래 문구를 쓴다.
 
-> AGENTS.md와 Docs/PROJECT_HANDOFF.md의 주인공 C안 4면도 검토 결과를 확인해 줘. 다음 모델 제작 범위를 먼저 상의하자. 실제 생성·비용 발생·Unity 적용은 아직 진행하지 마.
+> AGENTS.md와 Docs/PROJECT_HANDOFF.md에서 주인공 C안 Blender 보정본과 전후 비교를 확인해 줘. 최신 사용자 결정과 남은 검증을 대조한 뒤 다음 작업 범위를 상의하자.
 
 아래 문구는 주원이 0단계 통과를 확인하고 전투 개발을 요청할 때만 쓴다.
 

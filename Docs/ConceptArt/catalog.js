@@ -10,7 +10,8 @@ function work(id, group, state, title, note, views, links = [], fit = 'cover') {
 }
 
 const archive = 'file:///D:/AbyssWalker_Archive/';
-const reference = [['주인공 제작 기준', player + 'README.md'], ['전투와 원화 기획', '../PROJECT_HANDOFF.md']];
+const corrected = archive + '02_주인공/07_Blender원본/C안_전신보정_v1/';
+const reference = [['원화와 보정 전후 비교 · D 드라이브', corrected + 'index.html'], ['Blender 보정본 v1 · D 드라이브', corrected + 'Player_C_Adjusted_v1.blend'], ['주인공 제작 기준', player + 'README.md'], ['전투와 원화 기획', '../PROJECT_HANDOFF.md']];
 const models = '../Models/';
 const art = '../../Assets/Art/Models/';
 const current = [['기존 플레이어 FBX', art + 'Player/Player.fbx'], ['기존 모션 원본', models + 'Player/Player_Motion_v2.blend']];
