@@ -10,6 +10,7 @@ function work(id, group, state, title, note, views, links = [], fit = 'cover') {
 }
 
 const archive = 'file:///D:/AbyssWalker_Archive/';
+const mendC = archive + '02_주인공/07_Blender원본/C안_심리스2K_직접봉합과안감_v2/';
 const hoodC = archive + '02_주인공/07_Blender원본/C안_심리스2K_후드와수선_v1/';
 const tripoC = archive + '02_주인공/06_Tripo원본/C안_전신모델_v1/텍스처비교_v1/';
 const corrected = archive + '02_주인공/07_Blender원본/C안_전신보정_v1/';
@@ -31,10 +32,12 @@ function four(folder, prefix = true) {
   ]);
 }
 
-work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K를 확정했고 후드와 어깨 보정본은 검토 중입니다.',
+work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K를 확정했습니다. 왼쪽 어깨를 여덟 땀으로 꿰매고 안감을 넣은 v2는 검토 중입니다.',
   [['후방', player + '기준원화/왼쪽_어깨_수선B_후방.png'], ['정면', player + '기준원화/왼쪽_어깨_수선B_정면.png']],
-  [['심리스 2K 후드와 수선 전후 비교 · D 드라이브', hoodC + 'index.html'],
-   ['심리스 2K Blender 보정본 · D 드라이브', hoodC + 'Player_C_Seamless2K_HoodStitch_v1.blend'],
+  [['v2 왼쪽 어깨와 버건디 안감 전후 비교 · D 드라이브', mendC + 'index.html'],
+   ['v2 심리스 2K Blender 보정본 · D 드라이브', mendC + 'Player_C_Seamless2K_MendLining_v2.blend'],
+   ['v1 후드와 수선 전후 비교 · D 드라이브', hoodC + 'index.html'],
+   ['v1 심리스 2K Blender 보정본 · D 드라이브', hoodC + 'Player_C_Seamless2K_HoodStitch_v1.blend'],
    ['Tripo 텍스처 3종 비교 · D 드라이브', tripoC + '비교판/index.html'],
    ['주원 원본 4K ZIP · D 드라이브', tripoC + 'Player_C_Tripo_Textured_v1.zip'],
    ['자동 리그 달리기 영상 · D 드라이브', tripoC + '비교판/rig.mp4'], ...reference], 'portrait');
