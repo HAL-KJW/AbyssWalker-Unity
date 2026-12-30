@@ -45,7 +45,8 @@ GameCore가 씬을 넘어 기존 플레이어를 유지하고 PlayerRun은 기�
 - [x] [Tripo용 정면·인물 기준 좌측·우측·후면](PROJECT_HANDOFF.md#4면도와-실제-제작을-구분한다)을 빈손 A자세로 제작했다. 독립 검토자와 총괄이 비례·좌우·후드·수선·옷의 연결·안감·손발을 [확대 대조하고 재검증](WORK_HISTORY.md#주인공-c안-tripo용-4면도)했다.
 - [x] [원화 도감](ConceptArt/index.html)에 [주인공 C안](ConceptArt/주인공/C안_v1/README.md)과 4면도를 등록했다. [분류와 검증](WORK_HISTORY.md#원화-도감과-외부-자료-보관소)을 마치고 [보관 규칙](../AGENTS.md#원화와-제작-자료-관리)을 정했다.
 - [x] 주원이 제공한 Tripo FBX를 확인하고 승인한 [Blender 전신 보정 1~4번](WORK_HISTORY.md#주인공-c안-blender-전신-보정-v1)을 진행했다. 기존 모델 크기 대조, 메시 정돈, 후드와 코트·어깨 복원, 원화·보정 전후 비교와 독립 재검토까지 마쳤다.
-- [ ] 주원이 [도감의 C안 비교판](ConceptArt/index.html#father)에서 형태를 판단한 뒤 UV와 텍스처 제작 범위를 정한다. 기존 플레이어와 두 모션 선택은 유지한다. 리깅·Unity 교체와 CombatLab은 별도다.
+- [x] 주원 원본 4K를 보존하고 [도감의 C안 비교판](ConceptArt/index.html#father)에 [조명 제거 4K·심리스 2K 및 카툰 비교와 자동 리그 달리기 시험](WORK_HISTORY.md#주인공-c안-tripo-텍스처-비교)을 등록했다.
+- [ ] 주원이 텍스처와 후드·어깨 보정 범위를 정한다. 전투용 코트 변형, 기존 모션 호환, Unity 가독성·성능은 미검증이다. 기존 플레이어와 두 모션 선택은 유지한다. 정식 리깅·Unity 교체와 CombatLab은 별도다.
 
 ## 1단계 기본 전투 시험장
 
