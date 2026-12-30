@@ -10,6 +10,7 @@ function work(id, group, state, title, note, views, links = [], fit = 'cover') {
 }
 
 const archive = 'file:///D:/AbyssWalker_Archive/';
+const rigC = archive + '02_주인공/07_Blender원본/C안_전용리깅과동작검증_v4/';
 const prepC = archive + '02_주인공/07_Blender원본/C안_게임용정리와뼈대검사_v3/';
 const mendC = archive + '02_주인공/07_Blender원본/C안_심리스2K_직접봉합과안감_v2/';
 const hoodC = archive + '02_주인공/07_Blender원본/C안_심리스2K_후드와수선_v1/';
@@ -33,9 +34,12 @@ function four(folder, prefix = true) {
   ]);
 }
 
-work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K v2가 확정 외형입니다. v3는 높이 2m에 맞춰 정리한 리깅 전 사본입니다.',
+work('father', '주인공', '확정', '주인공 C안', '얼굴을 감춘 검은 후드와 왼쪽 어깨의 수선. 코트 안쪽에만 짙은 버건디가 드러납니다. 심리스 2K v2가 확정 외형입니다. v4는 새 체형 전용 리그입니다. 기존 라이플과 카타나를 든 손과 코트의 움직임을 영상에서 확인할 수 있습니다.',
   [['후방', player + '기준원화/왼쪽_어깨_수선B_후방.png'], ['정면', player + '기준원화/왼쪽_어깨_수선B_정면.png']],
-  [['v3 게임용 사본과 기존 뼈대 비교 · D 드라이브', prepC + 'index.html'],
+  [['v4 손과 코트 영상 · 정상과 느린 재생 · D 드라이브', rigC + 'index.html'],
+   ['v4 기존 4동작 재생용 Blender · D 드라이브', rigC + 'Player_C_MotionPreview_v4.blend'],
+   ['v4 기본 자세 전용 리그 · D 드라이브', rigC + 'Player_C_Rig_v4.blend'],
+   ['v3 게임용 사본과 기존 뼈대 비교 · D 드라이브', prepC + 'index.html'],
    ['v3 게임용 Blender 사본 · 리깅 전 · D 드라이브', prepC + 'Player_C_Seamless2K_PreRig_v3.blend'],
    ['모션 152개 활용 권장표 · D 드라이브', prepC + '모션별_판단_152개.csv'],
    ['v2 왼쪽 어깨와 버건디 안감 전후 비교 · D 드라이브', mendC + 'index.html'],
