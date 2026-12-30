@@ -7,7 +7,7 @@ Claude와 Codex가 번갈아 작업한다(동시 작업 없음). 이 파일을 �
 - Unity 6000.7.0f1(6.7), URP 17.7, New Input System, AI Navigation(NavMesh), C#.
 - 씬: 튜토리얼 `SampleScene`, 허브 `Hub`, 첫 던전 `Factory`, 예전 허브 배치 검토용 `HubPreview` (Assets/Scenes). 어느 씬이든 바로 Play할 수 있다. 사용자 IDE: Visual Studio 2022.
 - 에디터 조작은 Unity MCP(`com.coplaydev.unity-mcp`) 패키지로 가능.
-- [통합 기획서 v1.0](Docs/GAME_DESIGN.md) · [스토리 초안](Docs/STORY_DESIGN.md) · [개발 로드맵 0~8단계](Docs/ROADMAP.md) · [작업 이력](Docs/WORK_HISTORY.md)
+- [통합 기획서 v1.0](Docs/GAME_DESIGN.md) · [스토리 초안](Docs/STORY_DESIGN.md) · [개발 로드맵 0~8단계](Docs/ROADMAP.md) · [작업 이력](Docs/WORK_HISTORY.md) · [개발 총괄 인수인계](Docs/PROJECT_HANDOFF.md)
 
 ## 폴더 구조
 - `Docs/Models/Enemies/캐릭터명/` 적 모델 원본 보관. 컨셉아트는 `Docs/ConceptArt/캐릭터명/`, Unity 적용본은 `Assets/Art/Models/Enemies/캐릭터명/`(FBX·텍스처·재질·Animator)에 둔다.
@@ -122,6 +122,7 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 ## 진행 상황 / 다음 작업
 
 ### v1.0 진행
+- 2026-12-30 [개발 총괄 인수인계](Docs/PROJECT_HANDOFF.md#처음-1분)에 주원의 판단 기준과 원화·전투의 다음 작업을 정리했다. 디자인 스레드에서 상황별 원화 C안(⑤ 두 배경)을 진행한다. 기존 외형을 유지하고 버건디 안감의 노출을 보완한다. 해당 스레드의 최신 결과를 확인하고 주원의 최종 승인 뒤에만 4면도를 시작한다.
 - [0단계 준비](Docs/ROADMAP.md#0단계-준비)의 0-1~0-6을 완료했다. 기존 게임과 같은 파일로 만든 복사본에서 Unity 6000.7.0f1로 일반방 4개 → 보스 → 중앙 포탈 E → Hub까지 [71개 항목을 확인했다](Docs/WORK_HISTORY.md#기존-게임의-허브-진입-검증). 자동 입력과 무적을 썼다. 1단계 제작과 새 전투 검증은 시작하지 않았다.
 - 기존 변경 `Env_Factory_Arrow.mat`·`Env_Factory_Fire.mat`와 `TimeManager.asset`·`UnityConnectSettings.asset`은 유지하고 커밋에서 제외한다. 태그에 없는 네 파일의 원본과 해시는 `D:\AW_Temp\AbyssWalker_Stage0_20261229_0918\baseline`에 있다.
 - 0단계 통과를 주원이 확인하면 다음은 [1-1~1-3](Docs/ROADMAP.md#작업과-완료-조건)만이다. 별도 CombatLab에서 평지·기둥·표적, 입력·조준, 이동·회피를 확인하고 멈춘다. 발사와 베기 구현은 사용자가 움직여 본 뒤다.
@@ -188,6 +189,6 @@ Claude와 Codex는 모든 캐릭터의 리깅과 모든 애니메이션 제작�
 
 ### 다음 세션 시작 문구
 
-0단계 결과를 확인하고 다음 작업을 요청할 때 쓴다.
+새 개발 총괄은 [첫 지시문](Docs/PROJECT_HANDOFF.md#새-총괄-스레드-시작-문구)을 쓴다. 아래 문구는 주원이 0단계 통과를 확인하고 전투 개발을 요청할 때만 쓴다.
 
 > 0단계 확인했어. AGENTS.md부터 읽고 Docs/ROADMAP.md의 1-1~1-3만 진행해 줘. 기존 전투와 씬, GameCore, Codex·Claude 모션 선택은 그대로 두고 CombatLab에 시험장·입력·조준·이동·회피만 만들어 줘. 수치는 데이터로 빼고 공용 코드 수정이 필요하면 먼저 알려 줘. 실행 방법과 검증 결과를 보고 내가 움직여 본 뒤 다음으로 넘어가자.
